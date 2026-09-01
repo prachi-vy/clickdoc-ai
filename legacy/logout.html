@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('vid2.avif'); 
+            background-size: cover;
+            background-position: center;
+        }
+        .message-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .message-container h1 {
+            color: #24a2a7;
+            font-size: 24px;
+        }
+        .btn {
+            background-color: #24a2a7;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #1c8c91;
+        }
+    </style>
+</head>
+<body>
+    <div class="message-container">
+        <h1>You have successfully logged out</h1>
+        <p>Thank you for using our service. We hope to see you again soon!</p>
+        <button class="btn" onclick="window.location.href='test1.html'">Return to Home</button>
+    </div>
+</body>
+</html>

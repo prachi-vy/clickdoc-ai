@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Medicine · clikdoc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-900:#0f4644;
+    --teal-800:#145f5b;
+    --teal-700:#1c7d78;
+    --teal-600:#238f89;
+    --teal-100:#e3f1ef;
+    --teal-50:#f2f8f7;
+    --olive:#a8a15a;
+    --olive-dark:#8c8548;
+    --cream:#faf8f3;
+    --ink:#16302e;
+    --ink-soft:#4d5f5d;
+    --line:#e1e4df;
+    --white:#ffffff;
+    --danger:#b6472f;
+    --radius-s:8px;
+    --radius-m:14px;
+    --radius-l:22px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif;margin:0;}
+  p{margin:0;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:'Inter',sans-serif;cursor:pointer;border:none;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:40;
+  }
+  .top-inner{
+    max-width:1240px;margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .logo{font-family:'Poppins',sans-serif;font-weight:700;font-size:22px;color:var(--teal-700);}
+  nav.primary{display:flex;gap:28px;flex:1;justify-content:center;}
+  nav.primary a{font-size:15px;font-weight:500;color:var(--ink-soft);padding:6px 2px;border-bottom:2px solid transparent;transition:color .15s, border-color .15s;}
+  nav.primary a:hover{color:var(--teal-700);}
+  nav.primary a.active{color:var(--teal-700);border-color:var(--olive);font-weight:600;}
+  .top-actions{display:flex;align-items:center;gap:18px;}
+  .for-doctors{font-weight:600;color:var(--teal-700);font-size:14px;}
+  .cart-pill{
+    display:flex;align-items:center;gap:8px;background:var(--teal-700);color:#fff;
+    padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;
+    position:relative;
+  }
+  .cart-pill .count{
+    background:var(--olive);color:#20260f;border-radius:999px;
+    font-size:11px;font-weight:700;padding:1px 7px;
+  }
+
+  /* ---------- Page hero strip ---------- */
+  .hero-strip{
+    background:linear-gradient(120deg,var(--teal-800),var(--teal-700) 60%,var(--teal-600));
+    padding:34px 28px 42px;
+    position:relative;overflow:hidden;
+  }
+  .hero-strip::after{
+    content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;
+    background:var(--olive);opacity:.85;border-radius:50%;
+  }
+  .hero-inner{max-width:1240px;margin:0 auto;position:relative;z-index:1;}
+  .hero-inner .eyebrow-free{color:#cdeeeb;font-size:14px;font-weight:500;margin-bottom:6px;}
+  .hero-inner h1{color:#fff;font-size:34px;font-weight:600;max-width:560px;line-height:1.25;}
+  .search-row{
+    margin-top:22px;display:flex;gap:0;max-width:640px;
+    background:#fff;border-radius:var(--radius-m);overflow:hidden;
+    box-shadow:0 12px 30px rgba(10,40,38,.18);
+  }
+  .search-row input{
+    flex:1;border:none;padding:16px 18px;font-size:15px;font-family:'Inter',sans-serif;outline:none;
+  }
+  .search-row button{
+    background:var(--olive);color:#20260f;font-weight:700;padding:0 26px;font-size:15px;
+  }
+  .search-row button:hover{background:var(--olive-dark);}
+  .strip-note{margin-top:14px;color:#d7ece9;font-size:13px;}
+
+  /* ---------- Layout ---------- */
+  .layout{
+    max-width:1240px;margin:0 auto;padding:32px 28px 80px;
+    display:grid;grid-template-columns:220px 1fr 340px;gap:26px;
+    align-items:start;
+  }
+
+  /* Category rail */
+  .rail{position:sticky;top:88px;}
+  .rail h4{font-size:13px;color:var(--ink-soft);font-weight:600;margin-bottom:10px;}
+  .cat-btn{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    background:transparent;padding:10px 12px;border-radius:var(--radius-s);
+    font-size:14px;color:var(--ink);margin-bottom:2px;text-align:left;
+  }
+  .cat-btn:hover{background:var(--teal-50);}
+  .cat-btn.active{background:var(--teal-100);color:var(--teal-800);font-weight:600;}
+  .rail-note{
+    margin-top:22px;background:var(--teal-50);border:1px solid var(--teal-100);
+    border-radius:var(--radius-m);padding:14px;font-size:13px;color:var(--ink-soft);line-height:1.5;
+  }
+  .rail-note strong{color:var(--teal-800);}
+
+  /* Product grid */
+  .grid-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;}
+  .grid-head h2{font-size:20px;font-weight:600;}
+  .grid-head span{font-size:13px;color:var(--ink-soft);}
+  .product-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-m);
+    padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;
+    transition:box-shadow .15s, border-color .15s;
+  }
+  .card:hover{box-shadow:0 10px 24px rgba(20,60,55,.08);border-color:#cfe0dd;}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .badge{
+    font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+  }
+  .badge.off{background:#fdece7;color:var(--danger);}
+  .badge.rx{background:#eef3ff;color:#3457c9;}
+  .med-name{font-size:15.5px;font-weight:600;color:var(--ink);}
+  .med-salt{font-size:12.5px;color:var(--ink-soft);}
+  .med-pack{font-size:12px;color:#8a978f;}
+  .price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto;}
+  .price-now{font-size:17px;font-weight:700;color:var(--teal-800);}
+  .price-was{font-size:13px;color:#a3aca9;text-decoration:line-through;}
+  .card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .add-btn{
+    background:var(--teal-700);color:#fff;font-weight:600;font-size:13.5px;
+    padding:9px 14px;border-radius:var(--radius-s);width:100%;transition:background .15s;
+  }
+  .add-btn:hover{background:var(--teal-800);}
+  .add-btn.added{background:var(--olive);color:#20260f;}
+  .qty-row{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    background:var(--teal-50);border-radius:var(--radius-s);padding:4px;
+  }
+  .qty-row button{background:#fff;border:1px solid var(--line);width:28px;height:28px;border-radius:6px;font-weight:700;color:var(--teal-800);}
+  .qty-row span{font-weight:600;font-size:14px;}
+
+  /* ---------- Cart panel ---------- */
+  .cart-panel{
+    position:sticky;top:88px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius-l);padding:22px;display:flex;flex-direction:column;gap:16px;
+    max-height:calc(100vh - 110px);overflow:auto;
+  }
+  .cart-panel h3{font-size:17px;font-weight:600;}
+  .cart-empty{font-size:13.5px;color:var(--ink-soft);padding:14px 0;}
+  .cart-item{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px;}
+  .cart-item:last-of-type{border-bottom:none;}
+  .cart-item-name{font-size:13.5px;font-weight:600;}
+  .cart-item-meta{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+  .cart-item-right{margin-left:auto;text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end;}
+  .cart-item-price{font-size:13.5px;font-weight:700;color:var(--teal-800);}
+  .remove-link{font-size:11.5px;color:var(--danger);font-weight:600;}
+  .mini-qty{display:flex;align-items:center;gap:6px;}
+  .mini-qty button{background:var(--teal-50);border:1px solid var(--line);width:22px;height:22px;border-radius:5px;font-size:12px;font-weight:700;color:var(--teal-800);}
+
+  .coupon-box{display:flex;gap:8px;}
+  .coupon-box input{
+    flex:1;border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 12px;
+    font-size:13px;text-transform:uppercase;letter-spacing:.03em;outline:none;
+  }
+  .coupon-box input:focus{border-color:var(--teal-600);}
+  .coupon-box button{
+    background:var(--ink);color:#fff;font-weight:600;font-size:12.5px;padding:0 16px;border-radius:var(--radius-s);
+  }
+  .coupon-msg{font-size:12.5px;font-weight:600;}
+  .coupon-msg.ok{color:var(--teal-700);}
+  .coupon-msg.err{color:var(--danger);}
+  .coupon-hint{font-size:11.5px;color:#8a978f;}
+
+  .summary-line{display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-soft);}
+  .summary-line.total{font-size:16px;font-weight:700;color:var(--ink);padding-top:10px;border-top:1px solid var(--line);}
+  .summary-line .save{color:var(--teal-700);font-weight:600;}
+
+  .rx-notice{
+    display:none;background:#fff6ea;border:1px solid #f0dcb0;border-radius:var(--radius-s);
+    padding:10px 12px;font-size:12px;color:#7a5a10;line-height:1.5;
+  }
+  .rx-notice.show{display:block;}
+  .rx-upload{
+    display:flex;align-items:center;gap:8px;margin-top:8px;
+    background:#fff;border:1px dashed #d8c184;border-radius:6px;padding:8px 10px;font-size:12px;color:var(--ink-soft);
+  }
+  .rx-upload button{background:var(--teal-700);color:#fff;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:6px;}
+
+  .place-order{
+    background:var(--teal-700);color:#fff;font-weight:700;font-size:15px;
+    padding:14px;border-radius:var(--radius-m);width:100%;transition:background .15s;
+  }
+  .place-order:hover{background:var(--teal-800);}
+  .place-order:disabled{background:#c9d3d1;cursor:not-allowed;}
+  .delivery-note{font-size:11.5px;color:#8a978f;text-align:center;}
+
+  /* Confirmation */
+  .confirm{
+    display:none;text-align:center;padding:10px 4px 4px;
+  }
+  .confirm.show{display:block;}
+  .confirm .tick{
+    width:52px;height:52px;border-radius:50%;background:var(--teal-100);color:var(--teal-700);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:26px;
+  }
+  .confirm h3{font-size:16px;margin-bottom:6px;}
+  .confirm p{font-size:13px;color:var(--ink-soft);line-height:1.5;}
+  .confirm button{
+    margin-top:16px;background:var(--teal-50);color:var(--teal-800);font-weight:600;font-size:13px;
+    padding:10px 18px;border-radius:var(--radius-s);
+  }
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr;}
+    .rail{position:static;display:flex;overflow-x:auto;gap:8px;padding-bottom:6px;}
+    .cat-btn{white-space:nowrap;width:auto;}
+    .rail-note{display:none;}
+    .product-grid{grid-template-columns:1fr 1fr;}
+    .cart-panel{position:static;max-height:none;}
+    nav.primary{display:none;}
+  }
+  @media (max-width:560px){
+    .product-grid{grid-template-columns:1fr;}
+    .hero-inner h1{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="logo">clikdoc</div>
+    <nav class="primary">
+      <a href="#">Find Doctors</a>
+      <a href="#">Video Consult</a>
+      <a href="#">AI Assistant</a>
+      <a href="#" class="active">Order Medicine</a>
+    </nav>
+    <div class="top-actions">
+      <a href="#" class="for-doctors">For Doctors</a>
+      <div class="cart-pill" id="headerCartPill">
+        Cart <span class="count" id="headerCartCount">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero-strip">
+  <div class="hero-inner">
+    <p class="eyebrow-free">Delivering to Delhi</p>
+    <h1>Order medicine, at a price that doesn't hurt</h1>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search medicines, e.g. Paracetamol, Vitamin D3...">
+      <button onclick="renderProducts()">Search</button>
+    </div>
+    <p class="strip-note">Genuine medicines · Verified pharmacies · Upload a prescription where required</p>
+  </div>
+</section>
+
+<div class="layout">
+
+  <!-- Category rail -->
+  <aside class="rail">
+    <h4>Categories</h4>
+    <div id="categoryList"></div>
+    <div class="rail-note">
+      <strong>Auto-discount applied.</strong> Every medicine below is already priced with its running discount — apply a coupon at checkout for extra savings.
+    </div>
+  </aside>
+
+  <!-- Product grid -->
+  <main>
+    <div class="grid-head">
+      <h2 id="gridTitle">All medicines</h2>
+      <span id="gridCount"></span>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <!-- Cart -->
+  <aside class="cart-panel" id="cartPanel">
+    <div id="cartView">
+      <h3>Your order</h3>
+      <div id="cartItems"></div>
+
+      <div id="cartBelow" style="display:none; flex-direction:column; gap:14px;">
+        <div class="rx-notice" id="rxNotice">
+          One or more items need a prescription. Upload it below — our pharmacist will verify it before dispatch.
+          <div class="rx-upload">
+            <span id="rxFileLabel">No file chosen</span>
+            <button onclick="mockUpload()">Upload</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="coupon-box">
+            <input type="text" id="couponInput" placeholder="Coupon code">
+            <button onclick="applyCoupon()">Apply</button>
+          </div>
+          <div class="coupon-msg" id="couponMsg"></div>
+          <div class="coupon-hint">Try FIRST10, CLIKDOC15, or FLAT100</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="summary-line"><span>Item total</span><span id="sumSubtotal">₹0</span></div>
+          <div class="summary-line"><span>Discount on MRP</span><span class="save" id="sumMrpDiscount">−₹0</span></div>
+          <div class="summary-line" id="couponLine" style="display:none;"><span>Coupon discount</span><span class="save" id="sumCouponDiscount">−₹0</span></div>
+          <div class="summary-line"><span>Delivery</span><span id="sumDelivery">₹0</span></div>
+          <div class="summary-line total"><span>To pay</span><span id="sumTotal">₹0</span></div>
+        </div>
+
+        <button class="place-order" id="placeOrderBtn" onclick="placeOrder()">Place order</button>
+        <p class="delivery-note">Free delivery on orders above ₹499 · Delivered in 60–90 mins</p>
+      </div>
+
+      <p class="cart-empty" id="cartEmptyMsg">Your cart is empty. Add medicines to see your order summary and available discounts here.</p>
+    </div>
+
+    <div class="confirm" id="confirmView">
+      <div class="tick">✓</div>
+      <h3>Order placed</h3>
+      <p>Your medicines are being packed and will be delivered in 60–90 minutes. A confirmation has been sent for your records.</p>
+      <button onclick="resetOrder()">Order again</button>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+  const MEDICINES = [
+    {id:1, name:"Paracetamol 650mg", salt:"Paracetamol", pack:"Strip of 15 tablets", cat:"Pain Relief", mrp:60, price:42, rx:false},
+    {id:2, name:"Combiflam", salt:"Ibuprofen + Paracetamol", pack:"Strip of 20 tablets", cat:"Pain Relief", mrp:55, price:41, rx:false},
+    {id:3, name:"Volini Gel 30g", salt:"Diclofenac Diethylamine", pack:"1 tube", cat:"Pain Relief", mrp:145, price:112, rx:false},
+    {id:4, name:"Metformin 500mg", salt:"Metformin Hydrochloride", pack:"Strip of 15 tablets", cat:"Diabetes Care", mrp:48, price:35, rx:true},
+    {id:5, name:"Glimepiride 1mg", salt:"Glimepiride", pack:"Strip of 10 tablets", cat:"Diabetes Care", mrp:70, price:52, rx:true},
+    {id:6, name:"Accu-Chek Strips", salt:"Glucose test strips", pack:"Pack of 50", cat:"Diabetes Care", mrp:950, price:799, rx:false},
+    {id:7, name:"Vitamin D3 60K", salt:"Cholecalciferol", pack:"4 sachets", cat:"Vitamins", mrp:120, price:89, rx:false},
+    {id:8, name:"Shelcal 500", salt:"Calcium + Vitamin D3", pack:"Strip of 15 tablets", cat:"Vitamins", mrp:110, price:84, rx:false},
+    {id:9, name:"Zincovit Tablets", salt:"Multivitamin + Zinc", pack:"Strip of 15 tablets", cat:"Vitamins", mrp:98, price:76, rx:false},
+    {id:10, name:"Cetaphil Gentle Cleanser", salt:"Dermatologist-formulated", pack:"125ml bottle", cat:"Skin Care", mrp:399, price:329, rx:false},
+    {id:11, name:"Tretinoin Cream 0.025%", salt:"Tretinoin", pack:"1 tube, 20g", cat:"Skin Care", mrp:180, price:149, rx:true},
+    {id:12, name:"Sunscreen SPF 50", salt:"Broad spectrum, non-greasy", pack:"50g tube", cat:"Skin Care", mrp:349, price:279, rx:false},
+    {id:13, name:"Azithromycin 500mg", salt:"Azithromycin", pack:"Strip of 3 tablets", cat:"Antibiotics", mrp:120, price:96, rx:true},
+    {id:14, name:"Amoxyclav 625", salt:"Amoxicillin + Clavulanic Acid", pack:"Strip of 10 tablets", cat:"Antibiotics", mrp:210, price:168, rx:true},
+    {id:15, name:"ORS Powder", salt:"Oral Rehydration Salts", pack:"Box of 10 sachets", cat:"Wellness", mrp:65, price:52, rx:false},
+    {id:16, name:"Digene Gel", salt:"Antacid, mint flavour", pack:"200ml bottle", cat:"Wellness", mrp:110, price:88, rx:false},
+  ];
+
+  const CATEGORIES = ["All", "Pain Relief", "Diabetes Care", "Vitamins", "Skin Care", "Antibiotics", "Wellness"];
+  const COUPONS = {
+    "FIRST10": {type:"pct", value:10, label:"10% off"},
+    "CLIKDOC15": {type:"pct", value:15, label:"15% off"},
+    "FLAT100": {type:"flat", value:100, label:"₹100 off"},
+  };
+
+  let activeCategory = "All";
+  let cart = {};        // id -> qty
+  let appliedCoupon = null;
+  let rxUploaded = false;
+
+  function money(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+
+  function renderCategories(){
+    const el = document.getElementById("categoryList");
+    el.innerHTML = CATEGORIES.map(c => `
+      <button class="cat-btn ${c===activeCategory?'active':''}" onclick="setCategory('${c}')">
+        <span>${c}</span>
+      </button>`).join("");
+  }
+  function setCategory(c){ activeCategory = c; renderCategories(); renderProducts(); }
+
+  function renderProducts(){
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    let list = MEDICINES.filter(m => activeCategory === "All" || m.cat === activeCategory);
+    if(q) list = list.filter(m => m.name.toLowerCase().includes(q) || m.salt.toLowerCase().includes(q));
+
+    document.getElementById("gridTitle").textContent = activeCategory === "All" ? "All medicines" : activeCategory;
+    document.getElementById("gridCount").textContent = list.length + (list.length===1 ? " item" : " items");
+
+    const grid = document.getElementById("productGrid");
+    if(list.length === 0){
+      grid.innerHTML = `<p style="grid-column:1/-1;color:var(--ink-soft);font-size:14px;">No medicines match your search.</p>`;
+      return;
+    }
+    grid.innerHTML = list.map(m => {
+      const off = Math.round((1 - m.price/m.mrp) * 100);
+      const qty = cart[m.id] || 0;
+      return `
+      <div class="card">
+        <div class="card-top">
+          <span class="badge off">${off}% OFF</span>
+          ${m.rx ? '<span class="badge rx">Rx required</span>' : ''}
+        </div>
+        <div>
+          <div class="med-name">${m.name}</div>
+          <div class="med-salt">${m.salt}</div>
+          <div class="med-pack">${m.pack}</div>
+        </div>
+        <div class="price-row">
+          <span class="price-now">${money(m.price)}</span>
+          <span class="price-was">${money(m.mrp)}</span>
+        </div>
+        <div class="card-footer">
+          ${qty === 0
+            ? `<button class="add-btn" onclick="addToCart(${m.id})">Add to cart</button>`
+            : `<div class="qty-row">
+                 <button onclick="changeQty(${m.id}, -1)">−</button>
+                 <span>${qty}</span>
+                 <button onclick="changeQty(${m.id}, 1)">+</button>
+               </div>`
+          }
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function addToCart(id){ cart[id] = (cart[id]||0) + 1; renderProducts(); renderCart(); }
+  function changeQty(id, delta){
+    cart[id] = (cart[id]||0) + delta;
+    if(cart[id] <= 0) delete cart[id];
+    renderProducts(); renderCart();
+  }
+  function removeFromCart(id){ delete cart[id]; renderProducts(); renderCart(); }
+
+  function cartEntries(){
+    return Object.entries(cart).map(([id, qty]) => ({ med: MEDICINES.find(m => m.id === +id), qty }));
+  }
+
+  function renderCart(){
+    const entries = cartEntries();
+    const headerCount = document.getElementById("headerCartCount");
+    headerCount.textContent = entries.reduce((s,e)=>s+e.qty,0);
+
+    const itemsEl = document.getElementById("cartItems");
+    const belowEl = document.getElementById("cartBelow");
+    const emptyEl = document.getElementById("cartEmptyMsg");
+
+    if(entries.length === 0){
+      itemsEl.innerHTML = "";
+      belowEl.style.display = "none";
+      emptyEl.style.display = "block";
+      return;
+    }
+    emptyEl.style.display = "none";
+    belowEl.style.display = "flex";
+
+    itemsEl.innerHTML = entries.map(({med, qty}) => `
+      <div class="cart-item">
+        <div>
+          <div class="cart-item-name">${med.name}</div>
+          <div class="cart-item-meta">${money(med.price)} × ${qty}</div>
+        </div>
+        <div class="cart-item-right">
+          <div class="cart-item-price">${money(med.price * qty)}</div>
+          <div class="mini-qty">
+            <button onclick="changeQty(${med.id}, -1)">−</button>
+            <span>${qty}</span>
+            <button onclick="changeQty(${med.id}, 1)">+</button>
+          </div>
+          <span class="remove-link" onclick="removeFromCart(${med.id})">Remove</span>
+        </div>
+      </div>
+    `).join("");
+
+    // Rx notice
+    const needsRx = entries.some(e => e.med.rx);
+    document.getElementById("rxNotice").classList.toggle("show", needsRx);
+
+    computeSummary(entries, needsRx);
+  }
+
+  function computeSummary(entries, needsRx){
+    const subtotalMrp = entries.reduce((s,e)=> s + e.med.mrp * e.qty, 0);
+    const subtotal = entries.reduce((s,e)=> s + e.med.price * e.qty, 0);
+    const mrpDiscount = subtotalMrp - subtotal;
+
+    let couponDiscount = 0;
+    if(appliedCoupon){
+      couponDiscount = appliedCoupon.type === "pct"
+        ? subtotal * appliedCoupon.value / 100
+        : appliedCoupon.value;
+      couponDiscount = Math.min(couponDiscount, subtotal);
+    }
+
+    const afterCoupon = subtotal - couponDiscount;
+    const delivery = afterCoupon >= 499 ? 0 : 40;
+    const total = afterCoupon + delivery;
+
+    document.getElementById("sumSubtotal").textContent = money(subtotalMrp);
+    document.getElementById("sumMrpDiscount").textContent = "−" + money(mrpDiscount);
+    document.getElementById("sumDelivery").textContent = delivery === 0 ? "Free" : money(delivery);
+    document.getElementById("sumTotal").textContent = money(total);
+
+    const couponLine = document.getElementById("couponLine");
+    if(appliedCoupon){
+      couponLine.style.display = "flex";
+      document.getElementById("sumCouponDiscount").textContent = "−" + money(couponDiscount);
+    } else {
+      couponLine.style.display = "none";
+    }
+
+    const placeBtn = document.getElementById("placeOrderBtn");
+    const blockedByRx = needsRx && !rxUploaded;
+    placeBtn.disabled = blockedByRx;
+    placeBtn.textContent = blockedByRx ? "Upload prescription to continue" : `Place order · ${money(total)}`;
+  }
+
+  function applyCoupon(){
+    const codeRaw = document.getElementById("couponInput").value.trim().toUpperCase();
+    const msgEl = document.getElementById("couponMsg");
+    if(!codeRaw){ msgEl.textContent = ""; return; }
+    const coupon = COUPONS[codeRaw];
+    if(!coupon){
+      appliedCoupon = null;
+      msgEl.textContent = "That code isn't valid.";
+      msgEl.className = "coupon-msg err";
+    } else {
+      appliedCoupon = coupon;
+      msgEl.textContent = `${codeRaw} applied — ${coupon.label} on your item total.`;
+      msgEl.className = "coupon-msg ok";
+    }
+    renderCart();
+  }
+
+  function mockUpload(){
+    rxUploaded = true;
+    document.getElementById("rxFileLabel").textContent = "prescription.jpg uploaded ✓";
+    renderCart();
+  }
+
+  function placeOrder(){
+    document.getElementById("cartView").style.display = "none";
+    document.getElementById("confirmView").classList.add("show");
+  }
+
+  function resetOrder(){
+    cart = {};
+    appliedCoupon = null;
+    rxUploaded = false;
+    document.getElementById("couponInput").value = "";
+    document.getElementById("couponMsg").textContent = "";
+    document.getElementById("rxFileLabel").textContent = "No file chosen";
+    document.getElementById("confirmView").classList.remove("show");
+    document.getElementById("cartView").style.display = "block";
+    renderProducts();
+    renderCart();
+  }
+
+  document.getElementById("searchInput").addEventListener("input", renderProducts);
+  document.getElementById("headerCartPill").addEventListener("click", () => {
+    document.getElementById("cartPanel").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  renderCategories();
+  renderProducts();
+  renderCart();
+</script>
+
+</body>
+</html>

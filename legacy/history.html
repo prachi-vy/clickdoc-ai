@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #24a2a7;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .nav {
+            background-color: #333;
+            color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+        }
+        .nav a:hover {
+            background-color: #575757;
+            border-radius: 5px;
+        }
+        .content {
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            margin: 10px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .card h2 {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+        .card p {
+            color: #666;
+        }
+        .card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .card ul li {
+            padding: 5px 0;
+        }
+        .btn {
+            background-color: #24a2a7;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #1c8c91;
+        }
+        .footer {
+            background-color: #2cb3b8;
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+        }
+        a{
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Service History</h1>
+    </div>
+    <div class="nav">
+        <a href="service.html">Back to Dashboard</a>
+        
+        
+    </div>
+    <div class="content">
+        <!-- Past Services Card -->
+        <div class="card">
+            <h2>Completed Services</h2>
+            <p>Here is the list of your completed services.</p>
+            <ul>
+                <li><strong>Service Name:</strong> Online Consultation <br> <strong>Date:</strong> 2025-01-15 <br> <strong>Status:</strong> Completed</li>
+                <li><strong>Service Name:</strong> In-Clinic Consultation <br> <strong>Date:</strong> 2025-01-10 <br> <strong>Status:</strong> Completed</li>
+                <li><strong>Service Name:</strong> Follow-up Checkup <br> <strong>Date:</strong> 2025-01-05 <br> <strong>Status:</strong> Completed</li>
+                <li><strong>Service Name:</strong> Telemedicine <br> <strong>Date:</strong> 2024-12-30 <br> <strong>Status:</strong> Completed</li>
+            </ul>
+            <button class="btn">View Detailed Service History</button>
+        </div>
+
+        <!-- Pending Services Card -->
+        <div class="card">
+            <h2>Upcoming Services</h2>
+            <p>You have no upcoming services at the moment.</p>
+        </div>
+
+        <!-- Payment History Card -->
+        <div class="card">
+            <h2>Payment History</h2>
+            <p>Here is the list of your service payments.</p>
+            <ul>
+                <li><strong>Service Name:</strong> Online Consultation <br> <strong>Amount:</strong> ₹1000 <br> <strong>Date:</strong> 2025-01-15 <br> <strong>Status:</strong> Paid</li>
+                <li><strong>Service Name:</strong> In-Clinic Consultation <br> <strong>Amount:</strong> ₹1500 <br> <strong>Date:</strong> 2025-01-10 <br> <strong>Status:</strong> Paid</li>
+            </ul>
+        </div>
+
+        <!-- Rating History Card -->
+        <div class="card">
+            <h2>Your Ratings</h2>
+            <p>Your service ratings from patients are as follows.</p>
+            <ul>
+                <li><strong>Service Name:</strong> Online Consultation <br> <strong>Rating:</strong> 4.5/5</li>
+                <li><strong>Service Name:</strong> In-Clinic Consultation <br> <strong>Rating:</strong> 4.8/5</li>
+            </ul>
+        </div>
+        <div class="footer">
+            <p>Contact Us: contact@clickdoc.com</p>
+            <p>Follow Us: <a href="#">Facebook</a>, <a href="#">Twitter</a>, <a href="#">Instagram</a></p>
+            <p>&copy; 2024 ClickDoc. All rights reserved.</p>
+            <p>Return to <a href="test1.html">Home Page</a></p>
+        </div>
+    </div>
+</body>
+</html>

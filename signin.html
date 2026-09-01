@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Provider Sign-In</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-image: url('vid2.avif') ; 
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Nav Bar Styles */
+        nav {
+            overflow: hidden;
+            background-color: rgba(44, 179, 184, 0.6);
+            color: white;
+            font-size: large;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        nav img {
+            height: 80px;
+            width: 100px;
+            margin-right: 10px;
+        }
+        nav a {
+            display: inline-block;
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        nav a:hover {
+            background-color: rgba(36, 162, 167, 0.8);
+        }
+
+        /* Main Content Styles */
+        
+       
+            /* Container Styles */
+            .container {
+                width: 100%;
+                max-width: 300px; /* Reduced from 400px */
+                margin: 30px auto; /* Adjusted margin */
+                padding: 15px; /* Reduced padding */
+                background: white;
+                border-radius: 8px;
+                box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); /* Slightly reduced shadow intensity */
+            }
+            .container h2 {
+                text-align: center;
+                margin-bottom: 15px; /* Reduced spacing */
+                font-size: 20px; /* Reduced font size */
+                color: #24a2a7;
+            }
+            .form-group {
+                margin-bottom: 10px; /* Reduced spacing */
+            }
+            .form-group label {
+                font-size: 14px; /* Smaller font for labels */
+                margin-bottom: 3px; /* Reduced label spacing */
+                color: #333;
+            }
+            .form-group input {
+                width: 100%;
+                padding: 8px; /* Reduced padding */
+                font-size: 14px; /* Smaller input font size */
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                box-sizing: border-box;
+            }
+            .form-group input:focus {
+                border-color: #24a2a7;
+                outline: none;
+            }
+            .btn {
+                width: 100%;
+                padding: 8px; /* Reduced padding */
+                font-size: 14px; /* Smaller font size for button */
+                background-color: #24a2a7;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+            .btn:hover {
+                background-color: #1c8c91;
+            }
+            p {
+                font-size: 12px; /* Reduced font size for text below the form */
+                text-align: center;
+            }
+        
+        
+        /* Footer Styles */
+        .footer {
+            background-color: #2cb3b8;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto; /* Ensures footer stays at the bottom */
+        }
+        .footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .footer a:hover {
+            opacity: 0.8;
+        }
+
+        
+        .btn a{
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div style="display: flex; align-items: center;">
+            <img src="clikdoc.png" alt="ClickDoc Logo">
+           
+        </div>
+    </nav>
+
+    <!-- Sign-In Form -->
+    <div class="container">
+        <h2>Service Provider Sign-In</h2>
+        <form action="service-provider-dashboard.html" method="POST">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button  class="btn"><a href="service.html"> Sign In</a></button>
+
+        </form>
+        <p style="text-align: center; margin-top: 10px;">
+            Don't have an account? <a href="register-service-provider.html" style="color: #24a2a7;">Register Here</a>
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>Contact Us: contact@clickdoc.com</p>
+        <p>Follow Us: <a href="#">Facebook</a>, <a href="#">Twitter</a>, <a href="#">Instagram</a></p>
+        <p>&copy; 2024 ClickDoc. All rights reserved.</p>
+        <p>Return to <a href="test1.html">Home Page</a></p>
+        
+    </div>
+</body>
+</html>

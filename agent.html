@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ClickDoc AI Assistant</title>
+  <link rel="stylesheet" href="agent.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <div class="logo">📄 ClickDoc</div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Find Doctor</a>
+    <a href="#">Video Consult</a>
+    <a href="/Users/prachivaryani/Downloads/clickdoc2org-main/order-medicine.html">Medicines</a>
+    <a href="#">Vaccines</a>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero">
+  <h1>🤖 AI Health Assistant</h1>
+</div>
+
+<!-- Form Card -->
+<div class="card">
+  <h2>Tell us what's bothering you</h2>
+
+  <div class="row">
+    <input type="text" placeholder="Your Name">
+    <input type="text" placeholder="Location">
+  </div>
+
+  <textarea placeholder="Describe your symptoms..."></textarea>
+
+  <button onclick="runAgent()">🚀 Run AI Agent</button>
+</div>
+
+<!-- Result Section -->
+<div class="card result" id="resultBox">
+  <h2>⚙️ Agent is working...</h2>
+  <p class="error" id="errorText"></p>
+</div>
+
+<script src="agent.js"></script>
+</body>
+</html>

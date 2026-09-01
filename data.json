@@ -1,0 +1,5428 @@
+{
+  "doctors": [
+    {
+      "id": "D001",
+      "name": "Dr. Priya Sharma",
+      "specialization": "Cardiologist",
+      "city": "Mumbai",
+      "experience_years": 12,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "11:00 AM",
+        "02:00 PM",
+        "04:00 PM"
+      ]
+    },
+    {
+      "id": "D002",
+      "name": "Dr. Ramesh Gupta",
+      "specialization": "General Physician",
+      "city": "Delhi",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D003",
+      "name": "Dr. Anjali Mehta",
+      "specialization": "Dermatologist",
+      "city": "Bangalore",
+      "experience_years": 6,
+      "rating": 4.7,
+      "available_slots": [
+        "09:30 AM",
+        "11:30 AM",
+        "02:30 PM"
+      ]
+    },
+    {
+      "id": "D004",
+      "name": "Dr. Suresh Patel",
+      "specialization": "Pediatrician",
+      "city": "Ahmedabad",
+      "experience_years": 15,
+      "rating": 4.9,
+      "available_slots": [
+        "08:00 AM",
+        "10:00 AM",
+        "01:00 PM",
+        "04:00 PM"
+      ]
+    },
+    {
+      "id": "D005",
+      "name": "Dr. Neha Kapoor",
+      "specialization": "Psychiatrist",
+      "city": "Delhi",
+      "experience_years": 10,
+      "rating": 4.6,
+      "available_slots": [
+        "11:00 AM",
+        "01:00 PM",
+        "03:00 PM"
+      ]
+    },
+    {
+      "id": "D006",
+      "name": "Dr. Vikram Singh",
+      "specialization": "ENT Specialist",
+      "city": "Mumbai",
+      "experience_years": 9,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "12:00 PM",
+        "03:00 PM"
+      ]
+    },
+    {
+      "id": "D007",
+      "name": "Dr. Kavitha Nair",
+      "specialization": "General Physician",
+      "city": "Chennai",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "01:00 PM",
+        "04:00 PM"
+      ]
+    },
+    {
+      "id": "D008",
+      "name": "Dr. Arjun Reddy",
+      "specialization": "Orthopedic",
+      "city": "Hyderabad",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "11:00 AM",
+        "02:00 PM"
+      ]
+    },
+    {
+      "id": "D009",
+      "name": "Dr. Meera Iyer",
+      "specialization": "Gynecologist",
+      "city": "Chennai",
+      "experience_years": 14,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "11:00 AM",
+        "01:00 PM",
+        "03:00 PM"
+      ]
+    },
+    {
+      "id": "D010",
+      "name": "Dr. Rohan Desai",
+      "specialization": "Neurologist",
+      "city": "Mumbai",
+      "experience_years": 13,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:30 PM",
+        "04:00 PM"
+      ]
+    },
+    {
+      "id": "D011",
+      "name": "Dr. Fatima Khan",
+      "specialization": "Pulmonologist",
+      "city": "Delhi",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "11:30 AM",
+        "02:00 PM"
+      ]
+    },
+    {
+      "id": "D012",
+      "name": "Dr. Amit Joshi",
+      "specialization": "Gastroenterologist",
+      "city": "Pune",
+      "experience_years": 10,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "01:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D013",
+      "name": "Dr. Lakshmi Rao",
+      "specialization": "Endocrinologist",
+      "city": "Hyderabad",
+      "experience_years": 16,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "03:30 PM"
+      ]
+    },
+    {
+      "id": "D014",
+      "name": "Dr. Karan Malhotra",
+      "specialization": "General Physician",
+      "city": "Delhi",
+      "experience_years": 5,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "12:00 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D015",
+      "name": "Dr. Sneha Banerjee",
+      "specialization": "Dermatologist",
+      "city": "Kolkata",
+      "experience_years": 8,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "03:00 PM"
+      ]
+    },
+    {
+      "id": "D016",
+      "name": "Dr. Harpreet Singh",
+      "specialization": "Orthopedic",
+      "city": "Delhi",
+      "experience_years": 12,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "11:00 AM",
+        "02:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D017",
+      "name": "Dr. Aisha Rahman",
+      "specialization": "General Physician",
+      "city": "Delhi",
+      "experience_years": 11,
+      "rating": 4.6,
+      "available_slots": [
+        "09:30 AM",
+        "11:30 AM",
+        "02:00 PM",
+        "05:30 PM"
+      ]
+    },
+    {
+      "id": "D018",
+      "name": "Dr. Anil Agarwal",
+      "specialization": "General Physician",
+      "city": "Delhi",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D019",
+      "name": "Dr. Bhavna Dutta",
+      "specialization": "General Physician",
+      "city": "Delhi",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D020",
+      "name": "Dr. Chetan Ghosh",
+      "specialization": "General Physician",
+      "city": "Delhi",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D021",
+      "name": "Dr. Deepa Jain",
+      "specialization": "Cardiologist",
+      "city": "Delhi",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D022",
+      "name": "Dr. Esha Mishra",
+      "specialization": "Cardiologist",
+      "city": "Delhi",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D023",
+      "name": "Dr. Farhan Pillai",
+      "specialization": "Cardiologist",
+      "city": "Delhi",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D024",
+      "name": "Dr. Gauri Saxena",
+      "specialization": "Dermatologist",
+      "city": "Delhi",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D025",
+      "name": "Dr. Harsh Varghese",
+      "specialization": "Dermatologist",
+      "city": "Delhi",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D026",
+      "name": "Dr. Ishita Zaidi",
+      "specialization": "Dermatologist",
+      "city": "Delhi",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D027",
+      "name": "Dr. Jatin Dixit",
+      "specialization": "ENT Specialist",
+      "city": "Delhi",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D028",
+      "name": "Dr. Kirti Chawla",
+      "specialization": "ENT Specialist",
+      "city": "Delhi",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D029",
+      "name": "Dr. Lalit Fernandes",
+      "specialization": "ENT Specialist",
+      "city": "Delhi",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D030",
+      "name": "Dr. Madhavi Inamdar",
+      "specialization": "Orthopedic",
+      "city": "Delhi",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D031",
+      "name": "Dr. Nikhil Luthra",
+      "specialization": "Orthopedic",
+      "city": "Delhi",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D032",
+      "name": "Dr. Ojas Oberoi",
+      "specialization": "Pediatrician",
+      "city": "Delhi",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D033",
+      "name": "Dr. Pallavi Rao",
+      "specialization": "Pediatrician",
+      "city": "Delhi",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D034",
+      "name": "Dr. Qasim Upadhyay",
+      "specialization": "Pediatrician",
+      "city": "Delhi",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D035",
+      "name": "Dr. Radhika Yadav",
+      "specialization": "Psychiatrist",
+      "city": "Delhi",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D036",
+      "name": "Dr. Sameer Chopra",
+      "specialization": "Pulmonologist",
+      "city": "Delhi",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D037",
+      "name": "Dr. Tanvi Bansal",
+      "specialization": "Gastroenterologist",
+      "city": "Delhi",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D038",
+      "name": "Dr. Uday Ekbote",
+      "specialization": "Gastroenterologist",
+      "city": "Delhi",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D039",
+      "name": "Dr. Varsha Hegde",
+      "specialization": "Neurologist",
+      "city": "Delhi",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D040",
+      "name": "Dr. Wasim Khurana",
+      "specialization": "Neurologist",
+      "city": "Delhi",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D041",
+      "name": "Dr. Yamini Nanda",
+      "specialization": "Gynecologist",
+      "city": "Delhi",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D042",
+      "name": "Dr. Zoya Qazi",
+      "specialization": "Gynecologist",
+      "city": "Delhi",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D043",
+      "name": "Dr. Aditya Trivedi",
+      "specialization": "General Physician",
+      "city": "Mumbai",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D044",
+      "name": "Dr. Bharti Wadhwa",
+      "specialization": "General Physician",
+      "city": "Mumbai",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D045",
+      "name": "Dr. Chirag Bhatia",
+      "specialization": "General Physician",
+      "city": "Mumbai",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D046",
+      "name": "Dr. Devika Agarwal",
+      "specialization": "General Physician",
+      "city": "Mumbai",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D047",
+      "name": "Dr. Eshan Dutta",
+      "specialization": "General Physician",
+      "city": "Mumbai",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D048",
+      "name": "Dr. Anil Ghosh",
+      "specialization": "General Physician",
+      "city": "Mumbai",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D049",
+      "name": "Dr. Bhavna Jain",
+      "specialization": "Cardiologist",
+      "city": "Mumbai",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D050",
+      "name": "Dr. Chetan Mishra",
+      "specialization": "Cardiologist",
+      "city": "Mumbai",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D051",
+      "name": "Dr. Deepa Pillai",
+      "specialization": "Dermatologist",
+      "city": "Mumbai",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D052",
+      "name": "Dr. Esha Saxena",
+      "specialization": "Dermatologist",
+      "city": "Mumbai",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D053",
+      "name": "Dr. Farhan Varghese",
+      "specialization": "Dermatologist",
+      "city": "Mumbai",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D054",
+      "name": "Dr. Gauri Zaidi",
+      "specialization": "ENT Specialist",
+      "city": "Mumbai",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D055",
+      "name": "Dr. Harsh Dixit",
+      "specialization": "ENT Specialist",
+      "city": "Mumbai",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D056",
+      "name": "Dr. Ishita Chawla",
+      "specialization": "Orthopedic",
+      "city": "Mumbai",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D057",
+      "name": "Dr. Jatin Fernandes",
+      "specialization": "Orthopedic",
+      "city": "Mumbai",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D058",
+      "name": "Dr. Kirti Inamdar",
+      "specialization": "Orthopedic",
+      "city": "Mumbai",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D059",
+      "name": "Dr. Lalit Luthra",
+      "specialization": "Pediatrician",
+      "city": "Mumbai",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D060",
+      "name": "Dr. Madhavi Oberoi",
+      "specialization": "Pediatrician",
+      "city": "Mumbai",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D061",
+      "name": "Dr. Nikhil Rao",
+      "specialization": "Pediatrician",
+      "city": "Mumbai",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D062",
+      "name": "Dr. Ojas Upadhyay",
+      "specialization": "Psychiatrist",
+      "city": "Mumbai",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D063",
+      "name": "Dr. Pallavi Yadav",
+      "specialization": "Psychiatrist",
+      "city": "Mumbai",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D064",
+      "name": "Dr. Qasim Chopra",
+      "specialization": "Pulmonologist",
+      "city": "Mumbai",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D065",
+      "name": "Dr. Radhika Bansal",
+      "specialization": "Pulmonologist",
+      "city": "Mumbai",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D066",
+      "name": "Dr. Sameer Ekbote",
+      "specialization": "Gastroenterologist",
+      "city": "Mumbai",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D067",
+      "name": "Dr. Tanvi Hegde",
+      "specialization": "Gastroenterologist",
+      "city": "Mumbai",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D068",
+      "name": "Dr. Uday Khurana",
+      "specialization": "Neurologist",
+      "city": "Mumbai",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D069",
+      "name": "Dr. Varsha Nanda",
+      "specialization": "Gynecologist",
+      "city": "Mumbai",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D070",
+      "name": "Dr. Wasim Qazi",
+      "specialization": "Gynecologist",
+      "city": "Mumbai",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D071",
+      "name": "Dr. Yamini Trivedi",
+      "specialization": "General Physician",
+      "city": "Bangalore",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D072",
+      "name": "Dr. Zoya Wadhwa",
+      "specialization": "General Physician",
+      "city": "Bangalore",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D073",
+      "name": "Dr. Aditya Bhatia",
+      "specialization": "General Physician",
+      "city": "Bangalore",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D074",
+      "name": "Dr. Bharti Agarwal",
+      "specialization": "General Physician",
+      "city": "Bangalore",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D075",
+      "name": "Dr. Chirag Dutta",
+      "specialization": "General Physician",
+      "city": "Bangalore",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D076",
+      "name": "Dr. Devika Ghosh",
+      "specialization": "General Physician",
+      "city": "Bangalore",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D077",
+      "name": "Dr. Eshan Jain",
+      "specialization": "Cardiologist",
+      "city": "Bangalore",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D078",
+      "name": "Dr. Anil Mishra",
+      "specialization": "Cardiologist",
+      "city": "Bangalore",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D079",
+      "name": "Dr. Bhavna Pillai",
+      "specialization": "Cardiologist",
+      "city": "Bangalore",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D080",
+      "name": "Dr. Chetan Saxena",
+      "specialization": "Dermatologist",
+      "city": "Bangalore",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D081",
+      "name": "Dr. Deepa Varghese",
+      "specialization": "Dermatologist",
+      "city": "Bangalore",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D082",
+      "name": "Dr. Esha Zaidi",
+      "specialization": "ENT Specialist",
+      "city": "Bangalore",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D083",
+      "name": "Dr. Farhan Dixit",
+      "specialization": "ENT Specialist",
+      "city": "Bangalore",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D084",
+      "name": "Dr. Gauri Chawla",
+      "specialization": "ENT Specialist",
+      "city": "Bangalore",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D085",
+      "name": "Dr. Harsh Fernandes",
+      "specialization": "Orthopedic",
+      "city": "Bangalore",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D086",
+      "name": "Dr. Ishita Inamdar",
+      "specialization": "Orthopedic",
+      "city": "Bangalore",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D087",
+      "name": "Dr. Jatin Luthra",
+      "specialization": "Orthopedic",
+      "city": "Bangalore",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D088",
+      "name": "Dr. Kirti Oberoi",
+      "specialization": "Pediatrician",
+      "city": "Bangalore",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D089",
+      "name": "Dr. Lalit Rao",
+      "specialization": "Pediatrician",
+      "city": "Bangalore",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D090",
+      "name": "Dr. Madhavi Upadhyay",
+      "specialization": "Pediatrician",
+      "city": "Bangalore",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D091",
+      "name": "Dr. Nikhil Yadav",
+      "specialization": "Psychiatrist",
+      "city": "Bangalore",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D092",
+      "name": "Dr. Ojas Chopra",
+      "specialization": "Psychiatrist",
+      "city": "Bangalore",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D093",
+      "name": "Dr. Pallavi Bansal",
+      "specialization": "Pulmonologist",
+      "city": "Bangalore",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D094",
+      "name": "Dr. Qasim Ekbote",
+      "specialization": "Pulmonologist",
+      "city": "Bangalore",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D095",
+      "name": "Dr. Radhika Hegde",
+      "specialization": "Gastroenterologist",
+      "city": "Bangalore",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D096",
+      "name": "Dr. Sameer Khurana",
+      "specialization": "Gastroenterologist",
+      "city": "Bangalore",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D097",
+      "name": "Dr. Tanvi Nanda",
+      "specialization": "Neurologist",
+      "city": "Bangalore",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D098",
+      "name": "Dr. Uday Qazi",
+      "specialization": "Neurologist",
+      "city": "Bangalore",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D099",
+      "name": "Dr. Varsha Trivedi",
+      "specialization": "Gynecologist",
+      "city": "Bangalore",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D100",
+      "name": "Dr. Wasim Wadhwa",
+      "specialization": "Gynecologist",
+      "city": "Bangalore",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D101",
+      "name": "Dr. Yamini Bhatia",
+      "specialization": "General Physician",
+      "city": "Chennai",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D102",
+      "name": "Dr. Zoya Agarwal",
+      "specialization": "General Physician",
+      "city": "Chennai",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D103",
+      "name": "Dr. Aditya Dutta",
+      "specialization": "General Physician",
+      "city": "Chennai",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D104",
+      "name": "Dr. Bharti Ghosh",
+      "specialization": "General Physician",
+      "city": "Chennai",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D105",
+      "name": "Dr. Chirag Jain",
+      "specialization": "General Physician",
+      "city": "Chennai",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D106",
+      "name": "Dr. Devika Mishra",
+      "specialization": "Cardiologist",
+      "city": "Chennai",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D107",
+      "name": "Dr. Eshan Pillai",
+      "specialization": "Cardiologist",
+      "city": "Chennai",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D108",
+      "name": "Dr. Anil Saxena",
+      "specialization": "Cardiologist",
+      "city": "Chennai",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D109",
+      "name": "Dr. Bhavna Varghese",
+      "specialization": "Dermatologist",
+      "city": "Chennai",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D110",
+      "name": "Dr. Chetan Zaidi",
+      "specialization": "Dermatologist",
+      "city": "Chennai",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D111",
+      "name": "Dr. Deepa Dixit",
+      "specialization": "Dermatologist",
+      "city": "Chennai",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D112",
+      "name": "Dr. Esha Chawla",
+      "specialization": "ENT Specialist",
+      "city": "Chennai",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D113",
+      "name": "Dr. Farhan Fernandes",
+      "specialization": "ENT Specialist",
+      "city": "Chennai",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D114",
+      "name": "Dr. Gauri Inamdar",
+      "specialization": "ENT Specialist",
+      "city": "Chennai",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D115",
+      "name": "Dr. Harsh Luthra",
+      "specialization": "Orthopedic",
+      "city": "Chennai",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D116",
+      "name": "Dr. Ishita Oberoi",
+      "specialization": "Orthopedic",
+      "city": "Chennai",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D117",
+      "name": "Dr. Jatin Rao",
+      "specialization": "Orthopedic",
+      "city": "Chennai",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D118",
+      "name": "Dr. Kirti Upadhyay",
+      "specialization": "Pediatrician",
+      "city": "Chennai",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D119",
+      "name": "Dr. Lalit Yadav",
+      "specialization": "Pediatrician",
+      "city": "Chennai",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D120",
+      "name": "Dr. Madhavi Chopra",
+      "specialization": "Pediatrician",
+      "city": "Chennai",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D121",
+      "name": "Dr. Nikhil Bansal",
+      "specialization": "Psychiatrist",
+      "city": "Chennai",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D122",
+      "name": "Dr. Ojas Ekbote",
+      "specialization": "Psychiatrist",
+      "city": "Chennai",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D123",
+      "name": "Dr. Pallavi Hegde",
+      "specialization": "Pulmonologist",
+      "city": "Chennai",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D124",
+      "name": "Dr. Qasim Khurana",
+      "specialization": "Pulmonologist",
+      "city": "Chennai",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D125",
+      "name": "Dr. Radhika Nanda",
+      "specialization": "Gastroenterologist",
+      "city": "Chennai",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D126",
+      "name": "Dr. Sameer Qazi",
+      "specialization": "Gastroenterologist",
+      "city": "Chennai",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D127",
+      "name": "Dr. Tanvi Trivedi",
+      "specialization": "Neurologist",
+      "city": "Chennai",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D128",
+      "name": "Dr. Uday Wadhwa",
+      "specialization": "Neurologist",
+      "city": "Chennai",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D129",
+      "name": "Dr. Varsha Bhatia",
+      "specialization": "Gynecologist",
+      "city": "Chennai",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D130",
+      "name": "Dr. Wasim Agarwal",
+      "specialization": "General Physician",
+      "city": "Hyderabad",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D131",
+      "name": "Dr. Yamini Dutta",
+      "specialization": "General Physician",
+      "city": "Hyderabad",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D132",
+      "name": "Dr. Zoya Ghosh",
+      "specialization": "General Physician",
+      "city": "Hyderabad",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D133",
+      "name": "Dr. Aditya Jain",
+      "specialization": "General Physician",
+      "city": "Hyderabad",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D134",
+      "name": "Dr. Bharti Mishra",
+      "specialization": "General Physician",
+      "city": "Hyderabad",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D135",
+      "name": "Dr. Chirag Pillai",
+      "specialization": "General Physician",
+      "city": "Hyderabad",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D136",
+      "name": "Dr. Devika Saxena",
+      "specialization": "Cardiologist",
+      "city": "Hyderabad",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D137",
+      "name": "Dr. Eshan Varghese",
+      "specialization": "Cardiologist",
+      "city": "Hyderabad",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D138",
+      "name": "Dr. Anil Zaidi",
+      "specialization": "Cardiologist",
+      "city": "Hyderabad",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D139",
+      "name": "Dr. Bhavna Dixit",
+      "specialization": "Dermatologist",
+      "city": "Hyderabad",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D140",
+      "name": "Dr. Chetan Chawla",
+      "specialization": "Dermatologist",
+      "city": "Hyderabad",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D141",
+      "name": "Dr. Deepa Fernandes",
+      "specialization": "Dermatologist",
+      "city": "Hyderabad",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D142",
+      "name": "Dr. Esha Inamdar",
+      "specialization": "ENT Specialist",
+      "city": "Hyderabad",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D143",
+      "name": "Dr. Farhan Luthra",
+      "specialization": "ENT Specialist",
+      "city": "Hyderabad",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D144",
+      "name": "Dr. Gauri Oberoi",
+      "specialization": "ENT Specialist",
+      "city": "Hyderabad",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D145",
+      "name": "Dr. Harsh Rao",
+      "specialization": "Orthopedic",
+      "city": "Hyderabad",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D146",
+      "name": "Dr. Ishita Upadhyay",
+      "specialization": "Orthopedic",
+      "city": "Hyderabad",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D147",
+      "name": "Dr. Jatin Yadav",
+      "specialization": "Pediatrician",
+      "city": "Hyderabad",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D148",
+      "name": "Dr. Kirti Chopra",
+      "specialization": "Pediatrician",
+      "city": "Hyderabad",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D149",
+      "name": "Dr. Lalit Bansal",
+      "specialization": "Pediatrician",
+      "city": "Hyderabad",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D150",
+      "name": "Dr. Madhavi Ekbote",
+      "specialization": "Psychiatrist",
+      "city": "Hyderabad",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D151",
+      "name": "Dr. Nikhil Hegde",
+      "specialization": "Psychiatrist",
+      "city": "Hyderabad",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D152",
+      "name": "Dr. Ojas Khurana",
+      "specialization": "Pulmonologist",
+      "city": "Hyderabad",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D153",
+      "name": "Dr. Pallavi Nanda",
+      "specialization": "Pulmonologist",
+      "city": "Hyderabad",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D154",
+      "name": "Dr. Qasim Qazi",
+      "specialization": "Gastroenterologist",
+      "city": "Hyderabad",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D155",
+      "name": "Dr. Radhika Trivedi",
+      "specialization": "Gastroenterologist",
+      "city": "Hyderabad",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D156",
+      "name": "Dr. Sameer Wadhwa",
+      "specialization": "Neurologist",
+      "city": "Hyderabad",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D157",
+      "name": "Dr. Tanvi Bhatia",
+      "specialization": "Neurologist",
+      "city": "Hyderabad",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D158",
+      "name": "Dr. Uday Agarwal",
+      "specialization": "Gynecologist",
+      "city": "Hyderabad",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D159",
+      "name": "Dr. Varsha Dutta",
+      "specialization": "Gynecologist",
+      "city": "Hyderabad",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D160",
+      "name": "Dr. Wasim Ghosh",
+      "specialization": "General Physician",
+      "city": "Pune",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D161",
+      "name": "Dr. Yamini Jain",
+      "specialization": "General Physician",
+      "city": "Pune",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D162",
+      "name": "Dr. Zoya Mishra",
+      "specialization": "General Physician",
+      "city": "Pune",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D163",
+      "name": "Dr. Aditya Pillai",
+      "specialization": "General Physician",
+      "city": "Pune",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D164",
+      "name": "Dr. Bharti Saxena",
+      "specialization": "General Physician",
+      "city": "Pune",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D165",
+      "name": "Dr. Chirag Varghese",
+      "specialization": "General Physician",
+      "city": "Pune",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D166",
+      "name": "Dr. Devika Zaidi",
+      "specialization": "Cardiologist",
+      "city": "Pune",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D167",
+      "name": "Dr. Eshan Dixit",
+      "specialization": "Cardiologist",
+      "city": "Pune",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D168",
+      "name": "Dr. Anil Chawla",
+      "specialization": "Cardiologist",
+      "city": "Pune",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D169",
+      "name": "Dr. Bhavna Fernandes",
+      "specialization": "Dermatologist",
+      "city": "Pune",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D170",
+      "name": "Dr. Chetan Inamdar",
+      "specialization": "Dermatologist",
+      "city": "Pune",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D171",
+      "name": "Dr. Deepa Luthra",
+      "specialization": "Dermatologist",
+      "city": "Pune",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D172",
+      "name": "Dr. Esha Oberoi",
+      "specialization": "ENT Specialist",
+      "city": "Pune",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D173",
+      "name": "Dr. Farhan Rao",
+      "specialization": "ENT Specialist",
+      "city": "Pune",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D174",
+      "name": "Dr. Gauri Upadhyay",
+      "specialization": "ENT Specialist",
+      "city": "Pune",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D175",
+      "name": "Dr. Harsh Yadav",
+      "specialization": "Orthopedic",
+      "city": "Pune",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D176",
+      "name": "Dr. Ishita Chopra",
+      "specialization": "Orthopedic",
+      "city": "Pune",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D177",
+      "name": "Dr. Jatin Bansal",
+      "specialization": "Orthopedic",
+      "city": "Pune",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D178",
+      "name": "Dr. Kirti Ekbote",
+      "specialization": "Pediatrician",
+      "city": "Pune",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D179",
+      "name": "Dr. Lalit Hegde",
+      "specialization": "Pediatrician",
+      "city": "Pune",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D180",
+      "name": "Dr. Madhavi Khurana",
+      "specialization": "Pediatrician",
+      "city": "Pune",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D181",
+      "name": "Dr. Nikhil Nanda",
+      "specialization": "Psychiatrist",
+      "city": "Pune",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D182",
+      "name": "Dr. Ojas Qazi",
+      "specialization": "Psychiatrist",
+      "city": "Pune",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D183",
+      "name": "Dr. Pallavi Trivedi",
+      "specialization": "Pulmonologist",
+      "city": "Pune",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D184",
+      "name": "Dr. Qasim Wadhwa",
+      "specialization": "Pulmonologist",
+      "city": "Pune",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D185",
+      "name": "Dr. Radhika Bhatia",
+      "specialization": "Gastroenterologist",
+      "city": "Pune",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D186",
+      "name": "Dr. Sameer Agarwal",
+      "specialization": "Neurologist",
+      "city": "Pune",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D187",
+      "name": "Dr. Tanvi Dutta",
+      "specialization": "Neurologist",
+      "city": "Pune",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D188",
+      "name": "Dr. Uday Ghosh",
+      "specialization": "Gynecologist",
+      "city": "Pune",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D189",
+      "name": "Dr. Varsha Jain",
+      "specialization": "Gynecologist",
+      "city": "Pune",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D190",
+      "name": "Dr. Wasim Mishra",
+      "specialization": "General Physician",
+      "city": "Kolkata",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D191",
+      "name": "Dr. Yamini Pillai",
+      "specialization": "General Physician",
+      "city": "Kolkata",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D192",
+      "name": "Dr. Zoya Saxena",
+      "specialization": "General Physician",
+      "city": "Kolkata",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D193",
+      "name": "Dr. Aditya Varghese",
+      "specialization": "General Physician",
+      "city": "Kolkata",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D194",
+      "name": "Dr. Bharti Zaidi",
+      "specialization": "General Physician",
+      "city": "Kolkata",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D195",
+      "name": "Dr. Chirag Dixit",
+      "specialization": "General Physician",
+      "city": "Kolkata",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D196",
+      "name": "Dr. Devika Chawla",
+      "specialization": "Cardiologist",
+      "city": "Kolkata",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D197",
+      "name": "Dr. Eshan Fernandes",
+      "specialization": "Cardiologist",
+      "city": "Kolkata",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D198",
+      "name": "Dr. Anil Inamdar",
+      "specialization": "Cardiologist",
+      "city": "Kolkata",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D199",
+      "name": "Dr. Bhavna Luthra",
+      "specialization": "Dermatologist",
+      "city": "Kolkata",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D200",
+      "name": "Dr. Chetan Oberoi",
+      "specialization": "Dermatologist",
+      "city": "Kolkata",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D201",
+      "name": "Dr. Deepa Rao",
+      "specialization": "ENT Specialist",
+      "city": "Kolkata",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D202",
+      "name": "Dr. Esha Upadhyay",
+      "specialization": "ENT Specialist",
+      "city": "Kolkata",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D203",
+      "name": "Dr. Farhan Yadav",
+      "specialization": "ENT Specialist",
+      "city": "Kolkata",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D204",
+      "name": "Dr. Gauri Chopra",
+      "specialization": "Orthopedic",
+      "city": "Kolkata",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D205",
+      "name": "Dr. Harsh Bansal",
+      "specialization": "Orthopedic",
+      "city": "Kolkata",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D206",
+      "name": "Dr. Ishita Ekbote",
+      "specialization": "Orthopedic",
+      "city": "Kolkata",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D207",
+      "name": "Dr. Jatin Hegde",
+      "specialization": "Pediatrician",
+      "city": "Kolkata",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D208",
+      "name": "Dr. Kirti Khurana",
+      "specialization": "Pediatrician",
+      "city": "Kolkata",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D209",
+      "name": "Dr. Lalit Nanda",
+      "specialization": "Pediatrician",
+      "city": "Kolkata",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D210",
+      "name": "Dr. Madhavi Qazi",
+      "specialization": "Psychiatrist",
+      "city": "Kolkata",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D211",
+      "name": "Dr. Nikhil Trivedi",
+      "specialization": "Psychiatrist",
+      "city": "Kolkata",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D212",
+      "name": "Dr. Ojas Wadhwa",
+      "specialization": "Pulmonologist",
+      "city": "Kolkata",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D213",
+      "name": "Dr. Pallavi Bhatia",
+      "specialization": "Pulmonologist",
+      "city": "Kolkata",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D214",
+      "name": "Dr. Qasim Agarwal",
+      "specialization": "Gastroenterologist",
+      "city": "Kolkata",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D215",
+      "name": "Dr. Radhika Dutta",
+      "specialization": "Gastroenterologist",
+      "city": "Kolkata",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D216",
+      "name": "Dr. Sameer Ghosh",
+      "specialization": "Neurologist",
+      "city": "Kolkata",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D217",
+      "name": "Dr. Tanvi Jain",
+      "specialization": "Neurologist",
+      "city": "Kolkata",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D218",
+      "name": "Dr. Uday Mishra",
+      "specialization": "Gynecologist",
+      "city": "Kolkata",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D219",
+      "name": "Dr. Varsha Pillai",
+      "specialization": "Gynecologist",
+      "city": "Kolkata",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D220",
+      "name": "Dr. Wasim Saxena",
+      "specialization": "General Physician",
+      "city": "Ahmedabad",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D221",
+      "name": "Dr. Yamini Varghese",
+      "specialization": "General Physician",
+      "city": "Ahmedabad",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D222",
+      "name": "Dr. Zoya Zaidi",
+      "specialization": "General Physician",
+      "city": "Ahmedabad",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D223",
+      "name": "Dr. Aditya Dixit",
+      "specialization": "General Physician",
+      "city": "Ahmedabad",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D224",
+      "name": "Dr. Bharti Chawla",
+      "specialization": "General Physician",
+      "city": "Ahmedabad",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D225",
+      "name": "Dr. Chirag Fernandes",
+      "specialization": "General Physician",
+      "city": "Ahmedabad",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D226",
+      "name": "Dr. Devika Inamdar",
+      "specialization": "Cardiologist",
+      "city": "Ahmedabad",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D227",
+      "name": "Dr. Eshan Luthra",
+      "specialization": "Cardiologist",
+      "city": "Ahmedabad",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D228",
+      "name": "Dr. Anil Oberoi",
+      "specialization": "Cardiologist",
+      "city": "Ahmedabad",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D229",
+      "name": "Dr. Bhavna Rao",
+      "specialization": "Dermatologist",
+      "city": "Ahmedabad",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D230",
+      "name": "Dr. Chetan Upadhyay",
+      "specialization": "Dermatologist",
+      "city": "Ahmedabad",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D231",
+      "name": "Dr. Deepa Yadav",
+      "specialization": "Dermatologist",
+      "city": "Ahmedabad",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D232",
+      "name": "Dr. Esha Chopra",
+      "specialization": "ENT Specialist",
+      "city": "Ahmedabad",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D233",
+      "name": "Dr. Farhan Bansal",
+      "specialization": "ENT Specialist",
+      "city": "Ahmedabad",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D234",
+      "name": "Dr. Gauri Ekbote",
+      "specialization": "ENT Specialist",
+      "city": "Ahmedabad",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D235",
+      "name": "Dr. Harsh Hegde",
+      "specialization": "Orthopedic",
+      "city": "Ahmedabad",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D236",
+      "name": "Dr. Ishita Khurana",
+      "specialization": "Orthopedic",
+      "city": "Ahmedabad",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D237",
+      "name": "Dr. Jatin Nanda",
+      "specialization": "Orthopedic",
+      "city": "Ahmedabad",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D238",
+      "name": "Dr. Kirti Qazi",
+      "specialization": "Pediatrician",
+      "city": "Ahmedabad",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D239",
+      "name": "Dr. Lalit Trivedi",
+      "specialization": "Pediatrician",
+      "city": "Ahmedabad",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D240",
+      "name": "Dr. Madhavi Wadhwa",
+      "specialization": "Psychiatrist",
+      "city": "Ahmedabad",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D241",
+      "name": "Dr. Nikhil Bhatia",
+      "specialization": "Psychiatrist",
+      "city": "Ahmedabad",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D242",
+      "name": "Dr. Ojas Agarwal",
+      "specialization": "Pulmonologist",
+      "city": "Ahmedabad",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D243",
+      "name": "Dr. Pallavi Dutta",
+      "specialization": "Pulmonologist",
+      "city": "Ahmedabad",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D244",
+      "name": "Dr. Qasim Ghosh",
+      "specialization": "Gastroenterologist",
+      "city": "Ahmedabad",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D245",
+      "name": "Dr. Radhika Jain",
+      "specialization": "Gastroenterologist",
+      "city": "Ahmedabad",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D246",
+      "name": "Dr. Sameer Mishra",
+      "specialization": "Neurologist",
+      "city": "Ahmedabad",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D247",
+      "name": "Dr. Tanvi Pillai",
+      "specialization": "Neurologist",
+      "city": "Ahmedabad",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D248",
+      "name": "Dr. Uday Saxena",
+      "specialization": "Gynecologist",
+      "city": "Ahmedabad",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D249",
+      "name": "Dr. Varsha Varghese",
+      "specialization": "Gynecologist",
+      "city": "Ahmedabad",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D250",
+      "name": "Dr. Wasim Zaidi",
+      "specialization": "General Physician",
+      "city": "Jaipur",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D251",
+      "name": "Dr. Yamini Dixit",
+      "specialization": "General Physician",
+      "city": "Jaipur",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D252",
+      "name": "Dr. Zoya Chawla",
+      "specialization": "General Physician",
+      "city": "Jaipur",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D253",
+      "name": "Dr. Aditya Fernandes",
+      "specialization": "General Physician",
+      "city": "Jaipur",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D254",
+      "name": "Dr. Bharti Inamdar",
+      "specialization": "General Physician",
+      "city": "Jaipur",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D255",
+      "name": "Dr. Chirag Luthra",
+      "specialization": "General Physician",
+      "city": "Jaipur",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D256",
+      "name": "Dr. Devika Oberoi",
+      "specialization": "Cardiologist",
+      "city": "Jaipur",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D257",
+      "name": "Dr. Eshan Rao",
+      "specialization": "Cardiologist",
+      "city": "Jaipur",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D258",
+      "name": "Dr. Anil Upadhyay",
+      "specialization": "Cardiologist",
+      "city": "Jaipur",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D259",
+      "name": "Dr. Bhavna Yadav",
+      "specialization": "Dermatologist",
+      "city": "Jaipur",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D260",
+      "name": "Dr. Chetan Chopra",
+      "specialization": "Dermatologist",
+      "city": "Jaipur",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D261",
+      "name": "Dr. Deepa Bansal",
+      "specialization": "Dermatologist",
+      "city": "Jaipur",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D262",
+      "name": "Dr. Esha Ekbote",
+      "specialization": "ENT Specialist",
+      "city": "Jaipur",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D263",
+      "name": "Dr. Farhan Hegde",
+      "specialization": "ENT Specialist",
+      "city": "Jaipur",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D264",
+      "name": "Dr. Gauri Khurana",
+      "specialization": "ENT Specialist",
+      "city": "Jaipur",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D265",
+      "name": "Dr. Harsh Nanda",
+      "specialization": "Orthopedic",
+      "city": "Jaipur",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D266",
+      "name": "Dr. Ishita Qazi",
+      "specialization": "Orthopedic",
+      "city": "Jaipur",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D267",
+      "name": "Dr. Jatin Trivedi",
+      "specialization": "Orthopedic",
+      "city": "Jaipur",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D268",
+      "name": "Dr. Kirti Wadhwa",
+      "specialization": "Pediatrician",
+      "city": "Jaipur",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D269",
+      "name": "Dr. Lalit Bhatia",
+      "specialization": "Pediatrician",
+      "city": "Jaipur",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D270",
+      "name": "Dr. Madhavi Agarwal",
+      "specialization": "Pediatrician",
+      "city": "Jaipur",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D271",
+      "name": "Dr. Nikhil Dutta",
+      "specialization": "Psychiatrist",
+      "city": "Jaipur",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D272",
+      "name": "Dr. Ojas Ghosh",
+      "specialization": "Psychiatrist",
+      "city": "Jaipur",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D273",
+      "name": "Dr. Pallavi Jain",
+      "specialization": "Pulmonologist",
+      "city": "Jaipur",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D274",
+      "name": "Dr. Qasim Mishra",
+      "specialization": "Pulmonologist",
+      "city": "Jaipur",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D275",
+      "name": "Dr. Radhika Pillai",
+      "specialization": "Gastroenterologist",
+      "city": "Jaipur",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D276",
+      "name": "Dr. Sameer Saxena",
+      "specialization": "Gastroenterologist",
+      "city": "Jaipur",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D277",
+      "name": "Dr. Tanvi Varghese",
+      "specialization": "Neurologist",
+      "city": "Jaipur",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D278",
+      "name": "Dr. Uday Zaidi",
+      "specialization": "Neurologist",
+      "city": "Jaipur",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D279",
+      "name": "Dr. Varsha Dixit",
+      "specialization": "Gynecologist",
+      "city": "Jaipur",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D280",
+      "name": "Dr. Wasim Chawla",
+      "specialization": "Gynecologist",
+      "city": "Jaipur",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D281",
+      "name": "Dr. Yamini Fernandes",
+      "specialization": "General Physician",
+      "city": "Lucknow",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D282",
+      "name": "Dr. Zoya Inamdar",
+      "specialization": "General Physician",
+      "city": "Lucknow",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D283",
+      "name": "Dr. Aditya Luthra",
+      "specialization": "General Physician",
+      "city": "Lucknow",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D284",
+      "name": "Dr. Bharti Oberoi",
+      "specialization": "General Physician",
+      "city": "Lucknow",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D285",
+      "name": "Dr. Chirag Rao",
+      "specialization": "General Physician",
+      "city": "Lucknow",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D286",
+      "name": "Dr. Devika Upadhyay",
+      "specialization": "General Physician",
+      "city": "Lucknow",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D287",
+      "name": "Dr. Eshan Yadav",
+      "specialization": "Cardiologist",
+      "city": "Lucknow",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D288",
+      "name": "Dr. Anil Chopra",
+      "specialization": "Cardiologist",
+      "city": "Lucknow",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D289",
+      "name": "Dr. Bhavna Bansal",
+      "specialization": "Cardiologist",
+      "city": "Lucknow",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D290",
+      "name": "Dr. Chetan Ekbote",
+      "specialization": "Dermatologist",
+      "city": "Lucknow",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D291",
+      "name": "Dr. Deepa Hegde",
+      "specialization": "Dermatologist",
+      "city": "Lucknow",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D292",
+      "name": "Dr. Esha Khurana",
+      "specialization": "Dermatologist",
+      "city": "Lucknow",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D293",
+      "name": "Dr. Farhan Nanda",
+      "specialization": "ENT Specialist",
+      "city": "Lucknow",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D294",
+      "name": "Dr. Gauri Qazi",
+      "specialization": "ENT Specialist",
+      "city": "Lucknow",
+      "experience_years": 10,
+      "rating": 4.7,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D295",
+      "name": "Dr. Harsh Trivedi",
+      "specialization": "ENT Specialist",
+      "city": "Lucknow",
+      "experience_years": 11,
+      "rating": 4.8,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D296",
+      "name": "Dr. Ishita Wadhwa",
+      "specialization": "Orthopedic",
+      "city": "Lucknow",
+      "experience_years": 12,
+      "rating": 4.9,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D297",
+      "name": "Dr. Jatin Bhatia",
+      "specialization": "Orthopedic",
+      "city": "Lucknow",
+      "experience_years": 13,
+      "rating": 4.1,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D298",
+      "name": "Dr. Kirti Agarwal",
+      "specialization": "Orthopedic",
+      "city": "Lucknow",
+      "experience_years": 14,
+      "rating": 4.2,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D299",
+      "name": "Dr. Lalit Dutta",
+      "specialization": "Pediatrician",
+      "city": "Lucknow",
+      "experience_years": 15,
+      "rating": 4.3,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D300",
+      "name": "Dr. Madhavi Ghosh",
+      "specialization": "Pediatrician",
+      "city": "Lucknow",
+      "experience_years": 16,
+      "rating": 4.4,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D301",
+      "name": "Dr. Nikhil Jain",
+      "specialization": "Pediatrician",
+      "city": "Lucknow",
+      "experience_years": 17,
+      "rating": 4.5,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D302",
+      "name": "Dr. Ojas Mishra",
+      "specialization": "Psychiatrist",
+      "city": "Lucknow",
+      "experience_years": 18,
+      "rating": 4.6,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D303",
+      "name": "Dr. Pallavi Pillai",
+      "specialization": "Psychiatrist",
+      "city": "Lucknow",
+      "experience_years": 19,
+      "rating": 4.7,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D304",
+      "name": "Dr. Qasim Saxena",
+      "specialization": "Pulmonologist",
+      "city": "Lucknow",
+      "experience_years": 20,
+      "rating": 4.8,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D305",
+      "name": "Dr. Radhika Varghese",
+      "specialization": "Pulmonologist",
+      "city": "Lucknow",
+      "experience_years": 21,
+      "rating": 4.9,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D306",
+      "name": "Dr. Sameer Zaidi",
+      "specialization": "Gastroenterologist",
+      "city": "Lucknow",
+      "experience_years": 4,
+      "rating": 4.1,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D307",
+      "name": "Dr. Tanvi Dixit",
+      "specialization": "Gastroenterologist",
+      "city": "Lucknow",
+      "experience_years": 5,
+      "rating": 4.2,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    },
+    {
+      "id": "D308",
+      "name": "Dr. Uday Chawla",
+      "specialization": "Neurologist",
+      "city": "Lucknow",
+      "experience_years": 6,
+      "rating": 4.3,
+      "available_slots": [
+        "09:15 AM",
+        "11:15 AM",
+        "02:00 PM",
+        "04:30 PM"
+      ]
+    },
+    {
+      "id": "D309",
+      "name": "Dr. Varsha Fernandes",
+      "specialization": "Neurologist",
+      "city": "Lucknow",
+      "experience_years": 7,
+      "rating": 4.4,
+      "available_slots": [
+        "10:00 AM",
+        "12:00 PM",
+        "02:30 PM",
+        "05:00 PM",
+        "07:00 PM"
+      ]
+    },
+    {
+      "id": "D310",
+      "name": "Dr. Wasim Inamdar",
+      "specialization": "Gynecologist",
+      "city": "Lucknow",
+      "experience_years": 8,
+      "rating": 4.5,
+      "available_slots": [
+        "09:00 AM",
+        "10:30 AM",
+        "12:00 PM",
+        "03:00 PM",
+        "05:00 PM"
+      ]
+    },
+    {
+      "id": "D311",
+      "name": "Dr. Yamini Luthra",
+      "specialization": "Gynecologist",
+      "city": "Lucknow",
+      "experience_years": 9,
+      "rating": 4.6,
+      "available_slots": [
+        "08:30 AM",
+        "11:00 AM",
+        "01:30 PM",
+        "04:00 PM",
+        "06:00 PM"
+      ]
+    }
+  ],
+  "medicines": [
+    {
+      "id": "M001",
+      "name": "Paracetamol",
+      "used_for": [
+        "fever",
+        "headache",
+        "mild pain",
+        "flu",
+        "sore throat"
+      ],
+      "dosage": "500mg every 6 hours",
+      "price_inr": 25,
+      "otc": true
+    },
+    {
+      "id": "M002",
+      "name": "Combiflam",
+      "used_for": [
+        "pain",
+        "inflammation",
+        "fever",
+        "body ache"
+      ],
+      "dosage": "1 tablet twice daily after food",
+      "price_inr": 45,
+      "otc": true
+    },
+    {
+      "id": "M003",
+      "name": "Cetirizine",
+      "used_for": [
+        "allergies",
+        "cold",
+        "runny nose",
+        "sneezing",
+        "itching"
+      ],
+      "dosage": "10mg once daily at night",
+      "price_inr": 30,
+      "otc": true
+    },
+    {
+      "id": "M004",
+      "name": "Pantoprazole",
+      "used_for": [
+        "acidity",
+        "heartburn",
+        "stomach pain"
+      ],
+      "dosage": "40mg once daily before breakfast",
+      "price_inr": 60,
+      "otc": true
+    },
+    {
+      "id": "M005",
+      "name": "Azithromycin",
+      "used_for": [
+        "throat infection",
+        "respiratory infection",
+        "bacterial infection"
+      ],
+      "dosage": "500mg once daily for 3 days",
+      "price_inr": 85,
+      "otc": false,
+      "requires_prescription": true
+    },
+    {
+      "id": "M006",
+      "name": "ORS Sachet",
+      "used_for": [
+        "dehydration",
+        "diarrhea",
+        "vomiting"
+      ],
+      "dosage": "1 sachet dissolved in 1L water, sip throughout the day",
+      "price_inr": 15,
+      "otc": true
+    },
+    {
+      "id": "M007",
+      "name": "Aciloc 150",
+      "used_for": [
+        "acidity",
+        "indigestion",
+        "heartburn"
+      ],
+      "dosage": "150mg twice daily",
+      "price_inr": 35,
+      "otc": true
+    },
+    {
+      "id": "M008",
+      "name": "Cough Syrup (Dextromethorphan)",
+      "used_for": [
+        "cough",
+        "sore throat",
+        "cold",
+        "flu"
+      ],
+      "dosage": "10ml three times daily",
+      "price_inr": 85,
+      "otc": true
+    },
+    {
+      "id": "M009",
+      "name": "Strepsils",
+      "used_for": [
+        "sore throat",
+        "throat pain",
+        "cough"
+      ],
+      "dosage": "1 lozenge every 2\u20133 hours",
+      "price_inr": 40,
+      "otc": true
+    },
+    {
+      "id": "M010",
+      "name": "Domperidone",
+      "used_for": [
+        "nausea",
+        "vomiting",
+        "indigestion"
+      ],
+      "dosage": "10mg before meals",
+      "price_inr": 50,
+      "otc": true
+    },
+    {
+      "id": "M011",
+      "name": "Loperamide",
+      "used_for": [
+        "diarrhea"
+      ],
+      "dosage": "2mg after each loose stool, max 8mg/day",
+      "price_inr": 28,
+      "otc": true
+    },
+    {
+      "id": "M012",
+      "name": "Calamine Lotion",
+      "used_for": [
+        "itching",
+        "rash",
+        "skin irritation",
+        "allergies"
+      ],
+      "dosage": "Apply thinly to affected area 2\u20133 times daily",
+      "price_inr": 55,
+      "otc": true
+    },
+    {
+      "id": "M013",
+      "name": "Salbutamol Inhaler",
+      "used_for": [
+        "asthma",
+        "wheeze",
+        "shortness of breath",
+        "cough"
+      ],
+      "dosage": "1\u20132 puffs as needed",
+      "price_inr": 180,
+      "otc": false,
+      "requires_prescription": true
+    },
+    {
+      "id": "M014",
+      "name": "Metformin",
+      "used_for": [
+        "diabetes",
+        "high blood sugar"
+      ],
+      "dosage": "500mg twice daily after food",
+      "price_inr": 40,
+      "otc": false,
+      "requires_prescription": true
+    },
+    {
+      "id": "M015",
+      "name": "Amlodipine",
+      "used_for": [
+        "hypertension",
+        "high blood pressure"
+      ],
+      "dosage": "5mg once daily",
+      "price_inr": 35,
+      "otc": false,
+      "requires_prescription": true
+    },
+    {
+      "id": "M016",
+      "name": "Ibuprofen",
+      "used_for": [
+        "pain",
+        "headache",
+        "body ache",
+        "inflammation",
+        "back pain"
+      ],
+      "dosage": "400mg every 8 hours after food",
+      "price_inr": 32,
+      "otc": true
+    },
+    {
+      "id": "M017",
+      "name": "Oral Rehydration Zinc",
+      "used_for": [
+        "diarrhea",
+        "dehydration"
+      ],
+      "dosage": "20mg once daily for 14 days (as advised)",
+      "price_inr": 20,
+      "otc": true
+    },
+    {
+      "id": "M018",
+      "name": "Chlorpheniramine",
+      "used_for": [
+        "cold",
+        "sneezing",
+        "runny nose",
+        "allergies"
+      ],
+      "dosage": "4mg up to 3 times daily",
+      "price_inr": 18,
+      "otc": true
+    },
+    {
+      "id": "M019",
+      "name": "Dolo 650",
+      "used_for": [
+        "fever",
+        "headache",
+        "body ache",
+        "flu"
+      ],
+      "dosage": "650mg every 6-8 hours after food",
+      "price_inr": 30,
+      "otc": true
+    },
+    {
+      "id": "M020",
+      "name": "Crocin Advance",
+      "used_for": [
+        "fever",
+        "headache",
+        "mild pain"
+      ],
+      "dosage": "500mg every 6 hours",
+      "price_inr": 28,
+      "otc": true
+    },
+    {
+      "id": "M021",
+      "name": "Sinarest",
+      "used_for": [
+        "cold",
+        "runny nose",
+        "sneezing",
+        "fever"
+      ],
+      "dosage": "1 tablet three times daily",
+      "price_inr": 55,
+      "otc": true
+    },
+    {
+      "id": "M022",
+      "name": "Benadryl Cough Formula",
+      "used_for": [
+        "cough",
+        "cold",
+        "sore throat"
+      ],
+      "dosage": "10ml three times daily",
+      "price_inr": 95,
+      "otc": true
+    },
+    {
+      "id": "M023",
+      "name": "Vicks VapoRub",
+      "used_for": [
+        "cold",
+        "cough",
+        "blocked nose"
+      ],
+      "dosage": "Apply on chest and throat as needed",
+      "price_inr": 70,
+      "otc": true
+    },
+    {
+      "id": "M024",
+      "name": "Digene",
+      "used_for": [
+        "acidity",
+        "gas",
+        "indigestion",
+        "stomach pain"
+      ],
+      "dosage": "1-2 teaspoons after meals",
+      "price_inr": 40,
+      "otc": true
+    },
+    {
+      "id": "M025",
+      "name": "Eno",
+      "used_for": [
+        "acidity",
+        "heartburn",
+        "indigestion"
+      ],
+      "dosage": "1 sachet in water after meals",
+      "price_inr": 12,
+      "otc": true
+    },
+    {
+      "id": "M026",
+      "name": "Electral",
+      "used_for": [
+        "dehydration",
+        "diarrhea",
+        "vomiting"
+      ],
+      "dosage": "1 sachet in 1L water",
+      "price_inr": 22,
+      "otc": true
+    },
+    {
+      "id": "M027",
+      "name": "Meftal-Spas",
+      "used_for": [
+        "abdomen",
+        "cramps",
+        "period pain"
+      ],
+      "dosage": "1 tablet as advised after food",
+      "price_inr": 48,
+      "otc": false,
+      "requires_prescription": true
+    },
+    {
+      "id": "M028",
+      "name": "Volini Gel",
+      "used_for": [
+        "back pain",
+        "joint",
+        "sprain",
+        "body ache"
+      ],
+      "dosage": "Apply thinly 2-3 times daily",
+      "price_inr": 120,
+      "otc": true
+    },
+    {
+      "id": "M029",
+      "name": "Moov Spray",
+      "used_for": [
+        "back pain",
+        "muscle pain",
+        "sprain"
+      ],
+      "dosage": "Spray on affected area as needed",
+      "price_inr": 150,
+      "otc": true
+    },
+    {
+      "id": "M030",
+      "name": "Betadine Gargle",
+      "used_for": [
+        "sore throat",
+        "throat pain"
+      ],
+      "dosage": "Gargle 2-3 times daily",
+      "price_inr": 80,
+      "otc": true
+    },
+    {
+      "id": "M031",
+      "name": "Nasivion Nasal Drops",
+      "used_for": [
+        "cold",
+        "blocked nose",
+        "sinus"
+      ],
+      "dosage": "2 drops in each nostril twice daily",
+      "price_inr": 65,
+      "otc": true
+    },
+    {
+      "id": "M032",
+      "name": "Allegra 120",
+      "used_for": [
+        "allergies",
+        "sneezing",
+        "itching",
+        "rash"
+      ],
+      "dosage": "120mg once daily",
+      "price_inr": 110,
+      "otc": true
+    },
+    {
+      "id": "M033",
+      "name": "Soframycin Cream",
+      "used_for": [
+        "rash",
+        "skin irritation",
+        "minor cuts"
+      ],
+      "dosage": "Apply thinly twice daily",
+      "price_inr": 45,
+      "otc": true
+    },
+    {
+      "id": "M034",
+      "name": "Candid Cream",
+      "used_for": [
+        "rash",
+        "itching",
+        "skin infection"
+      ],
+      "dosage": "Apply twice daily",
+      "price_inr": 90,
+      "otc": true
+    },
+    {
+      "id": "M035",
+      "name": "Disprin",
+      "used_for": [
+        "headache",
+        "mild pain",
+        "fever"
+      ],
+      "dosage": "1 tablet dissolved in water",
+      "price_inr": 15,
+      "otc": true
+    },
+    {
+      "id": "M036",
+      "name": "Zincovit",
+      "used_for": [
+        "general discomfort",
+        "cold",
+        "flu"
+      ],
+      "dosage": "1 tablet daily after food",
+      "price_inr": 95,
+      "otc": true
+    },
+    {
+      "id": "M037",
+      "name": "Vitamin C 500",
+      "used_for": [
+        "cold",
+        "flu",
+        "general discomfort"
+      ],
+      "dosage": "1 tablet daily",
+      "price_inr": 60,
+      "otc": true
+    },
+    {
+      "id": "M038",
+      "name": "Ondansetron",
+      "used_for": [
+        "nausea",
+        "vomiting"
+      ],
+      "dosage": "4mg as advised",
+      "price_inr": 42,
+      "otc": false,
+      "requires_prescription": true
+    }
+  ],
+  "vaccines": [
+    {
+      "id": "V001",
+      "name": "COVID-19 Vaccine",
+      "protects_against": "Coronavirus",
+      "recommended_for": "Adults 18+",
+      "doses": 2
+    },
+    {
+      "id": "V002",
+      "name": "Flu Vaccine",
+      "protects_against": "Influenza",
+      "recommended_for": "Everyone, especially pregnant women and elderly",
+      "doses": 1
+    },
+    {
+      "id": "V003",
+      "name": "Hepatitis B Vaccine",
+      "protects_against": "Hepatitis B",
+      "recommended_for": "All age groups",
+      "doses": 3
+    },
+    {
+      "id": "V004",
+      "name": "Tetanus Toxoid",
+      "protects_against": "Tetanus",
+      "recommended_for": "Adults with wounds; booster every 10 years",
+      "doses": 1
+    },
+    {
+      "id": "V005",
+      "name": "MMR Vaccine",
+      "protects_against": "Measles, Mumps, Rubella",
+      "recommended_for": "Children and unvaccinated adults",
+      "doses": 2
+    }
+  ],
+  "patients": [
+    {
+      "id": "P001",
+      "name": "Aarav Sharma",
+      "age": 30,
+      "city": "Delhi",
+      "condition": "Flu",
+      "last_visit": "2026-08-18",
+      "medications": [
+        "Paracetamol"
+      ],
+      "allergies": [],
+      "assigned_doctor": "D002"
+    },
+    {
+      "id": "P002",
+      "name": "Meera Kapoor",
+      "age": 45,
+      "city": "Delhi",
+      "condition": "Diabetes",
+      "last_visit": "2026-08-15",
+      "medications": [
+        "Metformin"
+      ],
+      "allergies": [
+        "Penicillin"
+      ],
+      "assigned_doctor": "D002"
+    },
+    {
+      "id": "P003",
+      "name": "Rajesh Iyer",
+      "age": 55,
+      "city": "Mumbai",
+      "condition": "Hypertension",
+      "last_visit": "2026-08-10",
+      "medications": [
+        "Amlodipine"
+      ],
+      "allergies": [],
+      "assigned_doctor": "D001"
+    },
+    {
+      "id": "P004",
+      "name": "Ananya Reddy",
+      "age": 28,
+      "city": "Hyderabad",
+      "condition": "Asthma",
+      "last_visit": "2026-08-08",
+      "medications": [
+        "Salbutamol inhaler"
+      ],
+      "allergies": [
+        "Aspirin"
+      ],
+      "assigned_doctor": "D002"
+    },
+    {
+      "id": "P005",
+      "name": "Vikram Nair",
+      "age": 38,
+      "city": "Hyderabad",
+      "condition": "Back Pain",
+      "last_visit": "2026-08-05",
+      "medications": [
+        "Combiflam"
+      ],
+      "allergies": [],
+      "assigned_doctor": "D008"
+    },
+    {
+      "id": "P006",
+      "name": "Pooja Desai",
+      "age": 40,
+      "city": "Delhi",
+      "condition": "Migraine",
+      "last_visit": "2026-08-03",
+      "medications": [
+        "Sumatriptan"
+      ],
+      "allergies": [],
+      "assigned_doctor": "D002"
+    },
+    {
+      "id": "P007",
+      "name": "Sanjay Menon",
+      "age": 50,
+      "city": "Mumbai",
+      "condition": "Heart Disease",
+      "last_visit": "2026-07-18",
+      "medications": [
+        "Warfarin",
+        "Atorvastatin",
+        "Aspirin"
+      ],
+      "allergies": [],
+      "assigned_doctor": "D001"
+    },
+    {
+      "id": "P008",
+      "name": "Nisha Verma",
+      "age": 25,
+      "city": "Delhi",
+      "condition": "Anxiety",
+      "last_visit": "2026-07-12",
+      "medications": [
+        "Escitalopram"
+      ],
+      "allergies": [],
+      "assigned_doctor": "D005"
+    },
+    {
+      "id": "P009",
+      "name": "Kabir Bose",
+      "age": 7,
+      "city": "Ahmedabad",
+      "condition": "Ear infection",
+      "last_visit": "2026-08-12",
+      "medications": [],
+      "allergies": [],
+      "assigned_doctor": "D004"
+    },
+    {
+      "id": "P010",
+      "name": "Ritika Sen",
+      "age": 33,
+      "city": "Kolkata",
+      "condition": "Eczema",
+      "last_visit": "2026-08-01",
+      "medications": [
+        "Calamine Lotion"
+      ],
+      "allergies": [
+        "Nickel"
+      ],
+      "assigned_doctor": "D015"
+    },
+    {
+      "id": "P011",
+      "name": "Imran Qureshi",
+      "age": 62,
+      "city": "Delhi",
+      "condition": "COPD",
+      "last_visit": "2026-08-14",
+      "medications": [
+        "Salbutamol inhaler",
+        "Budesonide"
+      ],
+      "allergies": [],
+      "assigned_doctor": "D011"
+    },
+    {
+      "id": "P012",
+      "name": "Divya Krishnan",
+      "age": 29,
+      "city": "Chennai",
+      "condition": "PCOS",
+      "last_visit": "2026-07-28",
+      "medications": [
+        "Metformin"
+      ],
+      "allergies": [],
+      "assigned_doctor": "D009"
+    }
+  ],
+  "appointments": [
+    {
+      "id": "A001",
+      "patient_id": "P001",
+      "doctor_id": "D002",
+      "date": "2026-08-22",
+      "time": "10:00 AM",
+      "status": "Confirmed",
+      "reason": "Flu follow-up"
+    },
+    {
+      "id": "A002",
+      "patient_id": "P002",
+      "doctor_id": "D002",
+      "date": "2026-08-22",
+      "time": "12:00 PM",
+      "status": "Confirmed",
+      "reason": "Diabetes checkup"
+    },
+    {
+      "id": "A003",
+      "patient_id": "P006",
+      "doctor_id": "D002",
+      "date": "2026-08-22",
+      "time": "03:00 PM",
+      "status": "Pending",
+      "reason": "Migraine review"
+    },
+    {
+      "id": "A004",
+      "patient_id": "P004",
+      "doctor_id": "D002",
+      "date": "2026-08-24",
+      "time": "05:00 PM",
+      "status": "Confirmed",
+      "reason": "Asthma review"
+    },
+    {
+      "id": "A005",
+      "patient_id": "P003",
+      "doctor_id": "D001",
+      "date": "2026-08-22",
+      "time": "02:00 PM",
+      "status": "Confirmed",
+      "reason": "BP monitoring"
+    },
+    {
+      "id": "A006",
+      "patient_id": "P007",
+      "doctor_id": "D001",
+      "date": "2026-08-25",
+      "time": "11:00 AM",
+      "status": "Pending",
+      "reason": "Heart disease follow-up"
+    },
+    {
+      "id": "A007",
+      "patient_id": "P005",
+      "doctor_id": "D008",
+      "date": "2026-08-23",
+      "time": "11:00 AM",
+      "status": "Confirmed",
+      "reason": "Back pain"
+    },
+    {
+      "id": "A008",
+      "patient_id": "P008",
+      "doctor_id": "D005",
+      "date": "2026-08-22",
+      "time": "01:00 PM",
+      "status": "Confirmed",
+      "reason": "Anxiety counselling"
+    },
+    {
+      "id": "A009",
+      "patient_id": "P009",
+      "doctor_id": "D004",
+      "date": "2026-08-22",
+      "time": "10:00 AM",
+      "status": "Confirmed",
+      "reason": "Ear infection"
+    },
+    {
+      "id": "A010",
+      "patient_id": "P011",
+      "doctor_id": "D011",
+      "date": "2026-08-26",
+      "time": "11:30 AM",
+      "status": "Pending",
+      "reason": "Breathlessness review"
+    }
+  ],
+  "service_history": [
+    {
+      "doctor_id": "D002",
+      "service": "Online Consultation",
+      "date": "2026-08-15",
+      "patient_id": "P001",
+      "amount_inr": 1000,
+      "status": "Completed",
+      "rating": 4.5
+    },
+    {
+      "doctor_id": "D002",
+      "service": "In-Clinic Consultation",
+      "date": "2026-08-10",
+      "patient_id": "P002",
+      "amount_inr": 1500,
+      "status": "Completed",
+      "rating": 4.8
+    },
+    {
+      "doctor_id": "D002",
+      "service": "Follow-up Checkup",
+      "date": "2026-08-05",
+      "patient_id": "P004",
+      "amount_inr": 500,
+      "status": "Completed",
+      "rating": 4.6
+    },
+    {
+      "doctor_id": "D002",
+      "service": "Telemedicine",
+      "date": "2026-07-30",
+      "patient_id": "P006",
+      "amount_inr": 800,
+      "status": "Completed",
+      "rating": 4.7
+    },
+    {
+      "doctor_id": "D002",
+      "service": "General Checkup",
+      "date": "2026-07-20",
+      "patient_id": "P001",
+      "amount_inr": 700,
+      "status": "Completed",
+      "rating": 4.4
+    },
+    {
+      "doctor_id": "D001",
+      "service": "Cardiology Consultation",
+      "date": "2026-08-10",
+      "patient_id": "P003",
+      "amount_inr": 2000,
+      "status": "Completed",
+      "rating": 4.9
+    },
+    {
+      "doctor_id": "D001",
+      "service": "ECG Review",
+      "date": "2026-07-18",
+      "patient_id": "P007",
+      "amount_inr": 1200,
+      "status": "Completed",
+      "rating": 4.8
+    },
+    {
+      "doctor_id": "D005",
+      "service": "Psychiatry Session",
+      "date": "2026-07-12",
+      "patient_id": "P008",
+      "amount_inr": 1800,
+      "status": "Completed",
+      "rating": 4.6
+    },
+    {
+      "doctor_id": "D008",
+      "service": "Ortho Consultation",
+      "date": "2026-08-05",
+      "patient_id": "P005",
+      "amount_inr": 1600,
+      "status": "Completed",
+      "rating": 4.7
+    },
+    {
+      "doctor_id": "D004",
+      "service": "Pediatric Visit",
+      "date": "2026-08-12",
+      "patient_id": "P009",
+      "amount_inr": 900,
+      "status": "Completed",
+      "rating": 5.0
+    }
+  ]
+}
