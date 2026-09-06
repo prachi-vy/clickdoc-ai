@@ -3,7 +3,7 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, EmailStr, Field
 
-from backend.models import AppointmentStatus, UserRole
+from backend.models import AppointmentStatus, TriageTier, UserRole
 
 
 # ── Auth ──────────────────────────────────────────────────────
@@ -91,6 +91,9 @@ class AppointmentCreate(BaseModel):
     date: date
     time: str
     reason: str = "Consultation"
+    intake_summary: Optional[dict[str, Any]] = None
+    triage_tier: Optional[TriageTier] = None
+    no_show_risk: Optional[float] = None
 
 
 class AppointmentUpdate(BaseModel):
@@ -98,6 +101,7 @@ class AppointmentUpdate(BaseModel):
     time: Optional[str] = None
     status: Optional[AppointmentStatus] = None
     reason: Optional[str] = None
+    clinical_note: Optional[dict[str, Any]] = None
 
 
 class AppointmentOut(BaseModel):
@@ -112,6 +116,40 @@ class AppointmentOut(BaseModel):
     status: AppointmentStatus
     reason: str
     clinical_note: Optional[dict] = None
+    intake_summary: Optional[dict[str, Any]] = None
+    triage_tier: Optional[TriageTier] = None
+    no_show_risk: Optional[float] = None
+
+    model_config = {"from_attributes": True}
+
+
+# ── Prescriptions ──────────────────────────────────────────────
+
+
+class PrescriptionMed(BaseModel):
+    name: str
+    dosage: str = ""
+    frequency: str = ""
+    duration_days: Optional[int] = None
+    instructions: str = ""
+
+
+class PrescriptionCreate(BaseModel):
+    appointment_id: int
+    diagnosis: Optional[str] = None
+    medicines: list[PrescriptionMed] = []
+    notes: Optional[str] = None
+    signed: bool = False
+
+
+class PrescriptionOut(BaseModel):
+    id: int
+    appointment_id: int
+    diagnosis: Optional[str] = None
+    medicines: list[PrescriptionMed] = []
+    notes: Optional[str] = None
+    signed: bool = False
+    created_at: datetime
 
     model_config = {"from_attributes": True}
 

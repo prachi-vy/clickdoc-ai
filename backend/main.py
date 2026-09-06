@@ -8,12 +8,14 @@ import json
 import queue
 import threading
 from contextlib import asynccontextmanager
-from typing import Optional
+from datetime import date
+from typing import Any, Optional
 
 import yaml
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from backend import agent, crud
@@ -26,10 +28,11 @@ from backend.auth import (
     verify_password,
 )
 from backend.config import settings
-from backend.llm import resolve_provider
 from backend.database import Base, engine, get_db
-from backend.llm import PROMPTS, reload_prompts
-from backend.models import Appointment, User, UserRole
+from backend.llm import PROMPTS, reload_prompts, resolve_provider
+from backend.models import Appointment, AppointmentStatus, TriageTier, User, UserRole
+from backend.nlp_engine import extract_entities
+from backend.noshow_model import HIGH_RISK_THRESHOLD, predict_noshow
 from backend.schemas import (
     AppointmentCreate,
     AppointmentOut,
@@ -40,12 +43,20 @@ from backend.schemas import (
     PatientAgentRequest,
     PatientOut,
     PatientProfileUpdate,
+    PrescriptionCreate,
+    PrescriptionOut,
     Token,
     UpdatePromptRequest,
     UserLogin,
     UserOut,
     UserRegister,
 )
+from backend.specialty_router import (
+    match_percentage,
+    match_specialties,
+    recommend_specialty,
+)
+from backend.triage_classifier import URGENCY_LEVEL, classify_triage
 
 
 @asynccontextmanager
@@ -90,7 +101,46 @@ def _appointment_out(appt: Appointment) -> AppointmentOut:
         status=appt.status,
         reason=appt.reason,
         clinical_note=appt.clinical_note,
+        intake_summary=appt.intake_summary,
+        triage_tier=appt.triage_tier,
+        no_show_risk=appt.no_show_risk,
     )
+
+
+# ── ML pipeline helper ─────────────────────────────────────────
+
+
+class _MlChatPayload(BaseModel):
+    message: str
+
+
+class _MlNoShowPayload(BaseModel):
+    lead_time_days: int
+    day_of_week: int = 0
+    previous_cancellations: int = 0
+    triage_urgency_level: int = 2
+
+
+def run_ml_pipeline(message: str) -> dict[str, Any]:
+    entities = extract_entities(message)
+    triage: str = classify_triage(entities["symptoms"], entities["severity"], entities["duration"])
+    specialty_scores = match_specialties(entities["symptoms"])
+    specialty = recommend_specialty(entities["symptoms"], triage)
+    urgency_level = URGENCY_LEVEL.get(triage, 2)
+    return {
+        "extracted_entities": entities,
+        "identified_symptoms": entities["symptoms"],
+        "symptom_severity_1_10": entities["severity"],
+        "symptom_duration": entities["duration"],
+        "known_allergies": entities["allergies"],
+        "current_medications": entities["medications"],
+        "triage_tier": triage,
+        "triage_urgency_level": urgency_level,
+        "recommended_specialty": specialty,
+        "specialty_match_scores": {
+            k: match_percentage(specialty_scores, k) for k in specialty_scores
+        },
+    }
 
 
 # ── Health ────────────────────────────────────────────────────
@@ -278,6 +328,9 @@ def create_appointment(
         appt_date=req.date,
         time=req.time,
         reason=req.reason,
+        intake_summary=req.intake_summary,
+        triage_tier=req.triage_tier,
+        no_show_risk=req.no_show_risk,
     )
     return _appointment_out(appt)
 
@@ -323,6 +376,39 @@ def cancel_appointment(
 
     cancelled = crud.cancel_appointment(db, appt)
     return _appointment_out(cancelled)
+
+
+# ── ML / NLP endpoints ─────────────────────────────────────────
+
+
+@app.post("/ml/extract-entities")
+def ml_extract_entities(
+    payload: _MlChatPayload,
+    user: User = Depends(require_role(UserRole.patient)),
+):
+    entities = extract_entities(payload.message)
+    return entities
+
+
+@app.post("/ml/triage")
+def ml_triage_and_route(
+    payload: _MlChatPayload,
+    user: User = Depends(require_role(UserRole.patient)),
+):
+    return run_ml_pipeline(payload.message)
+
+
+@app.post("/ml/predict-noshow")
+def ml_predict_noshow(
+    payload: _MlNoShowPayload,
+    user: User = Depends(get_current_user),
+):
+    return predict_noshow(
+        lead_time_days=payload.lead_time_days,
+        day_of_week=payload.day_of_week,
+        previous_cancellations=payload.previous_cancellations,
+        triage_urgency_level=payload.triage_urgency_level,
+    )
 
 
 # ── Agent endpoints ───────────────────────────────────────────
@@ -451,6 +537,83 @@ def doctor_agent(
         "final_summary": result["final_summary"],
         "assistant_message": result["assistant_message"],
     }
+
+
+# ── Doctor workflow endpoints ──────────────────────────────────
+
+
+@app.get("/doctor/appointments")
+def doctor_appointments_with_intake(
+    on: Optional[date] = None,
+    user: User = Depends(require_role(UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    doctor = get_doctor_profile(user, db)
+    appts = crud.list_appointments_for_doctor(
+        db, doctor.id, on_date=on, sort_by_urgency=True
+    )
+    out_list = []
+    for appt in appts:
+        base = _appointment_out(appt).model_dump()
+        patient = appt.patient
+        base["patient_profile"] = {
+            "id": patient.id if patient else None,
+            "name": patient.name if patient else None,
+            "age": patient.age if patient else None,
+            "city": patient.city if patient else None,
+            "condition": patient.condition if patient else None,
+            "last_visit": patient.last_visit.isoformat() if patient and patient.last_visit else None,
+            "medications": patient.medications if patient else [],
+            "allergies": patient.allergies if patient else [],
+        }
+        out_list.append(base)
+    return out_list
+
+
+@app.post("/prescriptions", response_model=PrescriptionOut)
+def create_prescription(
+    req: PrescriptionCreate,
+    user: User = Depends(require_role(UserRole.doctor)),
+    db: Session = Depends(get_db),
+):
+    appt = crud.get_appointment(db, req.appointment_id)
+    if not appt:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+    doctor = get_doctor_profile(user, db)
+    if appt.doctor_id != doctor.id:
+        raise HTTPException(status_code=403, detail="Not your appointment")
+    try:
+        rx = crud.create_prescription(
+            db,
+            appointment_id=req.appointment_id,
+            diagnosis=req.diagnosis,
+            medicines=[m.model_dump() for m in req.medicines],
+            notes=req.notes,
+            signed=req.signed,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return rx
+
+
+@app.get("/prescriptions/appointment/{appointment_id}", response_model=list[PrescriptionOut])
+def get_appointment_prescriptions(
+    appointment_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    appt = crud.get_appointment(db, appointment_id)
+    if not appt:
+        raise HTTPException(status_code=404, detail="Appointment not found")
+    if user.role == UserRole.patient:
+        patient = get_patient_profile(user, db)
+        if appt.patient_id != patient.id:
+            raise HTTPException(status_code=403, detail="Not your appointment")
+    else:
+        doctor = get_doctor_profile(user, db)
+        if appt.doctor_id != doctor.id:
+            raise HTTPException(status_code=403, detail="Not your appointment")
+    return crud.list_prescriptions_for_appointment(db, appointment_id)
 
 
 # ── Prompt management ───────────────────────────────────────────

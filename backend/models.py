@@ -30,6 +30,21 @@ class AppointmentStatus(str, enum.Enum):
     completed = "Completed"
 
 
+class TriageTier(str, enum.Enum):
+    emergency = "Emergency"
+    urgent = "Urgent"
+    routine = "Routine"
+    follow_up = "Follow-up"
+
+
+_TRIAGE_URGENCY_ORDER: dict[str, int] = {
+    "Emergency": 0,
+    "Urgent": 1,
+    "Routine": 2,
+    "Follow-up": 3,
+}
+
+
 class User(Base):
     __tablename__ = "users"
 
@@ -112,11 +127,23 @@ class Appointment(Base):
     )
     reason: Mapped[str] = mapped_column(String(255), default="Consultation")
     clinical_note: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    intake_summary: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    triage_tier: Mapped[TriageTier | None] = mapped_column(Enum(TriageTier), nullable=True)
+    no_show_risk: Mapped[float | None] = mapped_column(Float, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     patient: Mapped["PatientProfile"] = relationship(back_populates="appointments")
     doctor: Mapped["DoctorProfile"] = relationship(back_populates="appointments")
     prescriptions: Mapped[list["Prescription"]] = relationship(back_populates="appointment")
+
+    @property
+    def urgency_order(self) -> int:
+        tier_value = None
+        if isinstance(self.triage_tier, TriageTier):
+            tier_value = self.triage_tier.value
+        elif isinstance(self.triage_tier, str):
+            tier_value = self.triage_tier
+        return _TRIAGE_URGENCY_ORDER.get(tier_value, 99)
 
 
 class Prescription(Base):
@@ -124,8 +151,10 @@ class Prescription(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     appointment_id: Mapped[int] = mapped_column(ForeignKey("appointments.id"))
+    diagnosis: Mapped[str | None] = mapped_column(String(255), nullable=True)
     medicines: Mapped[list] = mapped_column(JSON, default=list)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    signed: Mapped[bool] = mapped_column(default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     appointment: Mapped["Appointment"] = relationship(back_populates="prescriptions")

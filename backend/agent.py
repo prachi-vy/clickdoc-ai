@@ -240,6 +240,28 @@ def run_patient_agent(
         "assistant_message": final_text,
     }
 
+    try:
+        from backend.main import run_ml_pipeline
+
+        ml_text = " ".join(
+            part
+            for part in [user_message, symptom.get("complaint") or ""]
+            if isinstance(part, str) and part.strip()
+        )
+        if ml_text.strip():
+            ml = run_ml_pipeline(ml_text)
+            for k, v in ml.items():
+                final_summary.setdefault(k, v)
+            if not final_summary.get("identified_symptoms") and ml.get("identified_symptoms"):
+                final_summary["identified_symptoms"] = ml["identified_symptoms"]
+            if not final_summary.get("recommended_specialization") and ml.get("recommended_specialty"):
+                final_summary["recommended_specialization"] = ml["recommended_specialty"]
+            final_summary["urgent"] = bool(final_summary.get("urgent")) or (
+                final_summary.get("triage_tier") in ("Emergency", "Urgent")
+            )
+    except Exception:
+        pass
+
     if urgent:
         final_summary["message"] = "Please seek emergency care immediately. Call 108."
 

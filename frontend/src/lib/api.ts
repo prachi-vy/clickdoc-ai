@@ -2,6 +2,8 @@ const API_BASE = import.meta.env.VITE_API_URL || "/api";
 
 export type UserRole = "patient" | "doctor";
 
+export type TriageTier = "Emergency" | "Urgent" | "Routine" | "Follow-up";
+
 export interface TokenResponse {
   access_token: string;
   token_type: string;
@@ -19,6 +21,9 @@ export interface Appointment {
   time: string;
   status: string;
   reason: string;
+  intake_summary?: ExtractedEntities | null;
+  triage_tier?: TriageTier | null;
+  no_show_risk?: number | null;
 }
 
 export interface Doctor {
@@ -30,6 +35,82 @@ export interface Doctor {
   experience_years: number;
   rating: number;
   available_slots: string[];
+}
+
+export interface ExtractedEntities {
+  symptoms: string[];
+  severity: number;
+  duration: string;
+  allergies: string[];
+  medications: string[];
+}
+
+export interface SpecialtyScore {
+  Cardiologist?: number;
+  Dermatologist?: number;
+  "General Physician"?: number;
+  Neurologist?: number;
+  Orthopedist?: number;
+  "Emergency Physician"?: number;
+  Pulmonologist?: number;
+  Gastroenterologist?: number;
+  ENT?: number;
+  [specialty: string]: number | undefined;
+}
+
+export interface TriageResult {
+  extracted_entities: ExtractedEntities;
+  identified_symptoms: string[];
+  symptom_severity_1_10: number;
+  symptom_duration: string;
+  known_allergies: string[];
+  current_medications: string[];
+  triage_tier: TriageTier;
+  triage_urgency_level: number;
+  recommended_specialty: string;
+  specialty_match_scores: Record<string, number>;
+}
+
+export interface NoShowPrediction {
+  no_show_probability: number;
+  is_high_risk: boolean;
+}
+
+export interface PatientProfileInline {
+  id: number | null;
+  name: string | null;
+  age: number | null;
+  city: string | null;
+  condition: string | null;
+  last_visit: string | null;
+  medications: string[];
+  allergies: string[];
+}
+
+export interface AppointmentWithIntake extends Appointment {
+  patient_profile: PatientProfileInline;
+}
+
+export interface PrescriptionMed {
+  name: string;
+  dosage?: string;
+  frequency?: string;
+  duration_days?: number | null;
+  instructions?: string;
+}
+
+export interface PrescriptionPayload {
+  appointment_id: number;
+  diagnosis?: string;
+  medicines: PrescriptionMed[];
+  notes?: string;
+  signed?: boolean;
+}
+
+export interface Prescription extends PrescriptionPayload {
+  id: number;
+  signed: boolean;
+  created_at: string;
 }
 
 function authHeaders(token?: string | null): HeadersInit {
@@ -82,9 +163,21 @@ export const api = {
 
   createAppointment: (
     token: string,
-    body: { doctor_id: number; date: string; time: string; reason: string }
+    body: {
+      doctor_id: number;
+      date: string;
+      time: string;
+      reason: string;
+      intake_summary?: ExtractedEntities;
+      triage_tier?: TriageTier;
+      no_show_risk?: number;
+    }
   ) =>
-    request<Appointment>("/appointments", { method: "POST", body: JSON.stringify(body) }, token),
+    request<Appointment>(
+      "/appointments",
+      { method: "POST", body: JSON.stringify(body) },
+      token
+    ),
 
   cancelAppointment: (token: string, id: number) =>
     request(`/appointments/${id}`, { method: "DELETE" }, token),
@@ -149,4 +242,54 @@ export const api = {
       }
     }
   },
+
+  // ── New ML / clinical endpoints ──────────────────────────
+
+  mlExtract: (token: string, message: string) =>
+    request<ExtractedEntities>(
+      "/ml/extract-entities",
+      { method: "POST", body: JSON.stringify({ message }) },
+      token
+    ),
+
+  mlTriage: (token: string, message: string) =>
+    request<TriageResult>(
+      "/ml/triage",
+      { method: "POST", body: JSON.stringify({ message }) },
+      token
+    ),
+
+  mlNoShow: (
+    token: string,
+    payload: {
+      lead_time_days: number;
+      day_of_week?: number;
+      previous_cancellations?: number;
+      triage_urgency_level?: number;
+    }
+  ) =>
+    request<NoShowPrediction>(
+      "/ml/predict-noshow",
+      { method: "POST", body: JSON.stringify(payload) },
+      token
+    ),
+
+  doctorAppointmentsWithIntake: (token: string, onDate?: string) => {
+    const q = onDate ? `?on=${encodeURIComponent(onDate)}` : "";
+    return request<AppointmentWithIntake[]>(`/doctor/appointments${q}`, {}, token);
+  },
+
+  createPrescription: (token: string, payload: PrescriptionPayload) =>
+    request<Prescription>(
+      "/prescriptions",
+      { method: "POST", body: JSON.stringify(payload) },
+      token
+    ),
+
+  getPrescriptions: (token: string, appointmentId: number) =>
+    request<Prescription[]>(
+      `/prescriptions/appointment/${appointmentId}`,
+      {},
+      token
+    ),
 };

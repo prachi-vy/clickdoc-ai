@@ -44,8 +44,7 @@ export default function DoctorDashboard() {
       <div className="card">
         <h1>Doctor AI Console</h1>
         <p className="muted">
-          Claude tool-use agent for appointment insights, pre-consult briefings, prescription
-          safety, and earnings reports.
+          
         </p>
       </div>
 

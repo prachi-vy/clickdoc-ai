@@ -16,6 +16,7 @@ from backend.models import (
     PatientProfile,
     Prescription,
     ServiceRecord,
+    TriageTier,
     User,
     UserRole,
 )
@@ -111,8 +112,47 @@ def create_appointment(
     time: str,
     reason: str = "Consultation",
     clinical_note: Optional[dict] = None,
+    intake_summary: Optional[dict] = None,
+    triage_tier: Optional[TriageTier | str] = None,
+    no_show_risk: Optional[float] = None,
     legacy_id: Optional[str] = None,
 ) -> Appointment:
+    from backend.triage_classifier import URGENCY_LEVEL
+    from backend.noshow_model import predict_noshow
+
+    if isinstance(triage_tier, str):
+        try:
+            triage_tier = TriageTier(triage_tier)
+        except ValueError:
+            pass
+
+    if no_show_risk is None:
+        try:
+            today = date.today()
+            lead = max(0, (appt_date - today).days)
+            dow = appt_date.weekday()
+            urgency_value = 2
+            if isinstance(triage_tier, TriageTier):
+                urgency_value = URGENCY_LEVEL.get(triage_tier.value, 2)
+            elif isinstance(triage_tier, str):
+                urgency_value = URGENCY_LEVEL.get(triage_tier, 2)
+            cancel_count = (
+                db.query(Appointment)
+                .filter(
+                    Appointment.patient_id == patient_id,
+                    Appointment.status == AppointmentStatus.cancelled,
+                )
+                .count()
+            )
+            no_show_risk = predict_noshow(
+                lead_time_days=lead,
+                day_of_week=dow,
+                previous_cancellations=cancel_count,
+                triage_urgency_level=urgency_value,
+            )["no_show_probability"]
+        except Exception:
+            no_show_risk = None
+
     appt = Appointment(
         legacy_id=legacy_id or f"A{uuid.uuid4().hex[:6].upper()}",
         patient_id=patient_id,
@@ -122,6 +162,9 @@ def create_appointment(
         reason=reason,
         status=AppointmentStatus.confirmed,
         clinical_note=clinical_note,
+        intake_summary=intake_summary,
+        triage_tier=triage_tier,
+        no_show_risk=no_show_risk,
     )
     db.add(appt)
     db.commit()
@@ -138,11 +181,21 @@ def list_appointments_for_patient(db: Session, patient_id: int):
     )
 
 
-def list_appointments_for_doctor(db: Session, doctor_id: int, on_date: Optional[date] = None):
+def list_appointments_for_doctor(
+    db: Session,
+    doctor_id: int,
+    on_date: Optional[date] = None,
+    sort_by_urgency: bool = False,
+):
     q = db.query(Appointment).filter(Appointment.doctor_id == doctor_id)
     if on_date:
         q = q.filter(Appointment.date == on_date)
-    return q.order_by(Appointment.time).all()
+    appts = q.all()
+    if sort_by_urgency:
+        appts.sort(key=lambda a: (a.urgency_order, a.time))
+    else:
+        appts.sort(key=lambda a: a.time)
+    return appts
 
 
 def update_appointment(db: Session, appt: Appointment, data: dict) -> Appointment:
@@ -163,6 +216,54 @@ def cancel_appointment(db: Session, appt: Appointment) -> Appointment:
 
 def get_appointment(db: Session, appointment_id: int) -> Optional[Appointment]:
     return db.get(Appointment, appointment_id)
+
+
+def create_prescription(
+    db: Session,
+    appointment_id: int,
+    diagnosis: Optional[str] = None,
+    medicines: Optional[list] = None,
+    notes: Optional[str] = None,
+    signed: bool = False,
+) -> Prescription:
+    appt = db.get(Appointment, appointment_id)
+    if not appt:
+        raise ValueError("Appointment not found")
+    med_list = []
+    if medicines:
+        for m in medicines:
+            if isinstance(m, dict):
+                med_list.append(
+                    {
+                        "name": m.get("name", ""),
+                        "dosage": m.get("dosage", ""),
+                        "frequency": m.get("frequency", ""),
+                        "duration_days": m.get("duration_days"),
+                        "instructions": m.get("instructions", ""),
+                    }
+                )
+            else:
+                med_list.append(m)
+    rx = Prescription(
+        appointment_id=appointment_id,
+        diagnosis=diagnosis,
+        medicines=med_list,
+        notes=notes,
+        signed=signed,
+    )
+    db.add(rx)
+    db.commit()
+    db.refresh(rx)
+    return rx
+
+
+def list_prescriptions_for_appointment(db: Session, appointment_id: int) -> list[Prescription]:
+    return (
+        db.query(Prescription)
+        .filter(Prescription.appointment_id == appointment_id)
+        .order_by(Prescription.created_at.desc())
+        .all()
+    )
 
 
 def get_service_records(db: Session, doctor_id: int):
