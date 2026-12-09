@@ -3,6 +3,9 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import PublicHeader from "../components/PublicHeader";
 import { useAuth } from "../context/AuthContext";
 import { api, type Doctor } from "../lib/api";
+import Card from "../components/ui/Card";
+import Button from "../components/ui/Button";
+import Input from "../components/ui/Input";
 
 const CITIES = [
   "Delhi",
@@ -115,29 +118,29 @@ export default function FindDoctorsPage() {
       <main className="container landing-find">
         <h1>Find Doctors</h1>
         <p className="muted">Search by city and specialist, then pick a time slot.</p>
-        <form className="landing-search compact" onSubmit={onSearch}>
-          <label className="landing-search-city">
-            <span className="pin" />
-            <select value={city} onChange={(e) => setCity(e.target.value)}>
-              {CITIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="landing-search-q">
-            <span className="mag" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Doctor name or specialist"
-            />
-          </label>
-          <button className="btn" type="submit">
-            Search
-          </button>
-        </form>
+
+        <Card>
+          <form style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }} onSubmit={onSearch}>
+            <div style={{ minWidth: 180 }}>
+              <label style={{ display: "block", fontWeight: 700, marginBottom: 6 }}>City</label>
+              <select value={city} onChange={(e) => setCity(e.target.value)} className="form-control">
+                {CITIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div style={{ flex: 1 }}>
+              <Input label="Search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Doctor name or specialist" />
+            </div>
+
+            <div>
+              <Button type="submit">Search</Button>
+            </div>
+          </form>
+        </Card>
 
         {error && <div className="alert error">{error}</div>}
         {note && (
@@ -168,13 +171,13 @@ export default function FindDoctorsPage() {
                 setSlot("");
               }}
             >
-              <strong>{doc.name}</strong>
-              <span>
-                {doc.specialization} · {doc.city}
-              </span>
-              <span>
-                {doc.experience_years} years · {doc.rating}★
-              </span>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div>
+                  <strong>{doc.name}</strong>
+                  <div className="muted" style={{ fontSize: 13, marginTop: 6 }}>{doc.specialization} · {doc.city}</div>
+                </div>
+                <div className="muted" style={{ fontSize: 13 }}>{doc.experience_years} yrs</div>
+              </div>
             </button>
           ))}
         </div>

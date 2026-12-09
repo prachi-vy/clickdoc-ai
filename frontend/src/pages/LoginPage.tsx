@@ -1,6 +1,9 @@
 import { FormEvent, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Button from "../components/ui/Button";
+import Input from "../components/ui/Input";
+import Card from "../components/ui/Card";
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -31,38 +34,39 @@ export default function LoginPage() {
 
   return (
     <div className="auth-page">
-      <div className="auth-card">
-        <h1>clikdoc</h1>
-        <p className="muted">
-          {asDoctor ? "Doctor sign in" : "AI-powered healthcare for patients and doctors"}
-        </p>
-        {error && <div className="alert error">{error}</div>}
-        <form onSubmit={onSubmit}>
-          <div className="form-group">
-            <label>Email</label>
-            <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required />
+      <div className="auth-split">
+        <aside className="brand-panel">
+          <h1>ClickDoc AI</h1>
+          <p className="muted">
+            Modern AI-powered healthcare: triage, specialist matching, and seamless booking.
+          </p>
+          <div style={{ marginTop: 12 }}>
+            <p style={{ margin: 0, fontWeight: 700 }}>Secure · Fast · Clinical</p>
           </div>
-          <div className="form-group">
-            <label>Password</label>
-            <input
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              type="password"
-              required
-            />
-          </div>
-          <button className="btn" type="submit" style={{ width: "100%" }}>
-            Sign in
-          </button>
-        </form>
-        <p className="muted" style={{ marginTop: "1rem" }}>
-          Demo: patient@clickdoc.demo or doctor@clickdoc.demo — password demo1234
-        </p>
-        <p style={{ marginTop: "0.5rem" }}>
-          <Link to="/register">Create an account</Link>
-          {" · "}
-          <Link to="/">Back to home</Link>
-        </p>
+        </aside>
+
+        <Card className="auth-card">
+          <h2 style={{ marginTop: 0 }}>{asDoctor ? "Doctor sign in" : "Welcome back"}</h2>
+          <p className="muted">Sign in to continue to ClickDoc AI</p>
+          {error && <div className="alert error">{error}</div>}
+          <form onSubmit={onSubmit} style={{ marginTop: 12 }}>
+            <Input label="Email" value={email} onChange={(e) => setEmail(e.target.value)} type="email" required />
+            <Input label="Password" value={password} onChange={(e) => setPassword(e.target.value)} type="password" required />
+            <div style={{ marginTop: 12 }}>
+              <Button type="submit" style={{ width: "100%" }}>Sign in</Button>
+            </div>
+          </form>
+
+          <p className="auth-footer">
+            Demo: patient@clickdoc.demo or doctor@clickdoc.demo — password demo1234
+          </p>
+
+          <p style={{ marginTop: 8 }}>
+            <Link to="/register">Create an account</Link>
+            {" · "}
+            <Link to="/">Back to home</Link>
+          </p>
+        </Card>
       </div>
     </div>
   );

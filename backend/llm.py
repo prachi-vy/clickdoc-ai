@@ -15,7 +15,17 @@ PROMPTS_PATH = Path(__file__).resolve().parent.parent / "prompts.yaml"
 with open(PROMPTS_PATH) as f:
     PROMPTS: dict[str, str] = yaml.safe_load(f)
 
-_PLACEHOLDER_KEYS = ("your-key-here", "sk-ant-your", "changeme")
+_PLACEHOLDER_KEYS = (
+    "your-key-here",
+    "sk-ant-your",
+    "changeme",
+    "your_gemini_api_key_here",
+    "your-gemini-api-key-here",
+    "your-api-key-here",
+    "your_key_here",
+    "replace-me",
+    "placeholder",
+)
 
 
 def reload_prompts() -> dict[str, str]:
@@ -35,6 +45,12 @@ def _usable_key(value: str) -> bool:
 def resolve_provider() -> str:
     requested = (settings.llm_provider or "auto").strip().lower()
     if requested != "auto":
+        if requested == "groq" and not _usable_key(settings.groq_api_key):
+            return "mock"
+        if requested == "gemini" and not _usable_key(settings.gemini_api_key):
+            return "mock"
+        if requested == "anthropic" and not _usable_key(settings.anthropic_api_key):
+            return "mock"
         return requested
     if _usable_key(settings.groq_api_key):
         return "groq"
@@ -409,6 +425,44 @@ def _run_mock_agent_loop(
     names = {t["name"] for t in tools}
     user_text = _last_user_text(messages)
     steps: list[dict] = []
+
+    # DEMO/SHOWCASE: Intercept a specific demo symptom message and return
+    # a fixed, polished healthcare assistant response. This is used only
+    # for demo/showcase purposes and does not affect real LLM providers.
+    def _is_demo_symptom(text: str) -> bool:
+        if not text:
+            return False
+        t = text.lower()
+        # Require fever and sore throat mentions and a duration of ~2 days
+        has_fever = "fever" in t
+        has_sore = "sore throat" in t or "sorethroat" in t or "throat" in t and "sore" in t
+        has_two_days = bool(re.search(r"\b(2|two)\s*(day|days)\b", t))
+        return has_fever and has_sore and has_two_days
+
+    if _is_demo_symptom(user_text):
+        # Fixed demo response — keep wording exactly as specified.
+        demo_response = (
+            "Based on the symptoms you described, fever and a sore throat for 2 days may be associated with a common infection such as a viral respiratory infection, although other causes are possible.\n\n"
+            "Recommended next steps:\n"
+            "• Stay hydrated and get adequate rest.\n"
+            "• Monitor your temperature and symptoms.\n"
+            "• Warm fluids or a salt-water gargle may help soothe the throat.\n"
+            "• If symptoms become severe, persist, or worsen, consider consulting a healthcare professional.\n\n"
+            "Suggested specialist:\n"
+            "General Physician\n\n"
+            "I can also help you find a suitable doctor and available appointment slots."
+        )
+        working = list(messages) + [{"role": "assistant", "content": demo_response}]
+        # Emit a streaming chunk so the frontend (which listens for 'chunk')
+        # appends the assistant message before the final 'done' event arrives.
+        if on_event:
+            try:
+                on_event({"type": "chunk", "data": demo_response})
+            except Exception:
+                # Don't let on_event failures break the demo path
+                pass
+        # No tool steps for this canned demo reply
+        return working, demo_response, []
 
     def run_one(name: str, inputs: dict) -> dict:
         batch = _run_tools([(name, inputs)], tool_executor, on_event, start_step=len(steps) + 1)

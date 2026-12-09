@@ -1,32 +1,68 @@
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import Avatar from "./ui/Avatar";
+import { useState } from "react";
 
 export default function PublicHeader() {
-  const { token, role } = useAuth();
+  const { token, role, name } = useAuth();
   const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
   const assistantTo = token && role === "patient" ? "/assistant" : "/login?next=/assistant";
   const doctorsTo = token && role === "doctor" ? "/doctor" : "/for-doctors";
 
   return (
-    <header className="landing-header">
-      <div className="landing-header-inner">
-        <Link to="/" className="landing-logo">
-          clikdoc
+    <header className="topnav" role="banner">
+      <div className="container" style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        <Link to="/" className="brand" aria-label="ClickDoc Home" style={{ fontWeight: 800, color: "var(--brand-500)" }}>
+          ClickDoc
         </Link>
-        <nav className="landing-nav">
-          <Link className={pathname.startsWith("/find-doctors") ? "active" : ""} to="/find-doctors">
-            Find Doctors
-          </Link>
-          <Link className={pathname.startsWith("/video-consult") ? "active" : ""} to="/video-consult">
-            Video Consult
-          </Link>
-          <Link className={pathname.startsWith("/assistant") ? "active" : ""} to={assistantTo}>
-            AI Assistant
-          </Link>
+
+        <nav style={{ display: "flex", gap: 18, alignItems: "center", flex: 1 }} aria-label="Main navigation">
+          <Link to="/find-doctors" className={pathname.startsWith("/find-doctors") ? "active" : ""}>Find Doctors</Link>
+          <Link to="/video-consult" className={pathname.startsWith("/video-consult") ? "active" : ""}>Video Consult</Link>
+          <Link to={assistantTo} className={pathname.startsWith("/assistant") ? "active" : ""}>AI Assistant</Link>
+          <Link to="/order-medicine">Medicines</Link>
         </nav>
-        <Link to={doctorsTo} className="landing-doctors-link">
-          For Doctors
-        </Link>
+
+        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <Link to={doctorsTo} style={{ color: "var(--color-muted)", fontWeight: 700 }}>For Providers</Link>
+          {token ? (
+            <Link to={role === "doctor" ? "/doctor/profile" : "/profile"} style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <Avatar name={name ?? "U"} />
+            </Link>
+          ) : (
+            <Link to="/login" className="btn secondary">Login</Link>
+          )}
+
+          <button
+            className="mobile-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" className={`mobile-menu ${open ? "open" : ""}`}>
+        <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
+          <Link to="/find-doctors" onClick={() => setOpen(false)}>Find Doctors</Link>
+          <Link to="/video-consult" onClick={() => setOpen(false)}>Video Consult</Link>
+          <Link to={assistantTo} onClick={() => setOpen(false)}>AI Assistant</Link>
+          <Link to="/order-medicine" onClick={() => setOpen(false)}>Medicines</Link>
+          <Link to={doctorsTo} onClick={() => setOpen(false)}>For Providers</Link>
+          {token ? (
+            <Link to={role === "doctor" ? "/doctor/profile" : "/profile"} onClick={() => setOpen(false)}>
+              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                <Avatar name={name ?? "U"} /> <span>{name}</span>
+              </div>
+            </Link>
+          ) : (
+            <Link to="/login" onClick={() => setOpen(false)}>Login</Link>
+          )}
+        </div>
       </div>
     </header>
   );

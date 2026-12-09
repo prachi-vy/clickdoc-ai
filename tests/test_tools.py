@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from backend.config import Settings
 from backend.llm import _mock_llm_json, _strip_json_fences, resolve_provider
 
 
@@ -12,6 +13,12 @@ def test_strip_json_fences():
 
 def test_resolve_provider_defaults_to_mock():
     assert resolve_provider() in {"mock", "groq", "gemini", "anthropic", "ollama"}
+
+
+def test_root_env_uses_gemini_provider():
+    settings = Settings()
+    assert settings.llm_provider.lower() == "gemini"
+    assert settings.gemini_api_key.strip()
 
 
 def test_mock_symptom_json():
