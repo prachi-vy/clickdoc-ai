@@ -21,6 +21,9 @@ export interface Appointment {
   time: string;
   status: string;
   reason: string;
+  specialization?: string;
+  location?: string;
+  consultation_type?: string;
   intake_summary?: ExtractedEntities | null;
   triage_tier?: TriageTier | null;
   no_show_risk?: number | null;
@@ -113,6 +116,11 @@ export interface Prescription extends PrescriptionPayload {
   created_at: string;
 }
 
+export interface MeResponse {
+  name: string;
+  city?: string;
+}
+
 function authHeaders(token?: string | null): HeadersInit {
   const headers: HeadersInit = { "Content-Type": "application/json" };
   if (token) headers["Authorization"] = `Bearer ${token}`;
@@ -148,7 +156,7 @@ export const api = {
       body: JSON.stringify(payload),
     }),
 
-  me: (token: string) => request("/auth/me", {}, token),
+  me: (token: string) => request<MeResponse>("/auth/me", {}, token),
 
   doctors: (token?: string, filters?: { specialization?: string; city?: string }) => {
     const params = new URLSearchParams();
@@ -223,7 +231,11 @@ export const api = {
       headers: authHeaders(token),
       body: JSON.stringify({ message, session_id: sessionId, city }),
     });
-    if (!res.ok || !res.body) throw new Error("Stream failed");
+    if (!res.ok) {
+      const detail = await res.json().catch(() => null);
+      throw new Error(detail?.detail || `ClickDoc AI request failed (${res.status})`);
+    }
+    if (!res.body) throw new Error("The AI response stream is unavailable");
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();

@@ -7,6 +7,7 @@ import FindDoctorsPage from "./pages/FindDoctorsPage";
 import ForDoctorsPage from "./pages/ForDoctorsPage";
 import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
+import OrderMedicinePageRedesign from "./pages/OrderMedicinePageRedesign";
 import PatientDashboard from "./pages/PatientDashboard";
 import ProfilePage from "./pages/ProfilePage";
 import RegisterPage from "./pages/RegisterPage";
@@ -67,6 +68,8 @@ export default function App() {
         <Route path="appointments" element={<AppointmentsPage />} />
         <Route path="profile" element={<ProfilePage />} />
       </Route>
+
+      <Route path="order-medicine" element={<OrderMedicinePageRedesign />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

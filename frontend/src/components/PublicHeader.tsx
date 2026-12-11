@@ -21,7 +21,7 @@ export default function PublicHeader() {
           <Link to="/find-doctors" className={pathname.startsWith("/find-doctors") ? "active" : ""}>Find Doctors</Link>
           <Link to="/video-consult" className={pathname.startsWith("/video-consult") ? "active" : ""}>Video Consult</Link>
           <Link to={assistantTo} className={pathname.startsWith("/assistant") ? "active" : ""}>AI Assistant</Link>
-          <Link to="/order-medicine">Medicines</Link>
+          <Link to="/order-medicine" className={pathname.startsWith("/order-medicine") ? "active" : ""}>Medicines</Link>
         </nav>
 
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
@@ -51,7 +51,7 @@ export default function PublicHeader() {
           <Link to="/find-doctors" onClick={() => setOpen(false)}>Find Doctors</Link>
           <Link to="/video-consult" onClick={() => setOpen(false)}>Video Consult</Link>
           <Link to={assistantTo} onClick={() => setOpen(false)}>AI Assistant</Link>
-          <Link to="/order-medicine" onClick={() => setOpen(false)}>Medicines</Link>
+          <Link to="/order-medicine" className={pathname.startsWith("/order-medicine") ? "active" : ""} onClick={() => setOpen(false)}>Medicines</Link>
           <Link to={doctorsTo} onClick={() => setOpen(false)}>For Providers</Link>
           {token ? (
             <Link to={role === "doctor" ? "/doctor/profile" : "/profile"} onClick={() => setOpen(false)}>

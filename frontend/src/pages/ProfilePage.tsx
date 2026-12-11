@@ -14,7 +14,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!token) return;
-    api.me(token).then((user: { name: string; city?: string }) => {
+    api.me(token).then((user) => {
       setName(user.name);
       setCity(user.city || "");
     });

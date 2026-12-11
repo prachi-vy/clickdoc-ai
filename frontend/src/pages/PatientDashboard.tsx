@@ -1,14 +1,12 @@
-import { FormEvent, useMemo, useState, useEffect, useRef } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { api, type Doctor } from "../lib/api";
-import Card from "../components/ui/Card";
-import StatCard from "../components/ui/StatCard";
 import Button from "../components/ui/Button";
 import ChatMessage from "../components/chat/ChatMessage";
 import TypingIndicator from "../components/chat/TypingIndicator";
 
-interface ChatMessage {
+interface ChatMessageData {
   role: "user" | "assistant";
   text: string;
   time?: string;
@@ -21,53 +19,48 @@ function now() {
 function nextClinicDate(): string {
   const day = new Date();
   day.setDate(day.getDate() + 1);
-  while (day.getDay() === 0 || day.getDay() === 6) {
-    day.setDate(day.getDate() + 1);
-  }
+  while (day.getDay() === 0 || day.getDay() === 6) day.setDate(day.getDate() + 1);
   const y = day.getFullYear();
   const m = String(day.getMonth() + 1).padStart(2, "0");
   const d = String(day.getDate()).padStart(2, "0");
   return `${y}-${m}-${d}`;
 }
 
+const suggestions = [
+  "I have a fever and headache",
+  "Which specialist should I consult?",
+  "How can I maintain a healthy diet?",
+  "Help me understand my symptoms",
+];
+
 export default function PatientDashboard() {
   const { token } = useAuth();
-  const { name } = useAuth();
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<ChatMessageData[]>([]);
   const [input, setInput] = useState("");
-  const [city, setCity] = useState("Delhi");
+  const [city] = useState("Delhi");
   const [sessionId, setSessionId] = useState<string>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [urgent, setUrgent] = useState(false);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [specialization, setSpecialization] = useState("");
-  const [reason, setReason] = useState("Consultation");
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
   const [selectedDate, setSelectedDate] = useState(nextClinicDate());
   const [selectedSlot, setSelectedSlot] = useState("");
   const [booking, setBooking] = useState(false);
   const [bookedNote, setBookedNote] = useState("");
 
-  const slots = useMemo(
-    () => selectedDoctor?.available_slots?.filter(Boolean) || [],
-    [selectedDoctor]
-  );
-
-  const chatRef = useRef<HTMLDivElement | null>(null);
+  const slots = useMemo(() => selectedDoctor?.available_slots?.filter(Boolean) || [], [selectedDoctor]);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (endRef.current) {
-      try { endRef.current.scrollIntoView({ behavior: "smooth", block: "end" }); } catch (e) {}
-    }
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, loading]);
 
-  const sendMessage = async (e?: FormEvent) => {
-    if (e) e.preventDefault();
-    if (!token || !input.trim()) return;
+  const sendText = async (text: string) => {
+    const userText = text.trim();
+    if (!token || !userText || loading) return;
 
-    const userText = input.trim();
     setInput("");
     setMessages((m) => [...m, { role: "user", text: userText, time: now() }]);
     setLoading(true);
@@ -77,188 +70,221 @@ export default function PatientDashboard() {
     setSelectedSlot("");
     setDoctors([]);
 
+    let receivedChunk = false;
+
     try {
       for await (const event of api.streamPatientAgent(token, userText, sessionId, city)) {
         if (event.type === "thinking") continue;
 
+        if (event.type === "error") {
+          setError(event.message || "The AI service is temporarily unavailable.");
+          continue;
+        }
+
         if (event.type === "done") {
           setSessionId(event.result.session_id);
           const summary = event.result.final_summary || {};
-          const listed = Array.isArray(summary.available_doctors)
-            ? (summary.available_doctors as Doctor[])
-            : [];
+          const listed = Array.isArray(summary.available_doctors) ? (summary.available_doctors as Doctor[]) : [];
           setUrgent(Boolean(summary.urgent));
-          setSpecialization(
-            typeof summary.recommended_specialization === "string"
-              ? summary.recommended_specialization
-              : ""
-          );
+          setSpecialization(typeof summary.recommended_specialization === "string" ? summary.recommended_specialization : "");
           setDoctors(listed);
+
+          if (!receivedChunk) {
+            const finalText = event.result.assistant_message || summary.assistant_message;
+            if (typeof finalText === "string" && finalText.trim()) {
+              setMessages((m) => [...m, { role: "assistant", text: finalText, time: now() }]);
+            }
+          }
           continue;
         }
 
         if (event.type === "chunk") {
+          receivedChunk = true;
           setMessages((m) => {
             const last = m[m.length - 1];
-            if (last && last.role === "assistant") {
+            if (last?.role === "assistant") {
+              if (last.text === event.data || last.text.endsWith(event.data)) return m;
               const copy = [...m];
-              copy[copy.length - 1] = { role: "assistant", text: last.text + event.data, time: last.time ?? now() };
+              copy[copy.length - 1] = { role: "assistant", text: last.text + event.data, time: last.text ? last.time ?? now() : now() };
               return copy;
             }
             return [...m, { role: "assistant", text: event.data, time: now() }];
           });
         }
       }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to reach ClickDoc AI. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
-  function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+  const sendMessage = (e: FormEvent) => {
+    e.preventDefault();
+    void sendText(input);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
-      void sendMessage();
+      void sendText(input);
     }
-  }
+  };
+
+  const bookVisit = async () => {
+    if (!token || !selectedDoctor || !selectedSlot) return;
+    setBooking(true);
+    setError("");
+    try {
+      await api.createAppointment(token, {
+        doctor_id: selectedDoctor.id,
+        date: selectedDate,
+        time: selectedSlot,
+        reason: "AI Assistant consultation",
+      });
+      setBookedNote(`Appointment booked with ${selectedDoctor.name} for ${selectedDate} at ${selectedSlot}.`);
+      setSelectedDoctor(null);
+      setSelectedSlot("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to book the appointment.");
+    } finally {
+      setBooking(false);
+    }
+  };
 
   return (
-    <>
-      <div style={{ marginBottom: 18 }}>
-        <h1 style={{ margin: 0 }}>Good morning{ name ? `, ${name.split(" ")[0]}` : "" }</h1>
-        <p className="muted">Here's your healthcare overview.</p>
-      </div>
-
-      <div className="panel-grid" style={{ marginBottom: 18 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 12 }}>
-          <StatCard title="AI Assistant" value={<span style={{ fontSize: 14 }}>Talk to ClickDoc AI</span>} icon={<span>🤖</span>} />
-          <StatCard title="Find Doctors" value={<span style={{ fontSize: 14 }}>Search specialists</span>} icon={<span>🩺</span>} />
-          <StatCard title="Appointments" value={<span style={{ fontSize: 14 }}>Manage bookings</span>} icon={<span>📅</span>} />
-          <StatCard title="Doctors Nearby" value={<strong>{doctors.length}</strong>} icon={<span>📍</span>} />
-        </div>
-
-        <aside>
-          <Card>
-            <h3 style={{ marginTop: 0 }}>Quick Actions</h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <Link to="/login?next=/assistant"><Button>Talk to ClickDoc AI</Button></Link>
-              <Link to="/find-doctors"><Button variant="secondary">Find a Doctor</Button></Link>
-              <Link to="/appointments"><Button variant="secondary">My Appointments</Button></Link>
+    <div className="assistant-page">
+      <section className="assistant-shell" aria-label="ClickDoc AI chat">
+        <header className="assistant-header">
+          <div className="assistant-heading">
+            <div className="assistant-brand-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M12 3.5a7 7 0 0 0-7 7v1.1A3.4 3.4 0 0 0 3 14.8v1.4A3.8 3.8 0 0 0 6.8 20H9v-7H7.2a4.8 4.8 0 0 1 9.6 0H15v7h2.2A3.8 3.8 0 0 0 21 16.2v-1.4a3.4 3.4 0 0 0-2-3.2v-1.1a7 7 0 0 0-7-7Z" fill="currentColor" opacity=".95"/>
+                <circle cx="9.5" cy="10.5" r="1" fill="white"/><circle cx="14.5" cy="10.5" r="1" fill="white"/><path d="M9.5 15c1.5 1 3.5 1 5 0" fill="none" stroke="white" strokeWidth="1.2" strokeLinecap="round"/>
+              </svg>
             </div>
-          </Card>
-        </aside>
-      </div>
+            <div>
+              <div className="assistant-title-row">
+                <h1>Your AI Health Assistant</h1>
+                <span className="online-status"><span /> Online</span>
+              </div>
+              <p>ClickDoc AI · Your personal healthcare companion</p>
+            </div>
+          </div>
+        </header>
 
-      <div className="panel-grid">
-        <section>
-          <Card>
-            <h2 style={{ marginTop: 0 }}>AI Health Assistant</h2>
-            <p className="muted">Tell me how you feel. I will suggest a specialist and list doctors in your city.</p>
+        <div className="assistant-chat">
+          <div className="assistant-messages">
+            {messages.length === 0 && (
+              <div className="welcome-block">
+                <ChatMessage
+                  role="assistant"
+                  text="Hello! I'm ClickDoc AI. How can I help you today? You can describe your symptoms, ask health-related questions or get help finding the right specialist."
+                  time={undefined}
+                />
+                <div className="suggestion-grid" aria-label="Suggested prompts">
+                  {suggestions.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      className="suggestion-chip"
+                      disabled={loading}
+                      onClick={() => void sendText(suggestion)}
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
-            <div className="chat-area">
-              {messages.length === 0 && (
-                <p className="muted">Try: "I have had fever and sore throat for 2 days"</p>
-              )}
-              <div ref={chatRef} style={{ maxHeight: 420, overflow: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
-                {messages.map((m, i) => (
-                  <ChatMessage key={i} role={m.role} text={m.text} time={m.time} />
-                ))}
-                {loading && (
-                  <div style={{ padding: 6 }}>
-                    <TypingIndicator />
+            {messages.map((message, index) => (
+              <ChatMessage key={`${message.role}-${index}`} role={message.role} text={message.text} time={message.time} />
+            ))}
+
+            {loading && (
+              <div className="assistant-loading-row">
+                <div className="chat-avatar"><div className="ai-avatar-small">AI</div></div>
+                <div className="typing-bubble"><TypingIndicator /></div>
+              </div>
+            )}
+
+            {error && <div className="assistant-alert assistant-alert-error" role="alert">{error}</div>}
+            {urgent && <div className="assistant-alert assistant-alert-error" role="alert">Please seek emergency care now, or call 108.</div>}
+            {bookedNote && (
+              <div className="assistant-alert assistant-alert-info">
+                {bookedNote} <Link to="/appointments"><strong>View appointments</strong></Link>
+              </div>
+            )}
+
+            {!urgent && doctors.length > 0 && (
+              <div className="doctor-recommendations">
+                <div className="recommendation-header">
+                  <div>
+                    <h3>{specialization ? `${specialization}s in ${city}` : `Doctors in ${city}`}</h3>
+                    <p>Select a doctor and available appointment slot</p>
+                  </div>
+                  <Link to="/find-doctors" className="recommendation-link">View all</Link>
+                </div>
+                <div className="doctor-grid">
+                  {doctors.map((doctor) => (
+                    <button
+                      type="button"
+                      key={doctor.id}
+                      className={`doctor-card ${selectedDoctor?.id === doctor.id ? "selected" : ""}`}
+                      onClick={() => { setSelectedDoctor(doctor); setSelectedSlot(""); }}
+                    >
+                      <strong>{doctor.name}</strong>
+                      <span>{doctor.specialization} · {doctor.city}</span>
+                      <span>{doctor.experience_years} years · {doctor.rating}★</span>
+                    </button>
+                  ))}
+                </div>
+
+                {selectedDoctor && (
+                  <div className="slot-picker">
+                    <div className="slot-picker-top">
+                      <div className="form-group">
+                        <label>Date</label>
+                        <input type="date" value={selectedDate} min={nextClinicDate()} onChange={(e) => setSelectedDate(e.target.value)} />
+                      </div>
+                      <span className="muted">Available times for {selectedDoctor.name}</span>
+                    </div>
+                    <div className="slot-row">
+                      {(slots.length ? slots : ["10:00 AM", "12:00 PM", "03:00 PM"]).map((slot) => (
+                        <button type="button" key={slot} className={`slot-btn ${selectedSlot === slot ? "selected" : ""}`} onClick={() => setSelectedSlot(slot)}>{slot}</button>
+                      ))}
+                    </div>
+                    <Button type="button" disabled={!selectedSlot || booking} onClick={bookVisit}>{booking ? "Booking…" : "Confirm appointment"}</Button>
                   </div>
                 )}
-                <div ref={endRef} />
               </div>
+            )}
 
-              {error && <div className="alert error">{error}</div>}
-              {urgent && <div className="alert error">Please seek emergency care now, or call 108.</div>}
-              {bookedNote && (
-                <div className="alert info">
-                  {bookedNote} {" "}
-                  <Link to="/appointments">
-                    <strong>Open Appointments</strong>
-                  </Link>
-                </div>
+            <div ref={endRef} />
+          </div>
+
+          <form onSubmit={sendMessage} className="assistant-composer">
+            <textarea
+              rows={1}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Ask about symptoms, health, or specialist care..."
+              disabled={loading}
+              aria-label="Message ClickDoc AI"
+            />
+            <button type="submit" className="assistant-send" disabled={loading || !input.trim()} aria-label="Send message">
+              {loading ? (
+                <span className="send-spinner" aria-hidden="true" />
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
               )}
-
-              <form onSubmit={(e) => sendMessage(e)} className="chat-form">
-                <textarea
-                  rows={3}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  className="chat-textarea"
-                  placeholder="Describe your symptoms... (Enter to send, Shift+Enter newline)"
-                  disabled={loading}
-                />
-                <div>
-                  <Button type="submit" disabled={loading}>{loading ? "Sending…" : "Send"}</Button>
-                </div>
-              </form>
-            </div>
-          </Card>
-        </section>
-
-        <aside>
-          {!urgent && doctors.length > 0 && (
-            <Card>
-              <h3 style={{ marginTop: 0 }}>{specialization ? `${specialization}s in ${city}` : `Doctors in ${city}`}</h3>
-              <p className="muted">Select a doctor, then pick a date and time slot.</p>
-              <div className="doctor-grid">
-                {doctors.map((doc) => (
-                  <button
-                    type="button"
-                    key={doc.id}
-                    className={`doctor-card ${selectedDoctor?.id === doc.id ? "selected" : ""}`}
-                    onClick={() => {
-                      setSelectedDoctor(doc);
-                      setSelectedSlot("");
-                    }}
-                  >
-                    <strong>{doc.name}</strong>
-                    <span>
-                      {doc.specialization} · {doc.city}
-                    </span>
-                    <span>
-                      {doc.experience_years} years · {doc.rating}★
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              {selectedDoctor && (
-                <div className="slot-picker">
-                  <div className="form-group" style={{ maxWidth: 240 }}>
-                    <label>Date</label>
-                    <input
-                      type="date"
-                      value={selectedDate}
-                      min={nextClinicDate()}
-                      onChange={(e) => setSelectedDate(e.target.value)}
-                    />
-                  </div>
-                  <p className="muted">Available time slots for {selectedDoctor.name}</p>
-                  <div className="slot-row">
-                    {(slots.length ? slots : ["10:00 AM", "12:00 PM", "03:00 PM"]).map((slot) => (
-                      <button
-                        type="button"
-                        key={slot}
-                        className={`slot-btn ${selectedSlot === slot ? "selected" : ""}`}
-                        onClick={() => setSelectedSlot(slot)}
-                      >
-                        {slot}
-                      </button>
-                    ))}
-                  </div>
-                  <Button className="btn" type="button" disabled={!selectedSlot || booking} onClick={bookVisit}>
-                    {booking ? "Booking…" : "Confirm appointment"}
-                  </Button>
-                </div>
-              )}
-            </Card>
-          )}
-        </aside>
-      </div>
-    </>
+            </button>
+          </form>
+          <p className="assistant-disclaimer">ClickDoc AI provides guidance, not a medical diagnosis. For emergencies, seek immediate care.</p>
+        </div>
+      </section>
+    </div>
   );
 }
