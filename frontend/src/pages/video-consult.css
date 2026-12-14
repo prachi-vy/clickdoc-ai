@@ -1,0 +1,66 @@
+.video-consult-page { background: #f8fafc; }
+.video-consult-main { max-width: 1120px; margin: 0 auto; padding: 28px 18px 56px; }
+.video-consult-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 32px; min-height: 220px; padding: 32px 38px; border-radius: 20px; background: linear-gradient(135deg, #0f766e 0%, #0d8a8a 58%, #35aaa1 100%); color: #fff; }
+.video-consult-hero > div:first-child > span, .video-consult-results-heading span, .video-consult-booking-heading span { font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+.video-consult-hero h1 { max-width: 650px; margin: 8px 0 10px; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; letter-spacing: -.04em; }
+.video-consult-hero p { max-width: 620px; margin: 0; color: rgba(255,255,255,.88); line-height: 1.6; }
+.video-consult-hero-card { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; background: rgba(255,255,255,.12); backdrop-filter: blur(8px); }
+.video-consult-hero-card strong { font-size: .92rem; }
+.video-consult-hero-card p { margin-top: 4px; font-size: .76rem; }
+.video-consult-avatar { display: grid; width: 52px; height: 52px; flex: 0 0 52px; place-items: center; border-radius: 50%; background: #fff; color: #0f766e; font-weight: 800; }
+.video-consult-content { display: grid; gap: 18px; padding-top: 22px; }
+.video-consult-search { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(180px, 1fr) auto; align-items: end; gap: 12px; padding: 14px; border: 1px solid #e3ebee; border-radius: 14px; background: #fff; }
+.video-consult-search label, .video-consult-booking-fields label, .video-consult-booking-fields fieldset { display: flex; flex-direction: column; gap: 7px; color: #405866; font-size: .78rem; font-weight: 750; }
+.video-consult-search select, .video-consult-booking-fields input { width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid #d8e4e7; border-radius: 9px; background: #fff; color: #1c3848; outline: none; }
+.video-consult-search select:focus, .video-consult-booking-fields input:focus { border-color: #168d8a; box-shadow: 0 0 0 3px rgba(22,141,138,.11); }
+.video-consult-search button, .video-consult-book-button { min-height: 44px; border: 0; border-radius: 9px; padding: 10px 18px; background: #0d8a8a; color: #fff; font-weight: 800; cursor: pointer; }
+.video-consult-search button:disabled, .video-consult-book-button:disabled { opacity: .55; cursor: not-allowed; }
+.video-consult-alert { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 10px; font-size: .88rem; }
+.video-consult-alert.success { border: 1px solid #bce5dc; background: #effaf7; color: #176c5f; }
+.video-consult-alert.error { border: 1px solid #f1c4c4; background: #fff4f3; color: #9f282e; }
+.video-consult-alert a { color: inherit; font-weight: 800; white-space: nowrap; }
+.video-consult-results { padding: 22px; border: 1px solid #e3ebee; border-radius: 16px; background: #fff; }
+.video-consult-results-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.video-consult-results-heading span, .video-consult-booking-heading span { color: #168d8a; }
+.video-consult-results-heading h2, .video-consult-booking-heading h2 { margin: 4px 0 0; color: #17364a; font-size: 1.25rem; }
+.video-consult-results-heading p { margin: 0; color: #748892; font-size: .82rem; }
+.video-consult-doctor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.video-consult-doctor { min-width: 0; padding: 16px; border: 1px solid #e5edef; border-radius: 13px; background: #fff; transition: border-color .16s ease, box-shadow .16s ease; }
+.video-consult-doctor.selected { border-color: #168d8a; box-shadow: 0 8px 22px rgba(22,141,138,.10); }
+.video-consult-doctor-header { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.video-consult-doctor-avatar { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 50%; background: #eaf7f5; color: #168d8a; font-weight: 800; }
+.video-consult-doctor-header h3 { overflow-wrap: anywhere; margin: 0; color: #1c3949; font-size: .98rem; }
+.video-consult-doctor-header p { margin: 3px 0 0; color: #71868f; font-size: .78rem; }
+.video-consult-rating { border-radius: 999px; padding: 5px 8px; background: #fff7df; color: #8d6518; font-size: .72rem; font-weight: 800; }
+.video-consult-doctor-meta { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0; color: #71858f; font-size: .76rem; }
+.video-consult-doctor > button { width: 100%; min-height: 40px; border: 1px solid #cfe2e1; border-radius: 9px; background: #f4fbfa; color: #147a76; font-weight: 800; cursor: pointer; }
+.video-consult-doctor.selected > button { border-color: #168d8a; background: #168d8a; color: #fff; }
+.video-consult-empty { display: grid; min-height: 180px; place-items: center; align-content: center; text-align: center; color: #526d78; }
+.video-consult-empty p { margin: 5px 0 0; }
+.video-consult-loading { display: flex; justify-content: center; gap: 8px; min-height: 180px; align-items: center; }
+.video-consult-loading span { width: 8px; height: 8px; border-radius: 50%; background: #168d8a; animation: video-pulse 1s infinite alternate; }
+.video-consult-loading span:nth-child(2) { animation-delay: .2s; }
+.video-consult-loading span:nth-child(3) { animation-delay: .4s; }
+@keyframes video-pulse { to { opacity: .25; transform: translateY(-5px); } }
+.video-consult-booking { position: sticky; bottom: 14px; z-index: 5; max-width: 760px; margin: 0 auto; padding: 18px; border: 1px solid #dfeaec; border-radius: 16px; background: #fff; box-shadow: 0 14px 40px rgba(23,54,74,.14); }
+.video-consult-booking-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.video-consult-booking-heading > button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #eef4f5; color: #617680; font-size: 1.2rem; cursor: pointer; }
+.video-consult-booking-fields { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; margin: 16px 0; }
+.video-consult-booking-fields fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.video-consult-slots { display: flex; flex-wrap: wrap; gap: 7px; }
+.video-consult-slots button { min-height: 38px; border: 1px solid #d4e3e4; border-radius: 8px; padding: 7px 10px; background: #fff; color: #31716d; font-weight: 750; cursor: pointer; }
+.video-consult-slots button.selected { border-color: #168d8a; background: #168d8a; color: #fff; }
+.video-consult-book-button { width: 100%; }
+@media (max-width: 900px) { .video-consult-hero { grid-template-columns: 1fr; } .video-consult-hero-card { max-width: 360px; } .video-consult-doctor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  body:has(.video-consult-page) .topnav nav,
+  body:has(.video-consult-page) .topnav > .container > div:last-child > a:not(.btn) {
+    display: none !important;
+  }
+}
+@media (max-width: 640px) { .video-consult-main { padding: 12px 10px 30px; } .video-consult-hero { min-height: 0; padding: 24px 20px; border-radius: 16px; } .video-consult-hero h1 { font-size: 1.85rem; } .video-consult-hero-card { display: none; } .video-consult-search { grid-template-columns: 1fr; } .video-consult-search button { width: 100%; } .video-consult-results { padding: 15px 12px; } .video-consult-results-heading { align-items: flex-start; } .video-consult-results-heading p { text-align: right; } .video-consult-doctor-grid { grid-template-columns: 1fr; } .video-consult-booking { bottom: 8px; padding: 14px; } .video-consult-booking-fields { grid-template-columns: 1fr; } .video-consult-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .video-consult-booking-heading h2 { font-size: 1.05rem; } }
+@media (max-width: 600px) {
+  body:has(.video-consult-page) .topnav .container { padding: 10px 12px; }
+  body:has(.video-consult-page) .topnav > .container > div:last-child { margin-left: auto; }
+}
+@media (max-width: 380px) { .video-consult-results-heading { flex-direction: column; } .video-consult-results-heading p { text-align: left; } .video-consult-doctor-header { grid-template-columns: 42px minmax(0, 1fr); } .video-consult-rating { grid-column: 2; justify-self: start; } }

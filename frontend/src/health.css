@@ -1081,6 +1081,18 @@
   }
 }
 
+@media (max-width: 800px) {
+  body:has(.reminder-page) .topnav nav,
+  body:has(.reminder-page) .topnav .muted,
+  body:has(.reminder-page) .topnav > .container > div:last-child > a {
+    display: none !important;
+  }
+
+  body:has(.reminder-page) .topnav > .container {
+    min-width: 0;
+  }
+}
+
 @media (max-width: 760px) {
   .health-page {
     padding-top: 8px;
@@ -1118,6 +1130,20 @@
   .health-section-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(.reminder-page) .topnav .container {
+    padding: 10px 12px;
+  }
+
+  body:has(.reminder-page) .topnav > .container > div:last-child {
+    margin-left: auto;
+  }
+
+  body:has(.reminder-page) .topnav button:not(.mobile-toggle) {
+    display: none;
   }
 }
 
@@ -1179,6 +1205,10 @@
     justify-self: start;
   }
 
+  .health-order-row {
+    grid-template-columns: 70px minmax(0, 1fr) auto;
+  }
+
   .health-order-row summary {
     grid-template-columns: 70px minmax(0, 1fr) auto;
   }
@@ -1219,6 +1249,116 @@
   }
 }
 
+@media (max-width: 420px) {
+  .health-page {
+    width: 100%;
+    padding-inline: 0;
+  }
+
+  .health-page-header h1 {
+    font-size: 1.45rem;
+  }
+
+  .health-header-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .health-header-actions > * {
+    width: 100%;
+  }
+
+  .health-panel {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .health-section-heading {
+    width: 100%;
+  }
+
+  .reminder-prescription-select,
+  .reminder-prescription-select select,
+  .health-period-select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .reminder-filter-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reminder-filter-group button {
+    min-width: 0;
+  }
+
+  .reminder-card-top {
+    align-items: flex-start;
+  }
+
+  .reminder-card-top strong {
+    white-space: normal;
+  }
+
+  .reminder-card-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .reminder-card-actions button {
+    min-height: 36px;
+    border-radius: 8px;
+    background: #f1f8f8;
+  }
+
+  .reminder-card-actions .health-danger-link {
+    background: #fff3f3;
+  }
+
+  .reminder-dose-row {
+    grid-template-columns: 54px 12px minmax(0, 1fr);
+  }
+
+  .reminder-dose-time {
+    font-size: 0.76rem;
+  }
+
+  .reminder-dose-heading {
+    align-items: flex-start;
+  }
+
+  .reminder-dose-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reminder-dose-actions button:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .reminder-adherence-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reminder-adherence-summary article {
+    min-width: 0;
+  }
+
+  .reminder-history-list article {
+    grid-template-columns: 10px minmax(0, 1fr);
+  }
+
+  .reminder-history-list article > .reminder-dose-status {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .reminder-history-list article > small {
+    grid-column: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .health-button,
   .health-skeleton,
@@ -1226,4 +1366,17 @@
     animation: none;
     transition: none;
   }
+}
+
+.reminder-card-top,
+.reminder-dose-heading,
+.reminder-history-list article {
+  min-width: 0;
+}
+
+.reminder-card-top strong,
+.reminder-card-top > div,
+.reminder-dose-heading strong,
+.reminder-history-list article > div {
+  overflow-wrap: anywhere;
 }

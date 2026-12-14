@@ -21,12 +21,12 @@ export interface Appointment {
   time: string;
   status: string;
   reason: string;
+  consultation_type?: string;
   intake_summary?: ExtractedEntities | null;
   triage_tier?: TriageTier | null;
   no_show_risk?: number | null;
   specialization?: string;
   location?: string;
-  consultation_type?: string;
 }
 
 export interface Doctor {
@@ -294,6 +294,7 @@ export const api = {
       date: string;
       time: string;
       reason: string;
+      consultation_type?: string;
       intake_summary?: ExtractedEntities;
       triage_tier?: TriageTier;
       no_show_risk?: number;

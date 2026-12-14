@@ -91,6 +91,7 @@ class AppointmentCreate(BaseModel):
     date: date
     time: str
     reason: str = "Consultation"
+    consultation_type: str = "Clinic"
     intake_summary: Optional[dict[str, Any]] = None
     triage_tier: Optional[TriageTier] = None
     no_show_risk: Optional[float] = None
@@ -101,6 +102,7 @@ class AppointmentUpdate(BaseModel):
     time: Optional[str] = None
     status: Optional[AppointmentStatus] = None
     reason: Optional[str] = None
+    consultation_type: Optional[str] = None
     clinical_note: Optional[dict[str, Any]] = None
 
 
@@ -115,6 +117,7 @@ class AppointmentOut(BaseModel):
     time: str
     status: AppointmentStatus
     reason: str
+    consultation_type: str = "Clinic"
     clinical_note: Optional[dict] = None
     intake_summary: Optional[dict[str, Any]] = None
     triage_tier: Optional[TriageTier] = None

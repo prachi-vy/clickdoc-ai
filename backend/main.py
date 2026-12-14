@@ -80,6 +80,11 @@ async def _run_reminder_scheduler() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    if str(engine.url).startswith("sqlite"):
+        with engine.begin() as connection:
+            columns = connection.exec_driver_sql("PRAGMA table_info(appointments)").fetchall()
+            if "consultation_type" not in {column[1] for column in columns}:
+                connection.exec_driver_sql("ALTER TABLE appointments ADD COLUMN consultation_type VARCHAR(20) NOT NULL DEFAULT 'Clinic'")
     from backend.database import SessionLocal
 
     db = SessionLocal()
@@ -131,6 +136,7 @@ def _appointment_out(appt: Appointment) -> AppointmentOut:
         intake_summary=appt.intake_summary,
         triage_tier=appt.triage_tier,
         no_show_risk=appt.no_show_risk,
+        consultation_type=appt.consultation_type,
     )
 
 
@@ -356,6 +362,7 @@ def create_appointment(
         appt_date=req.date,
         time=req.time,
         reason=req.reason,
+        consultation_type=req.consultation_type,
         intake_summary=req.intake_summary,
         triage_tier=req.triage_tier,
         no_show_risk=req.no_show_risk,

@@ -127,6 +127,7 @@ class Appointment(Base):
         Enum(AppointmentStatus), default=AppointmentStatus.confirmed
     )
     reason: Mapped[str] = mapped_column(String(255), default="Consultation")
+    consultation_type: Mapped[str] = mapped_column(String(20), default="Clinic")
     clinical_note: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     intake_summary: Mapped[dict | None] = mapped_column(JSON, nullable=True)
     triage_tier: Mapped[TriageTier | None] = mapped_column(Enum(TriageTier), nullable=True)

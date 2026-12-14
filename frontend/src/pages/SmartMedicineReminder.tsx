@@ -53,6 +53,10 @@ function formatDate(value: string) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(`${value}T00:00:00`));
 }
 
+function isValidReminderTime(value: string) {
+  return /^([01]\d|2[0-3]):([0-5]\d)$/.test(value);
+}
+
 function errorText(error: unknown) {
   return error instanceof Error ? error.message : "Something went wrong. Please try again.";
 }
@@ -178,6 +182,19 @@ export default function SmartMedicineReminder() {
     const scheduleTimes = form.schedule_times.split(",").map((value) => value.trim()).filter(Boolean);
     if (scheduleTimes.length === 0) {
       setError("Enter at least one reminder time in 24-hour HH:MM format.");
+      return;
+    }
+    if (scheduleTimes.some((value) => !isValidReminderTime(value))) {
+      setError("Reminder times must use valid 24-hour HH:MM format, for example 08:00 or 20:30.");
+      return;
+    }
+    if (new Set(scheduleTimes).size !== scheduleTimes.length) {
+      setError("Each reminder time must be unique.");
+      return;
+    }
+    const frequencyCount = form.frequency === "once_daily" ? 1 : form.frequency === "twice_daily" ? 2 : form.frequency === "three_daily" ? 3 : null;
+    if (frequencyCount !== null && scheduleTimes.length !== frequencyCount) {
+      setError(`${frequencyCount === 1 ? "Once daily" : frequencyCount === 2 ? "Twice daily" : "Three times daily"} requires exactly ${frequencyCount} reminder time${frequencyCount === 1 ? "" : "s"}.`);
       return;
     }
     const payload = {
