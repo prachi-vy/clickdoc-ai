@@ -9,11 +9,11 @@ export default function Layout() {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const base = role === "doctor" ? "/doctor" : "";
-  const home = role === "doctor" ? "/doctor" : "/assistant";
+  const home = role === "doctor" ? "/doctor" : "/ai-assistant";
 
   return (
     <>
-      <header className="topnav">
+      <header className={`topnav${location.pathname === "/ai-assistant" ? " ai-assistant-topnav" : ""}`}>
         <div className="container" style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <Link to="/" className="brand">ClickDoc</Link>
           <nav style={{ display: "flex", gap: 18, alignItems: "center", flex: 1 }}>

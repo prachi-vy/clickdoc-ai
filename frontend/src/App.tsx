@@ -14,6 +14,7 @@ import VideoConsultPage from "./pages/VideoConsultPage";
 import OrderMedicinePage from "./pages/OrderMedicinePage";
 import MyHealthDashboard from "./pages/MyHealthDashboard";
 import SmartMedicineReminder from "./pages/SmartMedicineReminder";
+import AIAssistantPage from "./pages/AIAssistantPage";
 
 function Protected({ children, role }: { children: JSX.Element; role?: "patient" | "doctor" }) {
   const { token, role: userRole } = useAuth();
@@ -55,6 +56,7 @@ export default function App() {
         }
       >
         <Route path="assistant" element={<PatientDashboard />} />
+        <Route path="ai-assistant" element={<AIAssistantPage />} />
         <Route path="appointments" element={<AppointmentsPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="health" element={<MyHealthDashboard />} />

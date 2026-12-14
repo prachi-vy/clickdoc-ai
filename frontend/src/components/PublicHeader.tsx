@@ -8,7 +8,7 @@ export default function PublicHeader() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
-  const assistantTo = token && role === "patient" ? "/assistant" : "/login?next=/assistant";
+  const assistantTo = token && role === "patient" ? "/ai-assistant" : "/login?next=/ai-assistant";
   const doctorsTo = token && role === "doctor" ? "/doctor" : "/for-doctors";
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export default function PublicHeader() {
           <Link to="/find-doctors" className={pathname.startsWith("/find-doctors") ? "active" : ""}>Find Doctors</Link>
           <Link to="/video-consult" className={pathname.startsWith("/video-consult") ? "active" : ""}>Video Consult</Link>
           <Link to="/order-medicine" className={pathname.startsWith("/order-medicine") ? "active" : ""}>Order Medicines</Link>
-          <Link to={assistantTo} className={pathname.startsWith("/assistant") ? "active" : ""}>AI Assistant</Link>
+          <Link to={assistantTo} className={pathname.startsWith("/ai-assistant") ? "active" : ""}>AI Assistant</Link>
           <button type="button" className="public-cart-link" onClick={() => window.dispatchEvent(new CustomEvent("clickdoc-open-cart"))}>
             Cart {cartCount > 0 && <span>{cartCount}</span>}
           </button>
