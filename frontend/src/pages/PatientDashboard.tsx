@@ -6,12 +6,16 @@ import Card from "../components/ui/Card";
 import StatCard from "../components/ui/StatCard";
 import Button from "../components/ui/Button";
 import ChatMessage from "../components/chat/ChatMessage";
+import DoctorRecommendationCard from "../components/chat/DoctorRecommendationCard";
 import TypingIndicator from "../components/chat/TypingIndicator";
 
 interface ChatMessage {
   role: "user" | "assistant";
   text: string;
   time?: string;
+  doctors?: Doctor[];
+  specialization?: string;
+  city?: string;
 }
 
 function now() {
@@ -44,6 +48,7 @@ export default function PatientDashboard() {
   const [specialization, setSpecialization] = useState("");
   const [reason, setReason] = useState("Consultation");
   const [selectedDoctor, setSelectedDoctor] = useState<Doctor | null>(null);
+  const [selectedDoctorMessageIndex, setSelectedDoctorMessageIndex] = useState<number | null>(null);
   const [selectedDate, setSelectedDate] = useState(nextClinicDate());
   const [selectedSlot, setSelectedSlot] = useState("");
   const [booking, setBooking] = useState(false);
@@ -61,7 +66,7 @@ export default function PatientDashboard() {
     if (endRef.current) {
       try { endRef.current.scrollIntoView({ behavior: "smooth", block: "end" }); } catch (e) {}
     }
-  }, [messages, loading]);
+  }, [messages, loading, selectedDoctor]);
 
   const sendMessage = async (e?: FormEvent) => {
     if (e) e.preventDefault();
@@ -69,11 +74,15 @@ export default function PatientDashboard() {
 
     const userText = input.trim();
     setInput("");
-    setMessages((m) => [...m, { role: "user", text: userText, time: now() }]);
+    setMessages((m) => [
+      ...m.map((message) => ({ ...message, doctors: [] })),
+      { role: "user", text: userText, time: now() },
+    ]);
     setLoading(true);
     setError("");
     setBookedNote("");
     setSelectedDoctor(null);
+    setSelectedDoctorMessageIndex(null);
     setSelectedSlot("");
     setDoctors([]);
 
@@ -84,15 +93,62 @@ export default function PatientDashboard() {
         if (event.type === "done") {
           setSessionId(event.result.session_id);
           const summary = event.result.final_summary || {};
+          const assistantMessage = event.result.assistant_message;
           const listed = Array.isArray(summary.available_doctors)
             ? (summary.available_doctors as Doctor[])
             : [];
-          setUrgent(Boolean(summary.urgent));
-          setSpecialization(
+          const recommendedSpecialization =
             typeof summary.recommended_specialization === "string"
               ? summary.recommended_specialization
-              : ""
-          );
+              : "";
+          const resultCity =
+            typeof summary.city === "string" && summary.city ? summary.city : city;
+          setMessages((current) => {
+            const next = [...current];
+            let replyIndex = -1;
+            for (let index = next.length - 1; index >= 0; index -= 1) {
+              if (next[index].role === "assistant") {
+                replyIndex = index;
+                break;
+              }
+            }
+            if (replyIndex < 0) {
+              next.push({
+                role: "assistant",
+                text: typeof assistantMessage === "string" ? assistantMessage : "",
+                time: now(),
+                doctors: listed,
+                specialization: recommendedSpecialization,
+                city: resultCity,
+              });
+            } else {
+              const previous = next[replyIndex];
+              next[replyIndex] = {
+                ...previous,
+                text:
+                  typeof assistantMessage === "string" && assistantMessage.trim()
+                    ? assistantMessage
+                    : previous.text,
+                doctors: listed,
+                specialization: recommendedSpecialization,
+                city: resultCity,
+              };
+            }
+            return next;
+          });
+          const bookedAppointment = summary.appointment;
+          if (
+            bookedAppointment &&
+            typeof bookedAppointment.doctor_name === "string" &&
+            typeof bookedAppointment.date === "string" &&
+            typeof bookedAppointment.time === "string"
+          ) {
+            setBookedNote(
+              `Appointment booked with ${bookedAppointment.doctor_name} on ${bookedAppointment.date} at ${bookedAppointment.time}.`
+            );
+          }
+          setUrgent(Boolean(summary.urgent));
+          setSpecialization(recommendedSpecialization);
           setDoctors(listed);
           continue;
         }
@@ -109,6 +165,8 @@ export default function PatientDashboard() {
           });
         }
       }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "The assistant could not respond. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -172,7 +230,7 @@ export default function PatientDashboard() {
         </aside>
       </div>
 
-      <div className="panel-grid">
+      <div className="panel-grid chat-panel-grid">
         <section>
           <Card>
             <h2 style={{ marginTop: 0 }}>AI Health Assistant</h2>
@@ -182,9 +240,92 @@ export default function PatientDashboard() {
               {messages.length === 0 && (
                 <p className="muted">Try: "I have had fever and sore throat for 2 days"</p>
               )}
-              <div ref={chatRef} style={{ maxHeight: 420, overflow: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
+              <div className="chat-city-field">
+                <label htmlFor="doctor-search-city">City for doctor search</label>
+                <input
+                  id="doctor-search-city"
+                  type="text"
+                  value={city}
+                  onChange={(event) => setCity(event.target.value)}
+                  placeholder="Enter your city"
+                  autoComplete="address-level2"
+                  disabled={loading}
+                />
+              </div>
+              <div ref={chatRef} style={{ maxHeight: 620, overflow: "auto", display: "flex", flexDirection: "column", gap: 10 }}>
                 {messages.map((m, i) => (
-                  <ChatMessage key={i} role={m.role} text={m.text} time={m.time} />
+                  <div key={i}>
+                    <ChatMessage role={m.role} text={m.text} time={m.time} />
+                    {m.role === "assistant" && !urgent && m.doctors && m.doctors.length > 0 && (
+                      <div className="chat-doctor-results">
+                        <p className="muted">
+                          {m.specialization
+                            ? `Recommended ${m.specialization} doctors in ${m.city || city}`
+                            : `Recommended doctors in ${m.city || city}`}
+                          . Select a doctor to choose a visit time.
+                        </p>
+                        <div className="doctor-grid">
+                          {m.doctors.map((doctor) => (
+                            <DoctorRecommendationCard
+                              key={doctor.id}
+                              doctor={doctor}
+                              selected={selectedDoctor?.id === doctor.id}
+                              onSelect={() => {
+                                setSelectedDoctor(doctor);
+                                setSelectedDoctorMessageIndex(i);
+                                setSelectedSlot("");
+                              }}
+                            />
+                          ))}
+                        </div>
+                        {selectedDoctor && selectedDoctorMessageIndex === i && (
+                          <div className="slot-picker chat-slot-picker">
+                            <h3>Book with {selectedDoctor.name}</h3>
+                            <p className="muted">
+                              {selectedDoctor.specialization} in {selectedDoctor.city}
+                            </p>
+                            <div className="form-group" style={{ maxWidth: 240 }}>
+                              <label htmlFor={`appointment-date-${i}`}>Appointment date</label>
+                              <input
+                                id={`appointment-date-${i}`}
+                                type="date"
+                                value={selectedDate}
+                                min={nextClinicDate()}
+                                onChange={(event) => setSelectedDate(event.target.value)}
+                                disabled={booking}
+                              />
+                            </div>
+                            <p className="muted">Available times for {selectedDoctor.name}</p>
+                            {slots.length > 0 ? (
+                              <div className="slot-row">
+                                {slots.map((slot) => (
+                                  <button
+                                    type="button"
+                                    key={slot}
+                                    className={`slot-btn ${selectedSlot === slot ? "selected" : ""}`}
+                                    aria-pressed={selectedSlot === slot}
+                                    onClick={() => setSelectedSlot(slot)}
+                                    disabled={booking}
+                                  >
+                                    {slot}
+                                  </button>
+                                ))}
+                              </div>
+                            ) : (
+                              <p className="muted">No appointment times are listed for this doctor yet.</p>
+                            )}
+                            <Button
+                              type="button"
+                              disabled={!selectedSlot || !slots.includes(selectedSlot) || booking}
+                              onClick={bookVisit}
+                            >
+                              {booking ? "Booking…" : "Book this appointment"}
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 ))}
                 {loading && (
                   <div style={{ padding: 6 }}>
@@ -223,65 +364,6 @@ export default function PatientDashboard() {
           </Card>
         </section>
 
-        <aside>
-          {!urgent && doctors.length > 0 && (
-            <Card>
-              <h3 style={{ marginTop: 0 }}>{specialization ? `${specialization}s in ${city}` : `Doctors in ${city}`}</h3>
-              <p className="muted">Select a doctor, then pick a date and time slot.</p>
-              <div className="doctor-grid">
-                {doctors.map((doc) => (
-                  <button
-                    type="button"
-                    key={doc.id}
-                    className={`doctor-card ${selectedDoctor?.id === doc.id ? "selected" : ""}`}
-                    onClick={() => {
-                      setSelectedDoctor(doc);
-                      setSelectedSlot("");
-                    }}
-                  >
-                    <strong>{doc.name}</strong>
-                    <span>
-                      {doc.specialization} · {doc.city}
-                    </span>
-                    <span>
-                      {doc.experience_years} years · {doc.rating}★
-                    </span>
-                  </button>
-                ))}
-              </div>
-
-              {selectedDoctor && (
-                <div className="slot-picker">
-                  <div className="form-group" style={{ maxWidth: 240 }}>
-                    <label>Date</label>
-                    <input
-                      type="date"
-                      value={selectedDate}
-                      min={nextClinicDate()}
-                      onChange={(e) => setSelectedDate(e.target.value)}
-                    />
-                  </div>
-                  <p className="muted">Available time slots for {selectedDoctor.name}</p>
-                  <div className="slot-row">
-                    {(slots.length ? slots : ["10:00 AM", "12:00 PM", "03:00 PM"]).map((slot) => (
-                      <button
-                        type="button"
-                        key={slot}
-                        className={`slot-btn ${selectedSlot === slot ? "selected" : ""}`}
-                        onClick={() => setSelectedSlot(slot)}
-                      >
-                        {slot}
-                      </button>
-                    ))}
-                  </div>
-                  <Button className="btn" type="button" disabled={!selectedSlot || booking} onClick={bookVisit}>
-                    {booking ? "Booking…" : "Confirm appointment"}
-                  </Button>
-                </div>
-              )}
-            </Card>
-          )}
-        </aside>
       </div>
     </>
   );

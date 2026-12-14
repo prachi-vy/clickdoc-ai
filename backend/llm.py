@@ -1,5 +1,6 @@
 import json
 import re
+from urllib import response
 import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -108,7 +109,7 @@ _SPEC_HINTS = [
     ("Psychiatrist", ("anxiety", "depression", "panic", "stress", "sleep")),
     ("Pulmonologist", ("asthma", "wheeze", "breathlessness", "copd")),
     ("Gastroenterologist", ("stomach", "vomit", "diarrhea", "acidity", "abdomen")),
-    ("Neurologist", ("migraine", "seizure", "numbness", "dizziness")),
+    ("Neurologist", ("headache", "migraine", "seizure", "numbness", "dizziness")),
 ]
 
 
@@ -371,6 +372,11 @@ def _compose_patient_reply(steps: list[dict]) -> str:
             f"Until the visit, rest, drink fluids, and you can ask a pharmacist about "
             f"{_human_join(med_names)} if it is suitable for you. {disclaimer}"
         )
+    else:
+        lines.append(
+            "Until the visit: rest, drink plenty of fluids, and avoid strenuous activity. "
+            "If your symptoms get much worse, seek care sooner."
+        )
 
     lines.append(
         "After you book, the visit will show under Appointments → Active. "
@@ -537,9 +543,13 @@ def _openai_chat(
         headers["Authorization"] = f"Bearer {api_key}"
     url = base_url.rstrip("/") + "/chat/completions"
     with httpx.Client(timeout=90.0) as client:
-        response = client.post(url, headers=headers, json=payload)
-        response.raise_for_status()
-        return response.json()
+     response = client.post(url, headers=headers, json=payload)
+
+    if response.status_code != 200:
+        print("GROQ ERROR DETAILS:", response.text)
+
+    response.raise_for_status()
+    return response.json()
 
 
 def _run_openai_agent_loop(

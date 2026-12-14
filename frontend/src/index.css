@@ -364,6 +364,25 @@ textarea {
   color: white;
 }
 
+.chat-panel-grid { grid-template-columns: minmax(0, 1fr); }
+.chat-city-field { display: grid; grid-template-columns: minmax(150px, 220px) minmax(180px, 300px); align-items: center; gap: 10px; margin-bottom: 12px; }
+.chat-city-field label { font-size: 13px; font-weight: 600; }
+.chat-city-field input { width: 100%; min-width: 0; }
+.chat-doctor-results { max-width: 820px; margin: 0 0 8px 52px; }
+.chat-doctor-results > p { margin: 8px 0; }
+.chat-doctor-results .doctor-grid { margin: 8px 0; }
+.chat-slot-picker { max-width: 640px; }
+.doctor-card-action { margin-top: 6px; color: var(--teal) !important; font-size: 0.82rem !important; font-weight: 700; }
+.chat-markdown > :first-child { margin-top: 0; }
+.chat-markdown > :last-child { margin-bottom: 0; }
+.chat-markdown p { margin: 0.55rem 0; }
+.chat-markdown ul, .chat-markdown ol { margin: 0.55rem 0; padding-left: 1.4rem; }
+.chat-markdown li + li { margin-top: 0.25rem; }
+.chat-markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 0.75rem 0; }
+.chat-markdown th, .chat-markdown td { padding: 0.5rem 0.65rem; border: 1px solid #dfe5e8; text-align: left; }
+.chat-markdown th { background: #f1f7f6; font-weight: 700; }
+.chat-markdown hr { border: 0; border-top: 1px solid #e5e7eb; margin: 0.8rem 0; }
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -373,7 +392,7 @@ th,
 td {
   text-align: left;
   padding: 0.65rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e7e7eb;
 }
 
 .landing {
@@ -430,12 +449,29 @@ td {
 }
 
 @media (max-width: 800px) {
-  .topnav .container {
-    display: flex;
-    justify-content: space-between;
+  body:has(.assistant-page) .topnav nav,
+  body:has(.assistant-page) .topnav .muted,
+  body:has(.assistant-page) .topnav > .container > div:last-child > a {
+    display: none !important;
   }
-  .topnav nav { display: none; }
-  .mobile-toggle { display: inline-flex; }
+
+  body:has(.assistant-page) .topnav > .container {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  body:has(.assistant-page) .topnav .container {
+    padding: 10px 12px;
+  }
+
+  body:has(.assistant-page) .topnav > .container > div:last-child {
+    margin-left: auto;
+  }
+
+  body:has(.assistant-page) .topnav button:not(.mobile-toggle) {
+    display: none;
+  }
 }
 
 /* Mobile menu overlay */
@@ -484,6 +520,8 @@ td {
   .panel-grid { grid-template-columns: 1fr; }
   .chat-area { max-height: 60vh; }
   .chat-bubble { max-width: 90%; }
+  .chat-doctor-results { margin-left: 0; }
+  .chat-city-field { grid-template-columns: 1fr; gap: 4px; }
 }
 
 /* chat container visuals */
@@ -1776,52 +1814,388 @@ td {
   font-weight: 800;
 }
 
-@media (max-width: 1050px) {
-  .medicine-health-grid { grid-template-columns: repeat(5, minmax(150px, 1fr)); overflow-x: auto; }
-  .medicine-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Dedicated AI Assistant page */
+.assistant-page {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 0 28px;
 }
-@media (max-width: 820px) {
-  .medicine-hero { grid-template-columns: 1fr; min-height: auto; padding: 38px 20px 44px; }
-  .medicine-hero-art { display: none; }
-  .medicine-trust-strip { grid-template-columns: 1fr 1fr; }
-  .medicine-trust-strip > div:nth-child(2) { border-right: 0; }
-  .medicine-trust-strip > div:nth-child(-n+2) { border-bottom: 1px solid #edf2f3; }
-  .medicine-catalog-layout { grid-template-columns: 1fr; }
-  .medicine-filter-sidebar { display: none; }
-  .medicine-mobile-filter { display: inline-flex; align-items: center; border: 1px solid #dde7e9; border-radius: 8px; background: white; padding: 0 12px; }
-  .medicine-info-grid { grid-template-columns: 1fr; }
-  .medicine-consult-banner { grid-template-columns: 80px 1fr; }
-  .medicine-consult-banner .medicine-primary { grid-column: 2; justify-self: start; }
+
+.assistant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 20px;
 }
-@media (max-width: 620px) {
-  .medicine-hero h1 { font-size: 38px; }
-  .medicine-search { grid-template-columns: 36px 1fr 46px; }
-  .medicine-search-button { width: 46px; overflow: hidden; color: transparent; position: relative; }
-  .medicine-search-button::after { content: "→"; position: absolute; inset: 0; display: grid; place-items: center; color: white; }
-  .medicine-trust-strip { grid-template-columns: 1fr; margin-top: 18px; }
-  .medicine-trust-strip > div { border-right: 0; border-bottom: 1px solid #edf2f3; }
-  .medicine-trust-strip > div:last-child { border-bottom: 0; }
-  .medicine-main { padding-left: 14px; padding-right: 14px; }
-  .medicine-health-grid { grid-template-columns: repeat(5, 145px); }
-  .medicine-catalog-toolbar { align-items: start; }
-  .medicine-catalog-toolbar h2 { font-size: 22px; }
-  .medicine-toolbar-actions { display: grid; }
-  .medicine-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .medicine-product-image { height: 130px; }
-  .medicine-product-icon { font-size: 48px; }
-  .medicine-product-name { font-size: 13px; }
-  .medicine-consult-banner { grid-template-columns: 1fr; text-align: center; padding: 24px 18px; }
-  .medicine-consult-icon { display: none; }
-  .medicine-consult-banner .medicine-primary { grid-column: 1; justify-self: center; }
-  .medicine-testimonial-grid { grid-template-columns: 1fr; }
-  .medicine-footer { grid-template-columns: 1fr 1fr; }
-  .medicine-details-modal { grid-template-columns: 1fr; }
-  .medicine-details-art { min-height: 220px; border-right: 0; border-bottom: 1px solid #edf2f3; }
-  .medicine-details-art > span { font-size: 80px; }
-  .medicine-details-copy { padding: 22px; }
-  .medicine-address-grid { grid-template-columns: 1fr; }
-  .medicine-checkout-progress { padding-left: 0; padding-right: 0; }
-  .medicine-checkout-progress button { font-size: 12px; }
-  .medicine-cart-item { grid-template-columns: 50px 1fr; }
-  .medicine-cart-item .medicine-qty { grid-column: 2; width: fit-content; }
+
+.assistant-header h1 {
+  margin: 2px 0 8px;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  color: #123044;
+  letter-spacing: -0.035em;
+}
+
+.assistant-eyebrow {
+  margin: 0;
+  color: #0f766e;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.assistant-subtitle {
+  max-width: 680px;
+  margin: 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.assistant-greeting {
+  flex: 0 0 auto;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+.assistant-chat {
+  background: #fff;
+  border: 1px solid #e5ecef;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.assistant-chat-scroll {
+  min-height: 300px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 28px;
+  background: #f8fafc;
+  scroll-behavior: smooth;
+}
+
+.assistant-empty-state {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 12px 24px;
+}
+
+.assistant-empty-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #dff3f1;
+  color: #0f766e;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.assistant-empty-state h2 {
+  margin: 0 0 8px;
+  color: #1e293b;
+  font-size: 1.25rem;
+}
+
+.assistant-empty-state > p {
+  margin: 0 0 20px;
+  color: #64748b;
+}
+
+.assistant-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 760px;
+}
+
+.assistant-prompts button {
+  border: 1px solid #d8e7e5;
+  background: #fff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 9px 14px;
+  cursor: pointer;
+  line-height: 1.35;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.assistant-prompts button:hover:not(:disabled) {
+  border-color: #0d8a8a;
+  color: #0f766e;
+  background: #f5fbfa;
+}
+
+.assistant-prompts button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.assistant-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.assistant-messages .chat-row {
+  align-items: flex-end;
+}
+
+.assistant-messages .chat-avatar {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+}
+
+.assistant-messages .chat-bubble {
+  max-width: min(720px, 78%);
+  padding: 14px 16px;
+  line-height: 1.55;
+}
+
+.assistant-messages .bubble-assistant {
+  background: #fff;
+  border: 1px solid #e7eef0;
+  box-shadow: none;
+}
+
+.assistant-messages .bubble-user {
+  background: #0d8a8a;
+  box-shadow: none;
+}
+
+.assistant-messages .bubble-user::after {
+  background: #0d8a8a;
+  box-shadow: none;
+}
+
+.assistant-typing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.assistant-typing .typing-indicator {
+  background: #fff;
+  border: 1px solid #e7eef0;
+  border-radius: 999px;
+  padding: 9px 12px;
+}
+
+.assistant-typing .typing-indicator span {
+  background: #0d8a8a;
+}
+
+.assistant-doctor-results {
+  max-width: 820px;
+  margin: 12px 0 0 48px;
+}
+
+.assistant-doctor-results > p {
+  margin: 0 0 10px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.assistant-slot-picker {
+  margin-top: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5ecef;
+  border-radius: 12px;
+}
+
+.assistant-slot-picker h3,
+.assistant-slot-picker p {
+  margin: 0;
+}
+
+.assistant-slot-picker h3 { color: #1e293b; }
+.assistant-slot-picker > div > p { color: #64748b; margin-top: 4px; }
+
+.assistant-booking-fields {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.assistant-booking-fields label,
+.assistant-field-label {
+  display: block;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.assistant-booking-fields input {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #d7e1e4;
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: #fff;
+}
+
+.assistant-alert {
+  margin: 12px 28px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.assistant-alert-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.assistant-alert-info {
+  color: #0f766e;
+  background: #effaf8;
+  border: 1px solid #cceae6;
+}
+
+.assistant-composer {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 12px;
+  padding: 16px 28px 10px;
+  background: #fff;
+}
+
+.assistant-city-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 7px;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding-top: 4px;
+}
+
+.assistant-city-field input {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #d7e1e4;
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: #fff;
+}
+
+.assistant-input-wrap {
+  border: 1px solid #cfdde0;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.assistant-input-wrap:focus-within {
+  border-color: #0d8a8a;
+  box-shadow: 0 0 0 3px rgba(13, 138, 138, 0.09);
+}
+
+.assistant-input-wrap textarea {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  max-height: 320px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  padding: 16px;
+  color: #1e293b;
+  background: #fff;
+  line-height: 1.55;
+}
+
+.assistant-input-wrap textarea::placeholder {
+  color: #94a3b8;
+}
+
+.assistant-composer-footer {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px 8px 16px;
+  border-top: 1px solid #edf2f3;
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.assistant-composer-footer .btn {
+  min-width: 82px;
+  background: #0d8a8a;
+}
+
+.assistant-composer-footer .btn:hover:not(:disabled) {
+  background: #0f766e;
+}
+
+.assistant-composer-footer .btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.assistant-disclaimer {
+  margin: 0;
+  padding: 8px 28px 18px;
+  background: #fff;
+  color: #94a3b8;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .assistant-page { max-width: 100%; }
+  .assistant-chat-scroll { max-height: 500px; }
+  .assistant-composer { grid-template-columns: 1fr; }
+  .assistant-city-field { flex-direction: row; align-items: center; }
+  .assistant-city-field input { max-width: 260px; }
+  .assistant-input-wrap textarea { min-height: 180px; }
+}
+
+@media (max-width: 600px) {
+  main.container { padding: 12px 10px 20px; }
+  .assistant-page { padding: 4px 0 10px; }
+  .assistant-header { align-items: flex-start; margin-bottom: 14px; }
+  .assistant-greeting { display: none; }
+  .assistant-header h1 { font-size: 1.55rem; }
+  .assistant-subtitle { font-size: 0.92rem; }
+  .assistant-chat { border-radius: 14px; }
+  .assistant-chat-scroll { min-height: 260px; max-height: 440px; padding: 16px 12px; }
+  .assistant-empty-state { min-height: 220px; padding: 8px 4px; }
+  .assistant-prompts { flex-direction: column; width: 100%; }
+  .assistant-prompts button { width: 100%; border-radius: 10px; text-align: left; }
+  .assistant-messages .chat-bubble { max-width: 82%; }
+  .assistant-messages .chat-avatar { width: 32px; height: 32px; flex-basis: 32px; }
+  .assistant-doctor-results { margin-left: 44px; }
+  .assistant-booking-fields { grid-template-columns: 1fr; }
+  .assistant-composer { padding: 12px 12px 8px; }
+  .assistant-city-field { align-items: flex-start; flex-direction: column; }
+  .assistant-city-field input { max-width: none; }
+  .assistant-input-wrap textarea { min-height: 180px; max-height: 260px; padding: 14px; }
+  .assistant-composer-footer { align-items: center; }
+  .assistant-composer-footer > span { max-width: 150px; }
+  .assistant-disclaimer { padding: 6px 12px 14px; text-align: left; }
+  .assistant-alert { margin-left: 12px; margin-right: 12px; }
 }

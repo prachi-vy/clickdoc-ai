@@ -5,7 +5,6 @@ interface Props {
   matchPercentage?: number;
   selected: boolean;
   onSelect: () => void;
-  onQuickBook?: () => void;
 }
 
 export default function DoctorRecommendationCard({
@@ -13,19 +12,28 @@ export default function DoctorRecommendationCard({
   matchPercentage,
   selected,
   onSelect,
-  onQuickBook,
 }: Props) {
-  const pct =
-    typeof matchPercentage === "number" && !isNaN(matchPercentage)
-      ? Math.max(0, Math.min(100, matchPercentage))
-      : 65;
-  const pctColor =
-    pct >= 85 ? "#059669" : pct >= 70 ? "#0284c7" : pct >= 50 ? "#d97706" : "#6b7280";
+  const hasMatchPercentage =
+    typeof matchPercentage === "number" && !isNaN(matchPercentage);
+  const percentage = hasMatchPercentage
+    ? Math.max(0, Math.min(100, matchPercentage))
+    : 0;
+  const percentageColor =
+    percentage >= 85
+      ? "#059669"
+      : percentage >= 70
+        ? "#0284c7"
+        : percentage >= 50
+          ? "#d97706"
+          : "#6b7280";
 
   return (
-    <div
+    <button
+      type="button"
       className={`doctor-card ${selected ? "selected" : ""}`}
       style={{
+        width: "100%",
+        font: "inherit",
         display: "flex",
         flexDirection: "column",
         gap: 6,
@@ -33,32 +41,27 @@ export default function DoctorRecommendationCard({
         padding: 14,
       }}
       onClick={onSelect}
-      role="button"
-      tabIndex={0}
+      aria-pressed={selected}
     >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "flex-start",
-          justifyContent: "space-between",
-          gap: 10,
-        }}
-      >
-        <div>
-          <strong style={{ fontSize: 16 }}>{doctor.name}</strong>
-          <div className="muted" style={{ fontSize: 13, marginTop: 2 }}>
-            {doctor.specialization} · {doctor.city}
-          </div>
-          <div className="muted" style={{ fontSize: 12, marginTop: 2 }}>
-            {doctor.experience_years} years experience · ★ {doctor.rating}
-          </div>
-        </div>
+      <div className="doctor-card-details">
+        <strong style={{ fontSize: 16 }}>{doctor.name}</strong>
+        <span className="muted" style={{ fontSize: 13, marginTop: 2 }}>
+          {doctor.specialization} · {doctor.city}
+        </span>
+        <span className="muted" style={{ fontSize: 12, marginTop: 2 }}>
+          {doctor.experience_years} years experience · ★ {doctor.rating}
+        </span>
+        <span className="doctor-card-action">
+          {selected ? "Doctor selected" : "Select to choose a time"}
+        </span>
+      </div>
+      {hasMatchPercentage && (
         <span
           title="Specialty match"
           style={{
-            background: `${pctColor}14`,
-            color: pctColor,
-            border: `1px solid ${pctColor}55`,
+            background: `${percentageColor}14`,
+            color: percentageColor,
+            border: `1px solid ${percentageColor}55`,
             padding: "3px 8px",
             borderRadius: 999,
             fontSize: 11,
@@ -66,38 +69,9 @@ export default function DoctorRecommendationCard({
             whiteSpace: "nowrap",
           }}
         >
-          {pct}% match
+          {percentage}% match
         </span>
-      </div>
-      <div
-        style={{
-          height: 4,
-          background: "#e5e7eb",
-          borderRadius: 2,
-          overflow: "hidden",
-          marginTop: 2,
-        }}
-        aria-hidden
-      >
-        <div style={{ width: `${pct}%`, height: "100%", background: pctColor }} />
-      </div>
-      {onQuickBook && (
-        <button
-          type="button"
-          className="btn"
-          style={{
-            marginTop: 8,
-            padding: "8px 12px",
-            fontSize: 13,
-          }}
-          onClick={(e) => {
-            e.stopPropagation();
-            onQuickBook();
-          }}
-        >
-          Book now
-        </button>
       )}
-    </div>
+    </button>
   );
 }

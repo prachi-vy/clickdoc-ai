@@ -1,6 +1,6 @@
 import json
-import random
-from datetime import date, datetime, timedelta
+import uuid
+from datetime import date
 from typing import Optional
 
 from sqlalchemy.orm import Session
@@ -105,33 +105,30 @@ def book_appointment(
     preferred_date: Optional[str] = None,
     preferred_time: Optional[str] = None,
 ) -> dict:
+    if not preferred_date:
+        return {"error": "Choose an appointment date before booking."}
+    if not preferred_time:
+        return {"error": "Choose an available appointment time before booking."}
+
+    try:
+        appt_date = date.fromisoformat(preferred_date)
+    except ValueError:
+        return {"error": "Appointment date must use YYYY-MM-DD format."}
+    if appt_date <= date.today():
+        return {"error": "Choose a future appointment date."}
+
     patient = crud.get_patient_by_id(db, patient_id)
     doctor = crud.get_doctor_by_id(db, doctor_id)
     if not patient or not doctor:
         return {"error": "Patient or doctor not found"}
 
-    slot = preferred_time or (
-        doctor.available_slots[0] if doctor.available_slots else "10:00 AM"
-    )
-
-    if preferred_date:
-        appt_date = date.fromisoformat(preferred_date)
-    else:
-        tomorrow = datetime.now() + timedelta(days=1)
-        while tomorrow.weekday() >= 5:
-            tomorrow += timedelta(days=1)
-        appt_date = tomorrow.date()
-
-    llm_result = call_llm_json(
-        PROMPTS["appointment_booker"],
-        (
-            f"Patient name: {patient.name}\n"
-            f"Doctor: {doctor.name}\n"
-            f"Specialization: {doctor.specialization}\n"
-            f"Date: {appt_date.isoformat()}\n"
-            f"Time: {slot}"
-        ),
-    )
+    slot = preferred_time.strip()
+    available_slots = [value.strip() for value in (doctor.available_slots or [])]
+    if slot not in available_slots:
+        return {
+            "error": f"{slot} is not an available time for {doctor.name}.",
+            "available_slots": available_slots,
+        }
 
     appt = crud.create_appointment(
         db,
@@ -140,7 +137,7 @@ def book_appointment(
         appt_date=appt_date,
         time=slot,
         reason=reason,
-        legacy_id=llm_result.get("appointment_id"),
+        legacy_id=f"AI-{uuid.uuid4().hex[:8].upper()}",
     )
 
     return {
@@ -151,9 +148,7 @@ def book_appointment(
         "date": appt.date.isoformat(),
         "time": appt.time,
         "status": appt.status.value,
-        "instructions": llm_result.get(
-            "instructions", "Arrive 10 minutes early with your ID."
-        ),
+        "instructions": "Arrive 10 minutes early with your ID.",
     }
 
 

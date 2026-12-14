@@ -1,4 +1,6 @@
 import React from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import Avatar from "../ui/Avatar";
 
 type Props = {
@@ -18,7 +20,13 @@ export default function ChatMessage({ role, text, time }: Props) {
       )}
 
       <div className={`chat-bubble ${isUser ? "bubble-user" : "bubble-assistant"}`}>
-        <div className="chat-text" dangerouslySetInnerHTML={{ __html: text.replace(/\n/g, "<br/>") }} />
+        {isUser ? (
+          <div className="chat-text">{text}</div>
+        ) : (
+          <div className="chat-text chat-markdown">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{text}</ReactMarkdown>
+          </div>
+        )}
         {time && <div className="chat-time">{time}</div>}
       </div>
 

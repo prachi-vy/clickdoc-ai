@@ -55,8 +55,7 @@ export default function App() {
           </Protected>
         }
       >
-        <Route path="assistant" element={<PatientDashboard />} />
-        <Route path="ai-assistant" element={<AIAssistantPage />} />
+        <Route path="assistant" element={<AIAssistantPage />} />
         <Route path="appointments" element={<AppointmentsPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="health" element={<MyHealthDashboard />} />

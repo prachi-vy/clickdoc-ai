@@ -25,8 +25,8 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     reminder_scheduler_interval_seconds: int = 30
     claude_model: str = "claude-haiku-4-5-20251001"
-    groq_model: str = "llama-3.3-70b-versatile"
-    gemini_model: str = "gemini-2.5-flash"
+    groq_model: str = "openai/gpt-oss-120b"
+    gemini_model: str = "gemini-flash-lite-latest"
     ollama_model: str = "llama3.2"
 
     @property

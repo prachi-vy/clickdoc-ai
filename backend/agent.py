@@ -1,9 +1,40 @@
+import re
 from typing import Callable, Optional
 
 from sqlalchemy.orm import Session
 
 from backend import tools
 from backend.llm import PROMPTS, run_agent_loop
+from backend.models import DoctorProfile
+
+# Common Indian cities used to detect a city mentioned directly in the
+# patient's message (e.g. "Hi, I am from Delhi and I have fever").
+CITY_ALIASES: dict[str, str] = {
+    "new delhi": "Delhi",
+    "bombay": "Mumbai",
+    "bengaluru": "Bangalore",
+    "madras": "Chennai",
+    "calcutta": "Kolkata",
+}
+
+BASE_CITY_HINTS = [
+    "Delhi",
+    "Mumbai",
+    "Bangalore",
+    "Chennai",
+    "Hyderabad",
+    "Kolkata",
+    "Pune",
+    "Ahmedabad",
+    "Jaipur",
+    "Lucknow",
+    "Chandigarh",
+    "Surat",
+    "Indore",
+    "Bhopal",
+    "Nagpur",
+    "Kochi",
+]
 
 PATIENT_TOOL_DEFINITIONS = [
     {
@@ -24,7 +55,6 @@ PATIENT_TOOL_DEFINITIONS = [
             "type": "object",
             "properties": {
                 "specialization": {"type": "string"},
-                "city": {"type": "string"},
             },
             "required": ["specialization"],
         },
@@ -36,7 +66,6 @@ PATIENT_TOOL_DEFINITIONS = [
             "type": "object",
             "properties": {
                 "symptoms": {"type": "array", "items": {"type": "string"}},
-                "patient_age": {"type": "integer"},
             },
             "required": ["symptoms"],
         },
@@ -106,15 +135,79 @@ DOCTOR_TOOL_DEFINITIONS = [
 ]
 
 
+def _city_from_message(db: Session, message: str) -> Optional[str]:
+    """Detect a city named directly in the patient's message.
+
+    Matches against the cities that actually have doctors in the catalog so the
+    doctor search stays accurate, plus a few well-known aliases.
+    """
+    if not message:
+        return None
+    text = " " + message.lower() + " "
+    candidates: dict[str, str] = {alias: city for alias, city in CITY_ALIASES.items()}
+    for city in BASE_CITY_HINTS:
+        candidates.setdefault(city.lower(), city)
+    try:
+        for doctor in db.query(DoctorProfile.city).distinct():
+            if doctor.city:
+                candidates[doctor.city.lower()] = doctor.city
+    except Exception:
+        pass
+
+    # Longest names first so "new delhi" wins over "delhi".
+    for key in sorted(candidates, key=len, reverse=True):
+        if re.search(r"(?<![a-z])" + re.escape(key) + r"(?![a-z])", text):
+            return candidates[key]
+    return None
+
+
+def _booking_is_confirmed(user_message: str, conversation: list[dict]) -> bool:
+    message = user_message.strip().lower()
+    if re.search(r"\b(?:don't|do not|dont|never|cancel)\b.{0,24}\b(book|schedule|reserve)\b", message):
+        return False
+    if re.match(r"^(where|how|when)\b", message):
+        return False
+    if re.search(r"\b(book|schedule|reserve|make an appointment)\b", message):
+        return True
+    if not re.fullmatch(
+        r"(?:yes|yes,? please|confirm|confirmed|go ahead|please do|that is correct|that's correct)[.! ]*",
+        message,
+    ):
+        return False
+    last_assistant_message = next(
+        (
+            item.get("content")
+            for item in reversed(conversation)
+            if item.get("role") in {"assistant", "model"}
+            and isinstance(item.get("content"), str)
+        ),
+        "",
+    )
+    previous_text = last_assistant_message.lower()
+    is_booking_offer = any(
+        word in previous_text for word in ("appointment", "booking", "book", "schedule")
+    )
+    asks_for_confirmation = any(
+        phrase in previous_text for phrase in ("confirm", "would you like", "should i")
+    )
+    return is_booking_offer and asks_for_confirmation
+
+
 def _build_patient_executor(
-    db: Session, patient_id: int, patient_name: str, city: Optional[str]
+    db: Session,
+    patient_id: int,
+    patient_name: str,
+    city: Optional[str],
+    user_message: str,
+    conversation: list[dict],
 ) -> Callable[[str, dict], dict]:
-    state: dict = {"symptom_data": None, "doctor_id": None, "clinical_note": None}
+    state: dict = {"symptom_data": None, "urgent": False, "clinical_note": None}
 
     def execute(name: str, inputs: dict) -> dict:
         if name == "analyze_symptoms":
             result = tools.analyze_symptoms(db, inputs["complaint"])
             state["symptom_data"] = result
+            state["urgent"] = bool(result.get("urgent"))
             if result.get("urgent"):
                 return {**result, "urgent_alert": True}
             return result
@@ -126,11 +219,8 @@ def _build_patient_executor(
                     "recommended_specialization", "General Physician"
                 )
             result = tools.recommend_doctor(
-                db, spec or "General Physician", inputs.get("city") or city
+                db, spec or "General Physician", city
             )
-            doctors = result.get("doctors") or []
-            if doctors:
-                state["doctor_id"] = doctors[0].get("id")
             return result
 
         if name == "suggest_medicines":
@@ -141,13 +231,21 @@ def _build_patient_executor(
             return tools.suggest_medicines(db, symptoms, age)
 
         if name == "book_appointment":
-            doctor_id = inputs.get("doctor_id") or state.get("doctor_id")
-            if not doctor_id:
-                return {"error": "doctor_id required — call recommend_doctor first"}
+            if state["urgent"]:
+                return {"error": "No appointment was booked because the symptoms need urgent in-person care."}
+            if not _booking_is_confirmed(user_message, conversation):
+                return {"error": "No appointment was booked. Ask the patient to confirm the displayed doctor, date, and time first."}
+            missing = [
+                field
+                for field in ("doctor_id", "preferred_date", "preferred_time")
+                if not inputs.get(field)
+            ]
+            if missing:
+                return {"error": f"No appointment was booked. Missing details: {', '.join(missing)}."}
             return tools.book_appointment(
                 db,
                 patient_id=patient_id,
-                doctor_id=int(doctor_id),
+                doctor_id=int(inputs["doctor_id"]),
                 reason=inputs.get("reason", "AI consultation"),
                 preferred_date=inputs.get("preferred_date"),
                 preferred_time=inputs.get("preferred_time"),
@@ -198,12 +296,18 @@ def run_patient_agent(
             "You are ClickDoc's healthcare AI agent for Indian patients. "
             "Use tools to analyze symptoms, list doctors in the patient's city, and suggest OTC medicines. "
             "If symptoms are urgent, stop and tell the patient to seek emergency care. "
-            "Do not book an appointment. The patient will pick a doctor and a time slot."
+            "Only book after the patient explicitly confirms the chosen doctor, date, and available time."
         ),
     )
 
     messages = list(conversation) + [{"role": "user", "content": user_message}]
-    executor = _build_patient_executor(db, patient_id, patient_name, city)
+    # Prefer a city named in the message ("I am from Delhi") over the profile city.
+    city = _city_from_message(db, user_message) or city
+    if city and city.strip():
+        system = f"{system}\nThe patient selected {city.strip()} as the doctor-search city. Use this city when calling recommend_doctor; do not ask for it again."
+    executor = _build_patient_executor(
+        db, patient_id, patient_name, city, user_message, conversation
+    )
 
     updated, final_text, steps = run_agent_loop(
         system_prompt=system,
@@ -217,15 +321,50 @@ def run_patient_agent(
         step.get("output", {}).get("urgent") or step.get("output", {}).get("urgent_alert")
         for step in steps
     )
-
     symptom = next(
-        (s["output"] for s in steps if s.get("tool") == "analyze_symptoms"),
+        (step["output"] for step in steps if step.get("tool") == "analyze_symptoms"),
         {},
     )
     doctor_list = next(
-        (s["output"] for s in steps if s.get("tool") == "recommend_doctor"),
+        (step["output"] for step in steps if step.get("tool") == "recommend_doctor"),
         {},
     )
+    if not urgent and not doctor_list:
+        doctor_list = tools.recommend_doctor(
+            db,
+            symptom.get("recommended_specialization") or "General Physician",
+            city,
+        )
+        steps.append(
+            {
+                "step": len(steps) + 1,
+                "name": "Recommend Doctor",
+                "tool": "recommend_doctor",
+                "status": "done",
+                "output": doctor_list,
+            }
+        )
+
+    booking = next(
+        (
+            step.get("output")
+            for step in steps
+            if step.get("tool") == "book_appointment"
+            and isinstance(step.get("output"), dict)
+            and not step["output"].get("error")
+        ),
+        None,
+    )
+    if booking:
+        final_text = (
+            f"Your appointment is booked with {booking['doctor_name']} on "
+            f"{booking['date']} at {booking['time']}. "
+            f"Confirmation ID: {booking['appointment_id']}. {booking['instructions']}"
+        )
+        if updated and updated[-1].get("role") == "assistant":
+            updated[-1] = {"role": "assistant", "content": final_text}
+        else:
+            updated.append({"role": "assistant", "content": final_text})
 
     final_summary = {
         "urgent": urgent,
@@ -237,6 +376,7 @@ def run_patient_agent(
         "city": doctor_list.get("city") or city,
         "city_match": doctor_list.get("city_match"),
         "available_doctors": doctor_list.get("doctors") or [],
+        "appointment": booking,
         "assistant_message": final_text,
     }
 
@@ -256,8 +396,11 @@ def run_patient_agent(
                 final_summary["identified_symptoms"] = ml["identified_symptoms"]
             if not final_summary.get("recommended_specialization") and ml.get("recommended_specialty"):
                 final_summary["recommended_specialization"] = ml["recommended_specialty"]
+            # Only a true emergency should stop the patient from booking a slot.
+            # "Urgent" simply means "see a doctor soon" — the patient should still
+            # get specialist recommendations and be able to book an appointment.
             final_summary["urgent"] = bool(final_summary.get("urgent")) or (
-                final_summary.get("triage_tier") in ("Emergency", "Urgent")
+                final_summary.get("triage_tier") == "Emergency"
             )
     except Exception:
         pass

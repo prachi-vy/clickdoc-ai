@@ -349,7 +349,10 @@ export const api = {
       headers: authHeaders(token),
       body: JSON.stringify({ message, session_id: sessionId, city }),
     });
-    if (!res.ok || !res.body) throw new Error("Stream failed");
+    if (!res.ok || !res.body) {
+      const error = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(error.detail || `Chat request failed (${res.status})`);
+    }
 
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
@@ -363,7 +366,11 @@ export const api = {
       buffer = parts.pop() || "";
       for (const part of parts) {
         if (part.startsWith("data: ")) {
-          yield JSON.parse(part.slice(6));
+          const event = JSON.parse(part.slice(6));
+          if (event.type === "error") {
+            throw new Error(event.message || "The assistant could not complete this request.");
+          }
+          yield event;
         }
       }
     }
