@@ -1,0 +1,1229 @@
+.health-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 0 42px;
+  color: #14283a;
+}
+
+.health-page-header,
+.health-section-heading,
+.health-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.health-page-header {
+  margin-bottom: 22px;
+}
+
+.health-page-header h1 {
+  margin: 4px 0 6px;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  letter-spacing: -0.035em;
+}
+
+.health-page-header p,
+.health-section-heading p {
+  margin: 0;
+  color: #687d8b;
+}
+
+.health-eyebrow {
+  color: #168d8a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.health-header-actions {
+  flex-wrap: wrap;
+}
+
+.health-button,
+.health-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid #148c89;
+  border-radius: 10px;
+  background: #148c89;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.health-button:hover {
+  background: #087c79;
+  box-shadow: 0 5px 15px rgba(20, 140, 137, 0.2);
+  transform: translateY(-1px);
+}
+
+.health-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.health-button-secondary {
+  background: #fff;
+  color: #167f7c;
+}
+
+.health-button-secondary:hover {
+  background: #effaf9;
+}
+
+.health-button-small {
+  min-height: 34px;
+  padding: 7px 11px;
+  font-size: 0.82rem;
+}
+
+.health-button-link,
+.health-text-link,
+.health-danger-link {
+  border: 0;
+  padding: 3px;
+  background: transparent;
+  color: #087f82;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.health-danger-link {
+  color: #bb4b53;
+}
+
+.health-text-link:hover,
+.health-button-link:hover,
+.health-danger-link:hover {
+  text-decoration: underline;
+}
+
+.health-alert {
+  margin: 0 0 14px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.health-alert-error {
+  border: 1px solid #f3c4c6;
+  background: #fff4f3;
+  color: #9f282e;
+}
+
+.health-alert-success {
+  border: 1px solid #bce7d7;
+  background: #effaf5;
+  color: #176f50;
+}
+
+.health-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.health-summary-card {
+  position: relative;
+  display: flex;
+  min-height: 160px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid #e8eff3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(19, 51, 74, 0.055);
+}
+
+.health-summary-icon,
+.health-record-icon,
+.reminder-medicine-placeholder {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 1.15rem;
+}
+
+.health-summary-label {
+  color: #536d7c;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.health-summary-card > strong {
+  color: #172f42;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.health-summary-card a,
+.health-summary-footnote {
+  margin-top: auto;
+  color: #5e7481;
+  font-size: 0.76rem;
+}
+
+.health-summary-card a {
+  color: #087f82;
+  font-weight: 700;
+}
+
+.summary-blue { background: linear-gradient(140deg, #f1f8ff, #fff); }
+.summary-green { background: linear-gradient(140deg, #f0fbf5, #fff); }
+.summary-teal { background: linear-gradient(140deg, #eaf9f8, #fff); }
+.summary-violet { background: linear-gradient(140deg, #f5f2ff, #fff); }
+
+.health-profile-strip {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  padding: 15px 18px;
+  border: 1px solid #e7eef1;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.health-profile-avatar {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #dff4f1;
+  color: #117d7b;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.health-profile-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.health-profile-copy > span:last-child {
+  color: #70828d;
+  font-size: 0.83rem;
+}
+
+.health-content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.health-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e7eef1;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(19, 51, 74, 0.05);
+}
+
+.health-section-heading {
+  margin-bottom: 17px;
+}
+
+.health-section-heading h2 {
+  margin: 4px 0 0;
+  color: #17364a;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.health-empty {
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 20px;
+  border: 1px dashed #dbe8e9;
+  border-radius: 13px;
+  background: #fbfdfd;
+  text-align: center;
+}
+
+.health-empty > span {
+  font-size: 1.5rem;
+}
+
+.health-empty p {
+  margin: 0 0 7px;
+  color: #71838e;
+  font-size: 0.86rem;
+}
+
+.health-empty-compact {
+  min-height: 132px;
+}
+
+.health-appointment-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.health-appointment-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f3;
+}
+
+.health-appointment-row:last-child {
+  border-bottom: 0;
+}
+
+.health-appointment-date {
+  display: flex;
+  width: 48px;
+  height: 54px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eff8ff;
+  color: #3472a1;
+}
+
+.health-appointment-date strong {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.health-appointment-date span {
+  font-size: 0.73rem;
+}
+
+.health-appointment-info,
+.health-order-name {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.health-appointment-info span,
+.health-appointment-info small,
+.health-order-name span {
+  overflow: hidden;
+  color: #71838e;
+  font-size: 0.78rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.health-appointment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.health-appointment-actions > a,
+.health-appointment-actions > button {
+  border: 0;
+  padding: 3px;
+  background: transparent;
+  color: #087f82;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.health-status-pill,
+.reminder-status,
+.reminder-dose-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #edf7f6;
+  color: #227a70;
+  padding: 4px 9px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.health-reschedule-form {
+  display: flex;
+  grid-column: 2 / -1;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.health-reschedule-form label,
+.health-upload-form label,
+.reminder-form-grid label,
+.reminder-prescription-select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #405969;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.health-reschedule-form input,
+.health-upload-form input,
+.health-upload-form select,
+.health-metric-form input,
+.reminder-form-grid input,
+.reminder-form-grid select,
+.reminder-form-grid textarea,
+.reminder-prescription-select select,
+.health-period-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #dce6e9;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #20394a;
+}
+
+.health-reschedule-form input:focus,
+.health-upload-form input:focus,
+.health-upload-form select:focus,
+.health-metric-form input:focus,
+.reminder-form-grid input:focus,
+.reminder-form-grid select:focus,
+.reminder-form-grid textarea:focus,
+.reminder-prescription-select select:focus,
+.health-period-select:focus {
+  border-color: #31aaa2;
+  box-shadow: 0 0 0 3px rgba(49, 170, 162, 0.13);
+}
+
+.health-metric-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.health-metric-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #405969;
+  font-size: 0.81rem;
+  font-weight: 700;
+}
+
+.health-metric-form label span {
+  color: #8a9aa3;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.health-metric-form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.health-metric-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 14px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #f3faf9;
+  font-size: 0.8rem;
+}
+
+.health-metric-result span,
+.health-metric-result small {
+  color: #70828d;
+}
+
+.health-metric-result small {
+  flex-basis: 100%;
+}
+
+.health-chart {
+  display: flex;
+  height: 105px;
+  align-items: end;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 6px 8px 0;
+  border-bottom: 1px solid #dfe9eb;
+}
+
+.health-chart-bar-wrap {
+  display: flex;
+  height: 100%;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 5px;
+  color: #7d8f99;
+  font-size: 0.66rem;
+}
+
+.health-chart-bar {
+  width: min(28px, 70%);
+  min-height: 7px;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #43c2b5, #188f8b);
+}
+
+.health-muted-note,
+.health-privacy-note {
+  color: #7a8a94;
+  font-size: 0.8rem;
+}
+
+.health-upload-form {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr auto;
+  align-items: end;
+  gap: 10px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #f6fafb;
+}
+
+.health-upload-form small {
+  grid-column: 1 / -1;
+  color: #788b95;
+  font-size: 0.74rem;
+}
+
+.health-record-list,
+.health-orders-list {
+  margin-top: 12px;
+}
+
+.health-record-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #edf1f3;
+}
+
+.health-record-row:last-child {
+  border-bottom: 0;
+}
+
+.health-record-icon {
+  background: #f0f7fa;
+}
+
+.health-record-row > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.health-record-row strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.health-record-row span {
+  color: #72848e;
+  font-size: 0.74rem;
+}
+
+.health-record-row button {
+  border: 0;
+  padding: 4px;
+  background: transparent;
+  color: #087f82;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.health-orders-panel {
+  grid-column: 1 / -1;
+}
+
+.health-order-row {
+  border-bottom: 1px solid #edf1f3;
+}
+
+.health-order-row summary {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.health-order-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.health-order-items {
+  display: flex;
+  align-items: center;
+}
+
+.health-order-items img,
+.health-order-items span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  margin-right: -6px;
+  place-items: center;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: #f1f8f8;
+  object-fit: contain;
+  font-size: 0.9rem;
+}
+
+.health-order-detail {
+  padding: 0 0 12px 114px;
+  color: #687d89;
+  font-size: 0.81rem;
+}
+
+.health-order-detail div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.health-order-detail a {
+  display: inline-block;
+  margin-top: 7px;
+  color: #087f82;
+  font-weight: 700;
+}
+
+.health-privacy-note {
+  margin: 17px 0 0;
+}
+
+.health-skeleton {
+  border-radius: 15px;
+  background: linear-gradient(90deg, #edf2f4 25%, #f8fafb 45%, #edf2f4 65%);
+  background-size: 300% 100%;
+  animation: health-shimmer 1.4s ease infinite;
+}
+
+.health-skeleton-heading {
+  width: 45%;
+  height: 70px;
+  margin-bottom: 20px;
+}
+
+.health-skeleton-card {
+  height: 150px;
+}
+
+.health-skeleton-panel {
+  height: 230px;
+  margin-top: 18px;
+}
+
+@keyframes health-shimmer {
+  to { background-position: -150% 0; }
+}
+
+.health-notification-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid #cfe7e7;
+  border-radius: 11px;
+  background: #f2fbfa;
+  color: #466b71;
+  font-size: 0.82rem;
+}
+
+.health-notification-note p {
+  margin: 0;
+}
+
+.health-notification-note > span {
+  color: #168d8a;
+  font-weight: 800;
+}
+
+.reminder-page > .health-panel {
+  margin-bottom: 16px;
+}
+
+.reminder-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.reminder-form-grid small {
+  color: #798b95;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.reminder-form-wide {
+  grid-column: span 2;
+}
+
+.reminder-form-grid textarea {
+  resize: vertical;
+}
+
+.reminder-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 9px;
+}
+
+.health-optional {
+  color: #8a9aa3;
+  font-weight: 500;
+}
+
+.reminder-prescription-select {
+  max-width: 520px;
+  margin-bottom: 15px;
+}
+
+.reminder-prescription-select small {
+  color: #788b95;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.health-verified-note {
+  color: #347b62;
+  font-size: 0.76rem;
+}
+
+.reminder-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f2f6f7;
+}
+
+.reminder-filter-group button {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: transparent;
+  color: #607783;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reminder-filter-group button.active {
+  background: #fff;
+  color: #087f82;
+  box-shadow: 0 2px 7px rgba(28, 54, 68, 0.08);
+}
+
+.reminder-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reminder-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e6eef0;
+  border-radius: 13px;
+  background: #fcfefe;
+}
+
+.reminder-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reminder-card-top img,
+.reminder-medicine-placeholder {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eaf8f6;
+  object-fit: contain;
+}
+
+.reminder-card-top > div {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.reminder-card-top strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reminder-card-top > div span,
+.reminder-card > p {
+  color: #758791;
+  font-size: 0.74rem;
+}
+
+.reminder-status.status-paused {
+  background: #fff5e7;
+  color: #94651a;
+}
+
+.reminder-status.status-completed {
+  background: #eef0f2;
+  color: #65747c;
+}
+
+.reminder-card-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.reminder-card-times span {
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #edf8f7;
+  color: #287e79;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.reminder-card > p {
+  margin: 9px 0 0;
+}
+
+.reminder-card .reminder-card-instructions {
+  min-height: 29px;
+}
+
+.reminder-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 9px;
+  border-top: 1px solid #edf1f3;
+}
+
+.reminder-card-actions button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #087f82;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reminder-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.reminder-dose-row {
+  display: grid;
+  grid-template-columns: 76px 18px minmax(0, 1fr);
+  gap: 12px;
+  min-height: 100px;
+}
+
+.reminder-dose-time {
+  padding-top: 2px;
+  color: #54707e;
+  font-size: 0.83rem;
+  font-weight: 750;
+  text-align: right;
+}
+
+.reminder-dose-marker {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  margin-top: 4px;
+  border: 3px solid #5dbbb1;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.reminder-dose-row:not(:last-child) .reminder-dose-marker::after {
+  position: absolute;
+  top: 8px;
+  left: 3px;
+  width: 1px;
+  height: 96px;
+  background: #d9e8e9;
+  content: "";
+}
+
+.dose-taken .reminder-dose-marker {
+  border-color: #39946d;
+  background: #39946d;
+}
+
+.dose-missed .reminder-dose-marker {
+  border-color: #d9666b;
+  background: #d9666b;
+}
+
+.dose-skipped .reminder-dose-marker {
+  border-color: #e0a449;
+  background: #e0a449;
+}
+
+.reminder-dose-content {
+  padding-bottom: 18px;
+}
+
+.reminder-dose-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reminder-dose-content p,
+.reminder-dose-content small {
+  margin: 5px 0 0;
+  color: #73858e;
+  font-size: 0.79rem;
+}
+
+.dose-status-taken {
+  background: #eaf7f0;
+  color: #268259;
+}
+
+.dose-status-skipped {
+  background: #fff6e8;
+  color: #a57424;
+}
+
+.dose-status-missed {
+  background: #fff0ef;
+  color: #bb4b53;
+}
+
+.dose-status-upcoming {
+  background: #eef7fb;
+  color: #3a7b98;
+}
+
+.reminder-dose-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.reminder-dose-actions button {
+  border: 1px solid #d7e7e8;
+  border-radius: 8px;
+  padding: 6px 9px;
+  background: #fff;
+  color: #197e79;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reminder-dose-actions button:hover {
+  background: #eff9f8;
+}
+
+.health-period-select {
+  width: auto;
+  min-width: 100px;
+}
+
+.reminder-adherence-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.reminder-adherence-summary article {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-radius: 11px;
+  background: #f5f9fa;
+}
+
+.reminder-adherence-summary article span {
+  color: #71838d;
+  font-size: 0.72rem;
+}
+
+.reminder-adherence-summary article strong {
+  color: #1c3e51;
+  font-size: 1.25rem;
+}
+
+.reminder-adherence-summary .reminder-adherence-score {
+  background: #edf8f6;
+}
+
+.reminder-adherence-score strong {
+  color: #137e78 !important;
+}
+
+.reminder-adherence-bar {
+  display: flex;
+  height: 9px;
+  gap: 2px;
+  margin: 14px 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #eef2f3;
+}
+
+.reminder-adherence-bar span {
+  min-width: 0;
+  transition: width 180ms ease;
+}
+
+.adherence-taken { background: #37a978; }
+.adherence-skipped { background: #e2a443; }
+.adherence-missed { background: #dc696c; }
+
+.reminder-history-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.reminder-history-list article {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #edf1f3;
+}
+
+.reminder-history-list article > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.reminder-history-list article > div span,
+.reminder-history-list article > small {
+  color: #778992;
+  font-size: 0.73rem;
+}
+
+.reminder-history-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9bb9c7;
+}
+
+.reminder-history-dot.dose-status-taken { background: #39946d; }
+.reminder-history-dot.dose-status-skipped { background: #e0a449; }
+.reminder-history-dot.dose-status-missed { background: #d9666b; }
+
+@media (max-width: 980px) {
+  .health-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reminder-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .health-page {
+    padding-top: 8px;
+  }
+
+  .health-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .health-header-actions {
+    width: 100%;
+  }
+
+  .health-content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .health-orders-panel {
+    grid-column: auto;
+  }
+
+  .reminder-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reminder-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reminder-adherence-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .health-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .health-summary-grid {
+    gap: 9px;
+  }
+
+  .health-summary-card {
+    min-height: 140px;
+    padding: 13px;
+  }
+
+  .health-summary-card > strong {
+    font-size: 1.55rem;
+  }
+
+  .health-profile-strip {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 13px;
+  }
+
+  .health-profile-copy {
+    min-width: calc(100% - 65px);
+  }
+
+  .health-appointment-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .health-appointment-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .health-reschedule-form {
+    grid-column: 1 / -1;
+  }
+
+  .health-metric-form,
+  .health-upload-form,
+  .reminder-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .health-upload-form small,
+  .reminder-form-wide,
+  .reminder-form-actions {
+    grid-column: auto;
+  }
+
+  .health-record-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+  }
+
+  .health-record-row .health-danger-link {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .health-order-row summary {
+    grid-template-columns: 70px minmax(0, 1fr) auto;
+  }
+
+  .health-order-row summary > .health-status-pill {
+    grid-column: 2 / -1;
+    justify-self: start;
+  }
+
+  .health-order-detail {
+    padding-left: 0;
+  }
+
+  .reminder-adherence-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reminder-history-list article {
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+  }
+
+  .reminder-history-list article > small {
+    grid-column: 2 / -1;
+  }
+
+  .reminder-dose-row {
+    grid-template-columns: 62px 14px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .reminder-filter-group {
+    width: 100%;
+  }
+
+  .reminder-filter-group button {
+    flex: 1;
+    padding-inline: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .health-button,
+  .health-skeleton,
+  .reminder-adherence-bar span {
+    animation: none;
+    transition: none;
+  }
+}

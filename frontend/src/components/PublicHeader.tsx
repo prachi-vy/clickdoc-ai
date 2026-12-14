@@ -1,14 +1,33 @@
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Avatar from "./ui/Avatar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function PublicHeader() {
   const { token, role, name } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
   const assistantTo = token && role === "patient" ? "/assistant" : "/login?next=/assistant";
   const doctorsTo = token && role === "doctor" ? "/doctor" : "/for-doctors";
+
+  useEffect(() => {
+    const refreshCart = () => {
+      try {
+        const cart = JSON.parse(localStorage.getItem("clickdoc_medicine_cart") || "{}") as Record<string, number>;
+        setCartCount(Object.values(cart).reduce((sum, quantity) => sum + quantity, 0));
+      } catch {
+        setCartCount(0);
+      }
+    };
+    refreshCart();
+    window.addEventListener("storage", refreshCart);
+    window.addEventListener("clickdoc-cart-updated", refreshCart);
+    return () => {
+      window.removeEventListener("storage", refreshCart);
+      window.removeEventListener("clickdoc-cart-updated", refreshCart);
+    };
+  }, []);
 
   return (
     <header className="topnav" role="banner">
@@ -20,8 +39,11 @@ export default function PublicHeader() {
         <nav style={{ display: "flex", gap: 18, alignItems: "center", flex: 1 }} aria-label="Main navigation">
           <Link to="/find-doctors" className={pathname.startsWith("/find-doctors") ? "active" : ""}>Find Doctors</Link>
           <Link to="/video-consult" className={pathname.startsWith("/video-consult") ? "active" : ""}>Video Consult</Link>
+          <Link to="/order-medicine" className={pathname.startsWith("/order-medicine") ? "active" : ""}>Order Medicines</Link>
           <Link to={assistantTo} className={pathname.startsWith("/assistant") ? "active" : ""}>AI Assistant</Link>
-          <Link to="/order-medicine">Medicines</Link>
+          <button type="button" className="public-cart-link" onClick={() => window.dispatchEvent(new CustomEvent("clickdoc-open-cart"))}>
+            Cart {cartCount > 0 && <span>{cartCount}</span>}
+          </button>
         </nav>
 
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>

@@ -114,6 +114,30 @@ export default function PatientDashboard() {
     }
   };
 
+  const bookVisit = async () => {
+    if (!token || !selectedDoctor || !selectedSlot) return;
+    setBooking(true);
+    setError("");
+    setBookedNote("");
+    try {
+      const appointment = await api.createAppointment(token, {
+        doctor_id: selectedDoctor.id,
+        date: selectedDate,
+        time: selectedSlot,
+        reason: specialization || reason,
+      });
+      setBookedNote(
+        `Appointment booked with ${selectedDoctor.name} on ${appointment.date} at ${appointment.time}.`
+      );
+      setSelectedDoctor(null);
+      setSelectedSlot("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not book appointment");
+    } finally {
+      setBooking(false);
+    }
+  };
+
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();

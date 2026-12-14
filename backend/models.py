@@ -2,6 +2,7 @@ import enum
 from datetime import datetime, date
 
 from sqlalchemy import (
+    Boolean,
     JSON,
     Date,
     DateTime,
@@ -189,3 +190,107 @@ class AgentSession(Base):
     )
 
     __table_args__ = (UniqueConstraint("session_uuid", name="uq_agent_session_uuid"),)
+
+
+class MedicalRecord(Base):
+    __tablename__ = "medical_records"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    patient_id: Mapped[int] = mapped_column(ForeignKey("patients.id"), index=True)
+    record_type: Mapped[str] = mapped_column(String(30))
+    original_filename: Mapped[str] = mapped_column(String(255))
+    stored_filename: Mapped[str] = mapped_column(String(255), unique=True)
+    content_type: Mapped[str] = mapped_column(String(100))
+    file_size: Mapped[int] = mapped_column(Integer)
+    uploaded_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class HealthMetric(Base):
+    __tablename__ = "health_metrics"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    patient_id: Mapped[int] = mapped_column(ForeignKey("patients.id"), index=True)
+    weight_kg: Mapped[float | None] = mapped_column(Float, nullable=True)
+    height_cm: Mapped[float | None] = mapped_column(Float, nullable=True)
+    systolic_bp: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    diastolic_bp: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    glucose_mg_dl: Mapped[float | None] = mapped_column(Float, nullable=True)
+    measured_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class MedicineReminder(Base):
+    __tablename__ = "medicine_reminders"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    patient_id: Mapped[int] = mapped_column(ForeignKey("patients.id"), index=True)
+    medicine_name: Mapped[str] = mapped_column(String(160))
+    medicine_image: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    dosage: Mapped[str] = mapped_column(String(120))
+    medicine_type: Mapped[str] = mapped_column(String(30))
+    frequency: Mapped[str] = mapped_column(String(30))
+    schedule_times: Mapped[list[str]] = mapped_column(JSON)
+    start_date: Mapped[date] = mapped_column(Date)
+    end_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    instructions: Mapped[str] = mapped_column(String(40), default="With food")
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    timezone: Mapped[str] = mapped_column(String(80), default="UTC")
+    status: Mapped[str] = mapped_column(String(20), default="active")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+    )
+
+
+class ReminderDose(Base):
+    __tablename__ = "reminder_doses"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    reminder_id: Mapped[int] = mapped_column(ForeignKey("medicine_reminders.id"), index=True)
+    scheduled_date: Mapped[date] = mapped_column(Date)
+    scheduled_time: Mapped[str] = mapped_column(String(5))
+    scheduled_at: Mapped[datetime] = mapped_column(DateTime)
+    snoozed_until: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    action_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    notification_sent_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    status: Mapped[str] = mapped_column(String(20), default="upcoming")
+    __table_args__ = (
+        UniqueConstraint(
+            "reminder_id",
+            "scheduled_date",
+            "scheduled_time",
+            name="uq_reminder_scheduled_dose",
+        ),
+    )
+
+
+class ReminderPreference(Base):
+    __tablename__ = "reminder_preferences"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), unique=True, index=True)
+    notifications_enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+    )
+
+
+class WebPushSubscription(Base):
+    __tablename__ = "web_push_subscriptions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    endpoint: Mapped[str] = mapped_column(String(2048), unique=True)
+    p256dh: Mapped[str] = mapped_column(String(512))
+    auth: Mapped[str] = mapped_column(String(512))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
+class MedicineOrder(Base):
+    __tablename__ = "medicine_orders"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    patient_id: Mapped[int] = mapped_column(ForeignKey("patients.id"), index=True)
+    items: Mapped[list[dict]] = mapped_column(JSON)
+    amount_inr: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(40), default="Order Placed")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

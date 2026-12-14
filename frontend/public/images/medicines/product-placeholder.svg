@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Product image not added">
+  <rect width="800" height="800" fill="#ffffff"/>
+  <rect x="236" y="214" width="328" height="262" rx="18" fill="#f7fafb" stroke="#d8e4e6" stroke-width="8"/>
+  <path d="M276 420l80-82 56 56 42-42 70 68" fill="none" stroke="#b6c9cc" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="472" cy="292" r="22" fill="#d2e0e2"/>
+  <text x="400" y="548" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#587178">Image not added</text>
+</svg>

@@ -154,6 +154,89 @@ class PrescriptionOut(BaseModel):
     model_config = {"from_attributes": True}
 
 
+# ── Patient health records ────────────────────────────────────
+
+class MedicalRecordOut(BaseModel):
+    id: int
+    record_type: Literal["prescription", "lab_report"]
+    original_filename: str
+    content_type: str
+    file_size: int
+    uploaded_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class HealthMetricCreate(BaseModel):
+    weight_kg: Optional[float] = Field(default=None, gt=0, le=500)
+    height_cm: Optional[float] = Field(default=None, gt=0, le=300)
+    systolic_bp: Optional[int] = Field(default=None, ge=50, le=300)
+    diastolic_bp: Optional[int] = Field(default=None, ge=30, le=200)
+    glucose_mg_dl: Optional[float] = Field(default=None, gt=0, le=2000)
+    measured_at: Optional[datetime] = None
+
+
+class HealthMetricUpdate(HealthMetricCreate):
+    pass
+
+
+class MedicineReminderCreate(BaseModel):
+    medicine_name: str = Field(min_length=1, max_length=160)
+    medicine_image: Optional[str] = Field(default=None, max_length=500)
+    dosage: str = Field(min_length=1, max_length=120)
+    medicine_type: Literal["Tablet", "Capsule", "Syrup", "Injection", "Other"]
+    frequency: Literal["once_daily", "twice_daily", "three_daily", "custom"]
+    schedule_times: list[str] = Field(min_length=1, max_length=8)
+    start_date: date
+    end_date: Optional[date] = None
+    instructions: Literal["Before food", "After food", "With food"] = "With food"
+    notes: Optional[str] = Field(default=None, max_length=2000)
+    timezone: str = Field(default="UTC", min_length=1, max_length=80)
+
+
+class MedicineReminderUpdate(BaseModel):
+    medicine_name: Optional[str] = Field(default=None, min_length=1, max_length=160)
+    medicine_image: Optional[str] = Field(default=None, max_length=500)
+    dosage: Optional[str] = Field(default=None, min_length=1, max_length=120)
+    medicine_type: Optional[Literal["Tablet", "Capsule", "Syrup", "Injection", "Other"]] = None
+    frequency: Optional[Literal["once_daily", "twice_daily", "three_daily", "custom"]] = None
+    schedule_times: Optional[list[str]] = Field(default=None, min_length=1, max_length=8)
+    start_date: Optional[date] = None
+    end_date: Optional[date] = None
+    instructions: Optional[Literal["Before food", "After food", "With food"]] = None
+    notes: Optional[str] = Field(default=None, max_length=2000)
+    timezone: Optional[str] = Field(default=None, min_length=1, max_length=80)
+    status: Optional[Literal["active", "paused", "completed"]] = None
+
+
+class ReminderAction(BaseModel):
+    action: Literal["taken", "skipped", "snooze"]
+    snooze_minutes: int = Field(default=10, ge=5, le=120)
+
+
+class ReminderPreferenceUpdate(BaseModel):
+    notifications_enabled: bool
+
+
+class WebPushSubscriptionIn(BaseModel):
+    endpoint: str = Field(min_length=1, max_length=2048)
+    keys: dict[str, str]
+
+
+class MedicineOrderItemCreate(BaseModel):
+    product_id: Optional[str] = Field(default=None, max_length=80)
+    name: str = Field(min_length=1, max_length=160)
+    brand: str = Field(default="", max_length=120)
+    quantity: int = Field(ge=1, le=50)
+    unit_price: int = Field(ge=0, le=100000)
+    image: Optional[str] = Field(default=None, max_length=500)
+
+
+class MedicineOrderCreate(BaseModel):
+    items: list[MedicineOrderItemCreate] = Field(min_length=1, max_length=30)
+    delivery_inr: int = Field(default=0, ge=0, le=10000)
+
+
 # ── Agent ─────────────────────────────────────────────────────
 
 class PatientAgentRequest(BaseModel):

@@ -4,7 +4,9 @@ Run: uvicorn backend.main:app --reload
 Docs: http://localhost:8000/docs
 """
 
+import asyncio
 import json
+import logging
 import queue
 import threading
 from contextlib import asynccontextmanager
@@ -29,6 +31,8 @@ from backend.auth import (
 )
 from backend.config import settings
 from backend.database import Base, engine, get_db
+from backend.health_routes import router as health_router
+from backend.healthcare import reconcile_reminder_doses
 from backend.llm import PROMPTS, reload_prompts, resolve_provider
 from backend.models import Appointment, AppointmentStatus, TriageTier, User, UserRole
 from backend.nlp_engine import extract_entities
@@ -58,6 +62,20 @@ from backend.specialty_router import (
 )
 from backend.triage_classifier import URGENCY_LEVEL, classify_triage
 
+logger = logging.getLogger(__name__)
+async def _run_reminder_scheduler() -> None:
+    from backend.database import SessionLocal
+
+    while True:
+        await asyncio.sleep(max(10, settings.reminder_scheduler_interval_seconds))
+        db = SessionLocal()
+        try:
+            reconcile_reminder_doses(db)
+        except Exception:
+            logger.exception("Reminder dose reconciliation failed")
+        finally:
+            db.close()
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -69,7 +87,15 @@ async def lifespan(app: FastAPI):
         crud.seed_database(db)
     finally:
         db.close()
-    yield
+    scheduler_task = asyncio.create_task(_run_reminder_scheduler())
+    try:
+        yield
+    finally:
+        scheduler_task.cancel()
+        try:
+            await scheduler_task
+        except asyncio.CancelledError:
+            pass
 
 
 app = FastAPI(
@@ -86,6 +112,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(health_router)
 
 
 def _appointment_out(appt: Appointment) -> AppointmentOut:
@@ -293,6 +320,7 @@ def list_medicines(db: Session = Depends(get_db)):
             "dosage": m.dosage,
             "price_inr": m.price_inr,
             "otc": m.otc,
+            "requires_prescription": m.requires_prescription,
         }
         for m in meds
     ]

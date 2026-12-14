@@ -19,6 +19,8 @@ export default function Layout() {
           <nav style={{ display: "flex", gap: 18, alignItems: "center", flex: 1 }}>
             <Link to={home}>{role === "doctor" ? "Doctor" : "AI Assistant"}</Link>
             <Link to={`${base}/appointments`}>Appointments</Link>
+            {role === "patient" && <Link to="/health">My Health</Link>}
+            {role === "patient" && <Link to="/reminders">Medicine Reminders</Link>}
             <Link to={`${base}/profile`}>Profile</Link>
           </nav>
 
@@ -51,6 +53,8 @@ export default function Layout() {
           <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 12 }}>
             <Link to={home} onClick={() => setOpen(false)}>{role === "doctor" ? "Doctor" : "AI Assistant"}</Link>
             <Link to={`${base}/appointments`} onClick={() => setOpen(false)}>Appointments</Link>
+            {role === "patient" && <Link to="/health" onClick={() => setOpen(false)}>My Health</Link>}
+            {role === "patient" && <Link to="/reminders" onClick={() => setOpen(false)}>Medicine Reminders</Link>}
             <Link to={`${base}/profile`} onClick={() => setOpen(false)}>Profile</Link>
             <button className="btn" onClick={() => { logout(); navigate("/"); }}>{"Logout"}</button>
           </div>
